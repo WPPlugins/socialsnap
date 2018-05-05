@@ -1,0 +1,1071 @@
+<?php
+/**
+ * Contains various functions that may be potentially used throughout
+ * the Social Snap plugin.
+ *
+ * @package    Social Snap
+ * @author     Social Snap
+ * @since      1.0.0
+ * @license    GPL-2.0+
+ * @copyright  Copyright (c) 2018, Social Snap LLC
+ */
+
+/**
+ * Get the value of a specific Social Snap setting.
+ *
+ * @since 1.0.0
+ * @return mixed
+ */
+function socialsnap_settings( $key, $default = false, $options = false, $option_slug = SOCIALSNAP_SETTINGS  ) {
+
+	if ( false === $options ) {
+		$options = socialsnap()->settings;
+	}
+
+	$value = is_array( $options ) && ! empty( $options[ $key ] ) ? $options[ $key ] : $default;
+
+	return $value === 'on' ? true : $value;
+}
+
+/**
+ * Update of a specific Social Snap setting.
+ *
+ * @since 1.0.0
+ */
+function update_socialsnap_settings( $key, $value, $option = SOCIALSNAP_SETTINGS  ) {
+
+	$options = get_option( $option, false );
+	$options[$key] = $value;
+	update_option( $option, $options );
+}
+
+/**
+ * Enqueue frontend assets
+ *
+ * @since 1.0.0
+ */
+function socialsnap_enqueue_assets() {
+
+	// Enqueue frontend styles
+	wp_enqueue_style(
+		'socialsnap-styles',
+		SOCIALSNAP_PLUGIN_URL . 'assets/css/socialsnap.css',
+		null,
+		SOCIALSNAP_VERSION
+	);
+
+	// Enqueue frontend scripts
+	wp_enqueue_script(
+		'socialsnap-js',
+		SOCIALSNAP_PLUGIN_URL . 'assets/js/socialsnap.js',
+		array( 'jquery' ),
+		SOCIALSNAP_VERSION,
+		true
+	);
+
+	// Localize variables to be used in plugin JavaScript files.
+	$strings = array(
+		'ajaxurl' 			=> admin_url( 'admin-ajax.php' ),
+		'on_media_width'	=> socialsnap_settings( 'ss_ss_on_media_minwidth' ),
+		'on_media_height'	=> socialsnap_settings( 'ss_ss_on_media_minheight' ),
+	);
+
+	$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
+
+	wp_localize_script(
+		'socialsnap-js',
+		'socialsnap_script',
+		$strings
+	);
+
+}
+add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );
+
+/**
+ * Enqueue backend dashicon
+ *
+ * @since 1.0.0
+ */
+function socialsnap_enqueue_dashicon() {
+
+	wp_enqueue_style(
+		'socialsnap-dashicon',
+		SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-dashicon.css',
+		null,
+		SOCIALSNAP_VERSION
+	);
+}
+add_action( 'admin_enqueue_scripts', 'socialsnap_enqueue_dashicon' );
+
+/**
+ * Build Share URL
+ *
+ * @since 1.0.0
+ * @param $network, Social network
+ * @return string, share URL of the current page
+ */
+function socialsnap_build_share_url( $network, $args = array() ) {
+
+	// Default Args
+	$defaults = array(
+		'post_id'		=> socialsnap_get_current_post_id(),
+		'image'			=> '',
+	);
+
+	$args = wp_parse_args( $args, $defaults );
+
+	if ( '' == $args['post_id'] ) {
+		$args['post_id'] = get_the_ID();
+	}
+
+	// Permalink
+	$args['permalink'] 		= get_permalink( $args['post_id'] );
+
+	if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
+		$args['permalink']	= get_bloginfo( 'url' );
+	}
+
+	$args['permalink'] 		= apply_filters( 'socialsnap_social_share_permalink', $args['permalink'], $network );
+	$encoded_permalink 		= rawurlencode( $args['permalink'] );
+
+	// Title
+	$args['title'] 		= get_the_title( $args['post_id'] );	
+
+	if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
+		$args['title'] 	= get_bloginfo( 'name' );
+	}
+	
+	$args['title'] 		= apply_filters( 'socialsnap_social_share_title', $args['title'], $network );
+	
+	$encoded_title 		= rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
+
+	$url = '#';
+
+	switch ( $network ) {
+
+		case 'twitter' :
+			$related 	= apply_filters( 'socialsnap_twitter_related_users', false );
+			$via 		= apply_filters( 'socialsnap_twitter_via_username',  socialsnap_settings( 'ss_twitter_username' ) );
+			
+			$url = socialsnap_twitter_share_url( 
+				$args['title'],
+				$args['permalink'],
+				$via,
+				$related
+			);
+
+			break;
+
+		case 'facebook' :
+			$url = add_query_arg( array(
+				't' 	=> $encoded_title,
+				'u' 	=> $encoded_permalink,
+			), 'https://www.facebook.com/sharer.php' );
+			break;
+
+		case 'googleplus' : 
+			$url = add_query_arg( array(
+				't' 	=> $encoded_title,
+				'url' 	=> $encoded_permalink,
+			), 'https://plus.google.com/share' );
+			break;
+
+		case 'google' : 
+			$url = add_query_arg( array(
+				't' 	=> $encoded_title,
+				'url' 	=> $encoded_permalink,
+			), 'https://plus.google.com/share' );
+			break;
+
+		case 'linkedin' :
+			$url = add_query_arg( array(
+				'title' 	=> $encoded_title,
+				'url' 		=> $encoded_permalink,
+				'mini'		=> 'true',
+			), 'https://www.linkedin.com/shareArticle' );
+			break;
+
+		case 'pinterest' :
+			if ( $args['image'] ) {
+				$url = add_query_arg( array(
+					'url' 		  => $encoded_permalink,
+					'media'		  => $args['image'],
+					'description' => $encoded_title,
+				), 'https://pinterest.com/pin/create/button/' );
+			}
+			break;
+
+		case 'stumbleupon' :
+			$url = add_query_arg( array(
+				'url' 		=> $encoded_permalink,
+				'title'		=> $encoded_title,
+			), 'https://www.stumbleupon.com/submit' );
+			break;
+
+		case 'tumblr' :
+			$url = add_query_arg( array(
+				'canonicalUrl' 	=> $encoded_permalink,
+				'title'			=> $encoded_title,
+				'posttype'		=> 'link'
+			), 'https://www.tumblr.com/widgets/share/tool' );
+			break;
+
+		case 'envelope' :
+			$url = add_query_arg( array(
+				'body' 		=> $encoded_permalink,
+				'subject'	=> $encoded_title,
+			), 'mailto:' );
+			break;
+
+		default :
+			break;
+	}
+
+	$args = array(
+		'image'		=> $args['image'],
+		'post_id'	=> $args['post_id']
+	);
+
+	$url = apply_filters( 'socialsnap_social_share_url', $url, $network, $args );
+
+	return $url;
+}
+
+/**
+ * Get current page title.
+ *
+ * @since 1.0.0
+ * @return string, Title of the current page
+ */
+function socialsnap_get_current_page_title() {
+
+	$title = get_the_title();
+
+	if ( class_exists( 'WooCommerce' ) && is_checkout() || socialsnap_is_homepage() ) {
+		$title = get_bloginfo( 'name' );
+	}
+
+	return apply_filters( 'socialsnap_social_share_title', $title );
+}
+
+/**
+ * Get current page url.
+ *
+ * @since 1.0.0
+ * @return string, current page url
+ */
+function socialsnap_get_current_url( $post_id = '' ) {
+
+	if ( ! $post_id ) {
+		$post_id 	= get_the_ID();
+	}
+
+	$permalink = get_permalink( $post_id );
+
+	if ( ! is_singular() ) {
+		global $wp;
+		$permalink 	= add_query_arg( $wp->query_string, '', home_url( '/' ) );
+	}
+
+	return apply_filters( 'socialsnap_permalink', $permalink );
+}
+
+/**
+ * Get current page/post ID.
+ *
+ * @since 1.0.0
+ * @return integer, current page ID
+ */
+function socialsnap_get_current_post_id( $permalink = null ) {
+
+	if ( isset( $permalink ) ) {
+		if ( in_array( $permalink, array( home_url(), home_url( '/' ) ) ) ) {
+			$post_id = -1;
+		} else {
+			$post_id = url_to_postid( $permalink );	
+		}
+	} elseif ( is_singular() ) {
+		$post_id = get_the_ID();
+	} elseif ( socialsnap_is_homepage() ) {
+
+		$posts_page = get_option( 'page_for_posts' );
+		$front_page = get_option( 'page_on_front' );
+
+		if ( is_home() && $posts_page ) {
+			$post_id = $posts_page;
+		} elseif ( is_front_page() && $front_page ) {
+			$post_id = $front_page;
+		} else {
+			$post_id = -1;
+		}
+
+	} else {
+		$post_id = 0;
+	}
+
+	return apply_filters( 'socialsnap_current_post_id', $post_id );
+}
+
+/**
+ * Filter Twitter username.
+ *
+ * @since 1.0.0
+ * @param $username, Twitter username that needs to be filtered.
+ * @return string, filtered username without @ and tags.
+ */
+function socialsnap_filter_twitter_username( $username ) {
+	return str_replace( array( '@', ' '), '', strip_tags( stripslashes( $username ) ) );
+}
+add_filter( 'socialsnap_twitter_username', 'socialsnap_filter_twitter_username', 10, 1 );
+
+/**
+ * Twitter Share URL.
+ *
+ * @since 1.0.0
+ * @param 
+ * @return string, Twitter share URL
+ */
+function socialsnap_twitter_share_url( $text, $url, $via = false, $related = false ) {
+
+ 	$url = add_query_arg( array(
+		'text' 		=> urlencode( html_entity_decode( $text, ENT_COMPAT, 'UTF-8' ) ),
+		'url' 		=> urlencode( $url ),
+	), 'https://twitter.com/intent/tweet' );
+
+	if ( $via ) {
+		$url = add_query_arg( array (
+			'via' 	=> apply_filters( 'socialsnap_twitter_username', $via )
+		), $url );
+	}
+
+	if ( $related ) {
+		$url = add_query_arg( array (
+			'related' 	=> urlencode( $related )
+		), $url );
+	}
+
+	return apply_filters( 'socialsnap_twitter_share_url', $url );
+}
+
+/**
+ * Array of social share networks.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_social_share_networks() {
+	
+	$networks = array(
+		'facebook'		=> 'Facebook',
+		'twitter'		=> 'Twitter',
+		'googleplus'	=> 'Google+',
+		'linkedin'		=> 'LinkedIn',
+		'stumbleupon' 	=> 'StumbleUpon',
+		'envelope'		=> 'Email',
+		'print'			=> __( 'Print', 'socialsnap' ),
+		'copy'			=> __( 'Copy Link', 'socialsnap' ),
+	);
+
+	return apply_filters( 'socialsnap_social_share_networks', $networks );
+}
+
+/**
+ * Array of social follow networks.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_social_follow_networks() {
+
+	$networks = array(
+		'facebook'		=> 'Facebook',
+		'twitter'		=> 'Twitter',
+		'pinterest'		=> 'Pinterest',
+		'instagram'		=> 'Instagram',
+		'tumblr'		=> 'Tumblr',
+	);
+
+	return apply_filters( 'socialsnap_social_follow_networks', $networks );
+}
+
+/**
+ * Array of share social network colors.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_network_color( $network ) {
+
+	$colors = array(
+		'facebook'		=> '#3b5998',
+		'twitter'		=> '#1da1f2',
+		'ctt'			=> '#1da1f2',
+		'googleplus'	=> '#ea4335',
+		'google' 		=> '#ea4335',
+		'envelope'		=> '#323b43',
+		'pinterest' 	=> '#bd081c',
+		'linkedin' 		=> '#0077b5',
+		'tumblr' 		=> '#36465d',
+		'stumbleupon' 	=> '#eb4924',
+		'copy' 			=> '#323b43',
+		'other' 		=> '#323b43',
+		'instagram' 	=> '#c13584',
+	);
+
+	$colors = apply_filters( 'socialsnap_network_colors', $colors );
+
+	return isset( $colors[ $network ] ) ? $colors[ $network ] : '#333';
+}
+
+/**
+ * Get Network name by network ID.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_network_name( $network ) {
+	
+	$networks = array();
+	
+	$networks = array_merge (
+		socialsnap_get_social_share_networks(),
+		socialsnap_get_social_follow_networks()
+	);
+	
+	$networks = array_merge( 
+		$networks, 
+		array( 
+			'google'	=> 'Google',
+		) 
+	);
+
+	$networks = array_merge( 
+		$networks, 
+		array( 
+			'other' => __( 'Other', 'socialsnap' ),
+			'ctt'	=> __( 'Click to Tweet', 'socialsnap' )
+		) 
+	);
+
+	if ( isset( $networks[ $network ] ) ) {
+		return $networks[ $network ];
+	}
+
+	return false;
+}
+
+/**
+ * Array of share social networks for mobile only.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_mobile_only_social_share_networks() {
+	
+	$networks = array();
+
+	return apply_filters( 'socialsnap_social_share_networks_mobile_only', $networks );
+}
+
+/**
+ * Array of share social networks that have share count API support.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_get_social_share_networks_with_api() {
+
+	$networks = array(
+		'facebook',
+		'stumbleupon',
+	);
+
+	return apply_filters( 'socialsnap_social_share_networks_with_api', $networks );
+}
+
+/**
+ * Array of share social networks that have share count API but don't require authentication.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_social_follow_networks_automatic() {
+
+	$networks = array(
+		'pinterest'
+	);
+
+	return apply_filters( 'socialsnap_social_follow_networks_automatic', $networks );
+}
+
+/**
+ * Array of follow social networks that have share count API support.
+ *
+ * @since 1.0.0
+ * @return array, Social networks
+ */
+function socialsnap_social_follow_networks_with_api() {
+
+	$networks = array(
+	);
+
+	return apply_filters( 'socialsnap_social_follow_networks_with_api', $networks );
+}
+
+/**
+ * Insert into array before specified key.
+ *
+ * @since 1.0.0
+ * @return array, array with inserted $new value
+ */
+function socialsnap_array_insert( $array, $pairs, $key, $position = 'after' ) {
+
+	$key_pos = array_search( $key, array_keys( $array ) );
+		
+	if ( 'after' == $position ) {
+		$key_pos++;
+	}
+
+	if ( false !== $key_pos ) {
+		$result = array_slice( $array, 0, $key_pos );
+		$result = array_merge( $result, $pairs );
+		$result = array_merge( $result, array_slice( $array, $key_pos ) );
+	} else {
+		$result = array_merge( $array, $pairs );
+	}
+
+	return $result;
+}
+
+/**
+ * Filter function to remove premium social networks if Pro was disabled.
+ *
+ * @since 1.0.0
+ * @return array, array of allowed social networks
+ */
+function socialsnap_verify_social_share_networks( $networks ) {
+
+	$allowed_networks = array_keys( socialsnap_get_social_share_networks() );
+	
+	if ( is_array( $networks ) && ! empty( $networks ) ) {
+
+		unset( $networks['order'] );
+
+		foreach ( $networks as $id => $settings ) {
+			if ( ! in_array( $id, $allowed_networks, true ) ) {
+				unset( $networks[ $id ] );
+			}
+		}
+
+		$networks['order'] = implode(';', array_keys( $networks ) );
+	}
+
+	return $networks;
+}
+add_filter( 'socialsnap_filter_social_share_networks', 'socialsnap_verify_social_share_networks', 10, 1 );
+
+/**
+ * Filter function to remove premium social networks if Pro was disabled.
+ *
+ * @since 1.0.0
+ * @return array, array of allowed social networks
+ */
+function socialsnap_verify_social_follow_networks( $networks ) {
+
+	$allowed_networks = array_keys( socialsnap_get_social_follow_networks() );
+	
+	if ( is_array( $networks ) && ! empty( $networks ) ) {
+
+		unset( $networks['order'] );
+
+		foreach ( $networks as $id => $settings ) {
+			if ( ! in_array( $id, $allowed_networks, true ) ) {
+				unset( $networks[ $id ] );
+			}
+		}
+
+		$networks['order'] = implode(';', array_keys( $networks ) );
+	}
+
+	return $networks;
+}
+add_filter( 'socialsnap_filter_social_follow_networks', 'socialsnap_verify_social_follow_networks' );
+
+/**
+ * Return an array of registered post types slugs and names.
+ *
+ * @since 1.0.0
+ * @return array, array of post types
+ */
+function socialsnap_get_post_types() {
+
+	$post_types = get_post_types( array( 'public' => true, '_builtin' => false ) );
+
+	// The array we wish to return
+	$return_post_types = array();
+
+	foreach ( $post_types as $post_type ) {
+		$post_type_object 				= get_post_type_object( $post_type );
+		$return_post_types[$post_type] 	= $post_type_object->labels->singular_name;
+	}
+
+	return apply_filters( 'socialsnap_get_post_types', $return_post_types );
+}
+
+/**
+ * Return an array of available social share positions.
+ *
+ * @since 1.0.0
+ * @return array, array of post types
+ */
+function socialsnap_get_social_share_positions() {
+
+	$positions = array(
+		'sidebar',
+		'inline_content',
+		'on_media',
+	);
+
+	return apply_filters( 'socialsnap_social_share_positions', $positions );
+}
+
+/**
+ * Check if current page is homepage.
+ *
+ * @since 1.0.0
+ * @return boolean
+ */
+function socialsnap_is_homepage() {
+	return is_home() || is_front_page();
+}
+
+/**
+ * Get post excert for specific post.
+ *
+ * @since 1.0.0
+ * @return boolean
+ */
+function socialsnap_get_excerpt( $post_id = '' ) {
+	
+	if ( '' === $post_id ) {
+		$post_id = get_the_ID();
+	}
+
+	$excerpt 		= '';
+	$excerpt_length = apply_filters( 'excerpt_length', 100 );
+	$excerpt_more	= apply_filters( 'excerpt_more', ' ', '...' );
+	$the_post	 	= get_post( $post_id );
+
+	// User defined excerpt
+	if ( has_excerpt( $post_id ) ) {
+		$excerpt = $the_post->post_excerpt;
+	} else {
+		$excerpt = $the_post->post_content;
+	}
+
+	// Remove script and style tags
+	$excerpt = preg_replace( '/(<script[^>]*>.+?<\/script>|<style[^>]*>.+?<\/style>)/s', '', $excerpt );
+	$excerpt = strip_tags( strip_shortcodes( $excerpt ) );
+	$excerpt = preg_replace( '/\[[^\]]+\]/', '', $excerpt );
+	$excerpt = str_replace( ']]>', ']]&gt;', $excerpt );
+	$excerpt = strip_tags( $excerpt );
+
+	$words	 = preg_split( "/[\n\r\t ]+/", $excerpt, $excerpt_length + 1, PREG_SPLIT_NO_EMPTY );
+
+	if ( count( $words ) > $excerpt_length ) {
+		array_pop( $words );
+		$excerpt = implode( ' ', $words );
+	}
+
+	$excerpt = preg_replace( "/\r|\n/", '', $excerpt );
+
+	return $excerpt;
+}
+
+/**
+ * Convert curly quotes to straight quotes.
+ *
+ * @since  1.0.0
+ * @param  string $content A string of text to be filtered
+ * @return string $content The modified string of text
+ */
+function socialsnap_smart_quotes( $content ) {
+	$content = str_replace( '"', '\'', $content );
+	$content = str_replace( '&#8220;', '\'', $content );
+	$content = str_replace( '&#8221;', '\'', $content );
+	$content = str_replace( '&#8216;', '\'', $content );
+	$content = str_replace( '&#8217;', '\'', $content );
+	return $content;
+}
+
+/**
+ * Return array of Post Type IDs.
+ *
+ * @since  1.0.0
+ * @param  array $args custom args for get_post_types function
+ * @return array $post_types, array of all registered public post types IDs.
+ */
+function socialsnap_get_post_types_ids( $args = array() ) {
+
+	if ( empty( $array ) ) {
+		$post_types = array_merge( 
+			get_post_types( array( 'public' => true, '_builtin' => false ) ), 
+			get_post_types( array( 'public' => true, '_builtin' => true ) )
+		);
+	} else {
+		$post_types = get_post_types( $args );
+	}
+
+	return apply_filters( 'socialsnap_post_types_ids', $post_types );
+}
+
+/**
+ * Get user IP.
+ *
+ * @since 1.0.0
+ * @return string
+ */
+function socialsnap_get_ip() {
+
+	$ip = '127.0.0.1';
+
+	if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
+		$ip = $_SERVER['HTTP_CLIENT_IP'];
+	} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+		$ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+	} elseif( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
+		$ip = $_SERVER['REMOTE_ADDR'];
+	}
+	// Fix potential CSV returned from $_SERVER variables
+	$ip_array = array_map( 'trim', explode( ',', $ip ) );
+	return $ip_array[0];
+}
+
+/**
+ * Format number to display rounded thouhsands.
+ *
+ * @since 1.0.0
+ * @return string
+ */
+function socialsnap_format_number( $number ) {
+
+	if ( ! isset( $number ) ) {
+		return 0;
+	}
+
+	$number = intval( $number );
+	
+	if ( $number < 1000 ) {
+		$number = number_format( $number, 0, '.', ',' );
+	} elseif ( $number < 1000000 ) {
+		$number /= 1000;
+		$number = number_format( $number, 1, '.', ',' ) . 'K';
+	} else {
+		$number /= 1000000;
+		$number = number_format( $number, 1, '.', ',' ) . 'M';
+	}
+
+	$number = str_replace( '.0', '', $number );
+	
+	return $number;
+}
+
+/**
+ * Add a row to Social Snap Statistics DB if no similar rows exist.
+ *
+ * @since 1.0.0
+ * @return string
+ */
+function socialsnap_add_to_stats_db( $data ) {
+
+	$network 	= isset( $data['network'] ) 	? sanitize_text_field( $data['network'] ) 			: '';
+	$post_id 	= isset( $data['post_id'] )		? intval( sanitize_text_field( $data['post_id'] ) )	: '';
+	$type 		= isset( $data['type'] )		? sanitize_text_field( $data['type'] )				: '';
+	$user_ip 	= isset( $data['ip_address'] )	? $data['ip_address'] 								: socialsnap_get_ip();
+	$count 		= isset( $data['count'] ) 		? intval( $data['count'] ) : 0;
+
+	$stats 		= array(
+		'post_id'		=> $post_id,
+		'network'		=> $network,
+		'type'			=> $type,	
+	);
+
+	// User IP is not required fro API Counts, but count parameter should be checked.
+	if ( false === strpos( $stats['type'], 'api' ) ) {
+		$stats['ip_address'] = $user_ip;
+	} else {
+		$stats['count'] = $count;
+	}
+
+	// Click to tweet requires URL to make a unique statistic row.
+	if ( 'ctt' == $stats['type'] || false !== strpos( $stats['type'], 'api' ) ) {
+		$stats['url'] = isset( $data['url'] ) ? esc_url_raw( $data['url'] ) : '';
+	}
+
+	$results = socialsnap()->stats->get_stats( $stats );
+
+	// If this row already exists, do nothing.
+	if ( $results ) {
+		return null;
+	}
+
+	$stats['location'] 	= isset( $data['location'] ) 	? sanitize_text_field( $data['location'] ) 	: '';
+	$stats['url']		= isset( $data['url'] )			? esc_url_raw( $data['url']	)				: '';
+	$stats['post_type']	= get_post_type( $post_id );
+	$stats['count']		= $count;
+
+	// Add row to table
+	socialsnap()->stats->add( $stats );
+
+	if ( false !== strpos( $type, 'api' ) ) {
+		return;
+	}
+
+	$stats = array(
+		'post_id'	=> $post_id,
+		'network' 	=> $network,
+		'type'		=> $type,
+	);
+
+	return socialsnap()->stats->get_stats( $stats, true );
+}
+
+/**
+ * Check if we're on Gutenberg Editor.
+ *
+ * @since 1.0.0
+ * @return string
+ */
+function socialsnap_is_gutenberg() {
+	global $pagenow;
+
+	return ( defined( 'GUTENBERG_VERSION' ) || defined( 'GUTENBERG_DEVELOPMENT_MODE' ) ) && in_array( $pagenow, array( 'post.php', 'post-new.php' ), true ) && ! isset( $_REQUEST['classic-editor'] );
+}
+
+/**
+ * Display a notice from SocialSnap.com
+ *
+ * @since 1.0.0
+ */
+function socialsnap_get_remote_notice() {
+
+	// User disabled these notices.
+	if ( socialsnap_settings( 'ss_remove_notices' ) ) {
+		return;
+	}
+
+	// Get stored notice
+	$notice = get_transient( 'socialsnap_remote_notice' );
+
+	// Display the notice only if exists and is not dismissed by viewer
+	if ( $notice && ! socialsnap()->pro && ( ! isset( $_COOKIE['socialsnap_dismissed_remote_notice'] ) || ! $_COOKIE['socialsnap_dismissed_remote_notice'] ) ) { ?>
+		<div class="socialsnap-remote-notice notice notice-info is-dismissible">
+			<p><?php echo $notice; ?></p>
+		</div>
+		<script type="text/javascript">
+			jQuery( '#wpwrap' ).on( 'click', '.socialsnap-remote-notice .notice-dismiss', function(e) {
+				document.cookie = "socialsnap_dismissed_remote_notice=1; max-age=604800; path=/";
+			});
+		</script>
+	<?php } 
+}
+add_action( 'admin_notices', 'socialsnap_get_remote_notice' );
+
+/**
+ * Get a notice from SocialSnap.com.
+ * Update notice dismissed cookie.
+ *
+ * @since 1.0.0
+ */
+function socialsnap_remote_notice_cookie() {
+
+	// User disabled these notices.
+	if ( socialsnap_settings( 'ss_remove_notices' ) ) {
+		return;
+	}
+
+	// Notice exists, don't update yet.
+	if ( false !== get_transient( 'socialsnap_remote_notice' ) ) {
+		return;
+	}
+
+	$args = array(
+		'user-agent' => 'SocialSnap/' . SOCIALSNAP_VERSION . '; ' . home_url(),
+	);	
+
+	// Remote URL
+	$url = 'https://socialsnap.com/wp-json/api/v1/notice';
+
+	// Add PRO flag
+	if ( socialsnap()->pro ) {
+		$url = add_query_arg( array(
+			'pro'	=> true,
+		), $url );
+	}
+
+	// Request a notice
+	$request = wp_remote_get( $url, $args );
+
+	// There was an issue retrieving the latest notice. Return and try again next time.
+	if ( is_wp_error( $request ) || 200 !== wp_remote_retrieve_response_code( $request ) ) {
+		return;
+	} 
+
+	// Get the notice
+	$notice = wp_remote_retrieve_body( $request );
+	$notice = json_decode( $notice, true );
+
+	// Store for a week
+	set_transient( 'socialsnap_remote_notice', $notice, 60*60*25*7 );
+
+	// Remove dismissed cookie
+	if ( isset( $_COOKIE['socialsnap_dismissed_remote_notice'] ) ) {
+		unset( $_COOKIE['socialsnap_dismissed_remote_notice'] );
+		setcookie( 'socialsnap_dismissed_remote_notice', 0, time() - 1, '/');
+	}
+}
+add_action( 'admin_init', 'socialsnap_remote_notice_cookie' );
+
+/**
+ * Upgrade button on settings panel.
+ *
+ * @since 1.0.0
+ */
+function socialsnap_settings_upgrade_button() { ?>
+
+	<a href="<?php echo socialsnap_upgrade_link(); ?>" class="ss-settings-upgrade-feature" target="_blank">
+		<?php _e( 'Upgrade', 'socialsnap' ); ?>	
+	</a>
+
+	<?php
+}
+
+/**
+ * Upgrade URL.
+ *
+ * @since 1.0.0
+ */
+function socialsnap_upgrade_link() {
+	return 'https://socialsnap.com/features/?utm_source=WordPress&utm_medium=link&utm_campaign=liteplugin';
+}
+
+/**
+ * Check if feature is available.
+ *
+ * @since 1.0.0
+ */
+function socialsnap_settings_require_upgrade( $settings ) {
+
+	$return = isset( $settings['pro'] ) && $settings['pro'] && ! class_exists( 'SocialSnap_Pro' );
+
+	return $return;
+}
+
+/**
+ * "Powered by Social Snap" signature
+ *
+ * @since 1.0.0
+ */
+function socialsnap_signature() { 
+
+	$output = '<div class="ss-powered-by">Powered by <a href="https://socialsnap.com/?utm_source=WordPress&utm_medium=link&utm_campaign=inthewild" target="_blank" rel="nofollow"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
+
+	echo apply_filters( 'socialsnap_signature', $output );
+}
+
+/**
+ * Deactivated Main Social Snap plugin.
+ *
+ * @since 1.0.0
+ */
+function socialsnap_deactivated_plugin() {
+
+	// Hook for add-ons
+	do_action( 'socialsnap_deactivated' );
+}
+add_action( 'deactivated_plugin', 'socialsnap_deactivated_plugin' );
+
+/**
+ * Get array of values for $key meta key.
+ *
+ * @param string $key
+ * @since 1.0.0
+ */
+function socialsnap_get_meta_values( $key = '' ) {
+
+	if ( empty( $key ) )
+		return;
+	
+	global $wpdb;
+
+	$sql = "
+		SELECT p.ID, pm.meta_value FROM {$wpdb->postmeta} pm
+		LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+		WHERE pm.meta_key = '%s' 
+		AND p.post_status = '%s' 
+	";
+
+	$results 	= $wpdb->get_results( $wpdb->prepare( $sql, $key, 'publish' ));
+	$return 	= array();
+
+	if ( is_array( $results ) && ! empty( $results ) ) {
+		foreach ( $results as $result ) {
+			$return[ $result->ID ] = $result->meta_value;
+		}
+	}
+
+	return $return;
+}
+
+/**
+ * Queries the remote URL via wp_remote_post and returns a json decoded response.
+ *
+ * @since 1.0.0
+ * @param string $action        The name of the $_POST action var.
+ * @param array $body           The content to retrieve from the remote URL.
+ * @param array $headers        The headers to send to the remote URL.
+ * @param string $return_format The format for returning content from the remote URL.
+ * @return string|bool          Json decoded response on success, false on failure.
+ */
+function socialsnap_perform_remote_request( $action, $body = array(), $headers = array(), $return_format = 'json', $remote_url = SOCIALSNAP_API ) {
+
+	// Build the body of the request.
+	$body = wp_parse_args(
+		$body,
+		array(
+			'tgm-updater-action'     => $action,
+			'tgm-updater-key'        => isset( $body['tgm-updater-key'] ) ? $body['tgm-updater-key'] : '',
+			'tgm-updater-wp-version' => get_bloginfo( 'version' ),
+			'tgm-updater-referer'    => site_url(),
+		)
+	);
+	$body = http_build_query( $body, '', '&' );
+
+	// Build the headers of the request.
+	$headers = wp_parse_args(
+		$headers,
+		array(
+			'Content-Type'   => 'application/x-www-form-urlencoded',
+			'Content-Length' => strlen( $body )
+		)
+	);
+
+	// Setup variable for wp_remote_post.
+	$post = array(
+		'headers'   => $headers,
+		'body'      => $body,
+	);
+
+	// Perform the query and retrieve the response.
+	$response      = wp_remote_post( $remote_url, $post );
+	$response_code = wp_remote_retrieve_response_code( $response );
+	$response_body = wp_remote_retrieve_body( $response );
+
+	// Bail out early if there are any errors.
+	if ( 200 != $response_code || is_wp_error( $response_body ) ) {
+		return false;
+	}
+
+	// Return the json decoded content.
+	return json_decode( $response_body );
+}
