@@ -193,7 +193,7 @@ class SocialSnap_Field_social_follow_networks {
 							<!-- Profile URL -->
 							<label for="<?php echo $this->id; ?>_<?php echo $network_id; ?>_profile_url">
 								<strong><?php _e( 'Profile URL', 'socialsnap' ); ?></strong>
-								<?php _e( 'Enter your profile URL.', 'socialsnap' ); ?>
+								<?php _e( 'Enter your profile URL (including http://).', 'socialsnap' ); ?>
 							</label><br/>
 
 							<input type="text" name="<?php echo $this->id; ?>[<?php echo $network_id; ?>][profile][url]" id="<?php echo $this->id; ?>_<?php echo $network_id; ?>_profile_url" placeholder="<?php _e('http://') ?>" value="<?php echo ( isset( $this->value[ $network_id ]['profile']['url'] ) ? $this->value[ $network_id ]['profile']['url'] : '' ); ?>"<?php echo $readonly_field; ?> class="ss-follow-username-profile"/>

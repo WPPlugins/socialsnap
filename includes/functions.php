@@ -68,6 +68,7 @@ function socialsnap_enqueue_assets() {
 		'ajaxurl' 			=> admin_url( 'admin-ajax.php' ),
 		'on_media_width'	=> socialsnap_settings( 'ss_ss_on_media_minwidth' ),
 		'on_media_height'	=> socialsnap_settings( 'ss_ss_on_media_minheight' ),
+		'nonce'				=> wp_create_nonce( 'socialsnap-nonce' ),
 	);
 
 	$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
@@ -802,11 +803,21 @@ function socialsnap_add_to_stats_db( $data ) {
 		$stats['url'] = isset( $data['url'] ) ? esc_url_raw( $data['url'] ) : '';
 	}
 
-	$results = socialsnap()->stats->get_stats( $stats );
+	// Remove the IP Address if GDPR compliancy is enabled.
+	if ( socialsnap_settings( 'ss_remove_user_data' ) ) {
 
-	// If this row already exists, do nothing.
-	if ( $results ) {
-		return null;
+		// Remove the IP Address
+		$stats['ip_address'] = '';
+
+	} else {
+
+		// Only check if we have a record if we have IP set.
+		$results = socialsnap()->stats->get_stats( $stats );
+
+		// If this row already exists, do nothing.
+		if ( $results ) {
+			return null;
+		}
 	}
 
 	$stats['location'] 	= isset( $data['location'] ) 	? sanitize_text_field( $data['location'] ) 	: '';
@@ -841,90 +852,6 @@ function socialsnap_is_gutenberg() {
 
 	return ( defined( 'GUTENBERG_VERSION' ) || defined( 'GUTENBERG_DEVELOPMENT_MODE' ) ) && in_array( $pagenow, array( 'post.php', 'post-new.php' ), true ) && ! isset( $_REQUEST['classic-editor'] );
 }
-
-/**
- * Display a notice from SocialSnap.com
- *
- * @since 1.0.0
- */
-function socialsnap_get_remote_notice() {
-
-	// User disabled these notices.
-	if ( socialsnap_settings( 'ss_remove_notices' ) ) {
-		return;
-	}
-
-	// Get stored notice
-	$notice = get_transient( 'socialsnap_remote_notice' );
-
-	// Display the notice only if exists and is not dismissed by viewer
-	if ( $notice && ! socialsnap()->pro && ( ! isset( $_COOKIE['socialsnap_dismissed_remote_notice'] ) || ! $_COOKIE['socialsnap_dismissed_remote_notice'] ) ) { ?>
-		<div class="socialsnap-remote-notice notice notice-info is-dismissible">
-			<p><?php echo $notice; ?></p>
-		</div>
-		<script type="text/javascript">
-			jQuery( '#wpwrap' ).on( 'click', '.socialsnap-remote-notice .notice-dismiss', function(e) {
-				document.cookie = "socialsnap_dismissed_remote_notice=1; max-age=604800; path=/";
-			});
-		</script>
-	<?php } 
-}
-add_action( 'admin_notices', 'socialsnap_get_remote_notice' );
-
-/**
- * Get a notice from SocialSnap.com.
- * Update notice dismissed cookie.
- *
- * @since 1.0.0
- */
-function socialsnap_remote_notice_cookie() {
-
-	// User disabled these notices.
-	if ( socialsnap_settings( 'ss_remove_notices' ) ) {
-		return;
-	}
-
-	// Notice exists, don't update yet.
-	if ( false !== get_transient( 'socialsnap_remote_notice' ) ) {
-		return;
-	}
-
-	$args = array(
-		'user-agent' => 'SocialSnap/' . SOCIALSNAP_VERSION . '; ' . home_url(),
-	);	
-
-	// Remote URL
-	$url = 'https://socialsnap.com/wp-json/api/v1/notice';
-
-	// Add PRO flag
-	if ( socialsnap()->pro ) {
-		$url = add_query_arg( array(
-			'pro'	=> true,
-		), $url );
-	}
-
-	// Request a notice
-	$request = wp_remote_get( $url, $args );
-
-	// There was an issue retrieving the latest notice. Return and try again next time.
-	if ( is_wp_error( $request ) || 200 !== wp_remote_retrieve_response_code( $request ) ) {
-		return;
-	} 
-
-	// Get the notice
-	$notice = wp_remote_retrieve_body( $request );
-	$notice = json_decode( $notice, true );
-
-	// Store for a week
-	set_transient( 'socialsnap_remote_notice', $notice, 60*60*25*7 );
-
-	// Remove dismissed cookie
-	if ( isset( $_COOKIE['socialsnap_dismissed_remote_notice'] ) ) {
-		unset( $_COOKIE['socialsnap_dismissed_remote_notice'] );
-		setcookie( 'socialsnap_dismissed_remote_notice', 0, time() - 1, '/');
-	}
-}
-add_action( 'admin_init', 'socialsnap_remote_notice_cookie' );
 
 /**
  * Upgrade button on settings panel.

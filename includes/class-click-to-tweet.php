@@ -218,7 +218,7 @@ class SocialSnap_Click_To_Tweet {
 	public function add_to_stats_db() {
 
 		// Security check
-		check_ajax_referer( 'socialsnap-ctt-add-to-db', 'security' );
+		check_ajax_referer( 'socialsnap-nonce' );
 
 		// Data is required
 		if ( ! isset( $_POST['ss_click_data'] ) ) {

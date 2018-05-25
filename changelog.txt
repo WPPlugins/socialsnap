@@ -1,4 +1,12 @@
 == Changelog ==
 
+= 1.0.1 =
+- Added: GDPR Compliance options.
+- Added: Placement option for total share count on inline share buttons.
+- Fixed: Compatibility issues with cache plugins.
+- Fixed: Minor CSS issues with Click to Tweet boxes.
+- Fixed: On Media styling issues.
+- Fixed: Gutenberg compatibility.
+
 = 1.0.0 =
 * Initial release.

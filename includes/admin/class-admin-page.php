@@ -31,8 +31,6 @@ class SocialSnap_Admin_Page {
 		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
 
 		// Add filters for WordPress header and footer text
-		add_filter( 'update_footer', 		 array( $this, 'filter_update_footer' ), 	 999 );
-		add_filter( 'admin_footer_text', 	 array( $this, 'filter_admin_footer_text' ), 999 );
 		add_action( 'in_admin_header', 		 array( $this, 'admin_header' ),  			 100 );
 	}
 
@@ -78,38 +76,6 @@ class SocialSnap_Admin_Page {
 			$strings
 		);
 
-	}
-
-	/**
-	 * Filter WordPress footer right text to display our text.
-	 *
-	 * @since 1.0.0
-	 */
-	public function filter_update_footer( $old ) {
-
-		// Only do this if we are on one of our plugin pages
-		if ( strpos( get_current_screen()->base, 'socialsnap' ) !== false ) {
-			return false;  
-		} else {
-			return $old;
-		}
-	}
-
-	/**
-	 * Filter WordPress footer left text to display our text.
-	 *
-	 * @since 1.0
-	 */
-	public function filter_admin_footer_text( $text ) {
-
-		// Only do this if we are on one of our plugin pages
-		if ( strpos( get_current_screen()->base, 'socialsnap' ) !== false ) {
-
-			$url  = 'https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post';
-			$text = sprintf( __( 'If you like <strong>Social Snap</strong> please leave us a <a href="%s" target="_blank" rel="noopener">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating to help us spread the word. Thank you!', 'socialsnap' ), $url );
-		}
-
-		return $text;
 	}
 
 	/**

@@ -124,7 +124,7 @@ class SocialSnap_Plugin_Compatibility {
 
 		$deactivate_url = admin_url() . wp_nonce_url( 'plugins.php?action=deactivate&amp;plugin=floating-social-bar%2Ffloating-social-bar.php&amp;plugin_status=all&amp;paged=1&amp;s', 'deactivate-plugin_' . $plugin_file );
 
-		echo '<div class="notice notice-info is-dismissible"><p>' . sprintf( __( 'Floating Social Bar is now <strong>Social Snap</strong>. Please %1$sdeactivate Floating Social Bar%2$s plugin.', 'socialsnap' ), '<a href="'. $deactivate_url .'">', '</a>' ) . '</p></div>';
+		echo '<div class="notice notice-info is-dismissible"><p>' . sprintf( __( '<strong>Social Snap</strong> plugin is the official replacement for Floating Social Bar plugin. Please %1$sdeactivate Floating Social Bar%2$s plugin. No worries, your settings are saved in Social Snap settings.', 'socialsnap' ), '<a href="'. $deactivate_url .'">', '</a>' ) . '</p></div>';
 		
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );

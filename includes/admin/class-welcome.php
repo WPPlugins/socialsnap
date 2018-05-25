@@ -294,7 +294,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 			<div class="ss-welcome-testimonials ss-welcome-section ss-clearfix"<?php echo $margin_top; ?>>
 
 				<div class="ss-testimonial">
-					<p><?php _e( 'Social Snap is one of the most frequently used plugins I use to drive traffic and engagement. It\'s a necessity if you\'re serious about your social strategy.', 'socialsnap' ); ?></p>
+					<p><?php _e( "Social Snap is loaded with everything that you need for a killer social media strategy. If you're serious about driving more traffic and engagement, then you need to get it now!", "socialsnap" ); ?></p>
 
 					<div class="ss-testimonial-stars">
 						<i class="dashicons dashicons-star-filled"></i>
@@ -305,7 +305,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 					</div><!-- END .ss-testimonials-stars -->
 
 					<div class="ss-testimonial-details">
-						<img class="ss-testimonial-avatar" src="<?php echo SOCIALSNAP_PLUGIN_URL . '/assets/images/syed.png'; ?>" width="48" height="48" alt="Avatar" />
+						<img class="ss-testimonial-avatar" src="<?php echo SOCIALSNAP_PLUGIN_URL . '/assets/images/syed.png'; ?>" width="48" height="48" alt="Syed Balkhi, WPBeginner" />
 
 						<div class="ss-testimonial-author">
 							<div>Syed Balkhi</div>

@@ -503,7 +503,7 @@ $config = array(
 						'id'			=> 'ss_ss_inline_content_total_count',
 						'name'			=> esc_html__( 'Total Shares', 'socialsnap' ),
 						'type'			=> 'toggle',
-						'desc'			=> __( 'Enable total shares counter.', 'socialsnap' ),
+						'desc'			=> __( 'Enable Total Shares counter.', 'socialsnap' ),
 						'default'		=> false,
 						'dependency'	=> array(
 							'element'	=> 'ss_ss_inline_content_enabled',
@@ -516,7 +516,7 @@ $config = array(
 						'name'			=> esc_html__( 'Total Shares Style', 'socialsnap' ),
 						'type'			=> 'dropdown',
 						'pro'			=> true,
-						'desc' 			=> __( 'Choose total shares style.', 'socialsnap' ),
+						'desc' 			=> __( 'Choose Total Shares style.', 'socialsnap' ),
 						'options'		=> array(
 							'none'		=> __( 'Default', 'socialsnap' ),
 							'icon'		=> __( 'With Icon', 'socialsnap' ),
@@ -524,6 +524,23 @@ $config = array(
 							'both'		=> __( 'With Icon + Separator', 'socialsnap' ),
 						),
 						'default'		=> 'separator',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_inline_content_total_count',
+							'value'		=> 'true',
+						),
+					),
+
+					'ss_ss_inline_content_total_share_placement' => array(
+						'id'			=> 'ss_ss_inline_content_total_share_placement',
+						'name'			=> esc_html__( 'Total Shares Placement', 'socialsnap' ),
+						'type'			=> 'dropdown',
+						'pro'			=> true,
+						'desc' 			=> __( 'Choose between left and right placement for Total Shares counter.', 'socialsnap' ),
+						'options'		=> array(
+							'left'	=> __( 'Left', 'socialsnap' ),
+							'right'	=> __( 'Right', 'socialsnap' ),
+						),
+						'default'		=> 'left',
 						'dependency'	=> array(
 							'element'	=> 'ss_ss_inline_content_total_count',
 							'value'		=> 'true',
@@ -1087,6 +1104,27 @@ $config = array(
 						'name'			=> esc_html__( 'Warning: ', 'socialsnap' ),
 						'desc'			=> esc_html__( 'This will remove all stored data.', 'socialsnap' ),
 						'type'			=> 'note',
+						'default'		=> false,
+					),
+				),
+			),
+			'ss_gdpr' => array(
+				'id' 			=> 'ss_gdpr',
+				'name' 			=> __( 'GDPR Compliance', 'socialsnap' ),
+				'parent_name'	=> __( 'Advanced', 'socialsnap' ),
+				'fields'		=> array(
+					'ss_remove_cookies' => array(
+						'id'			=> 'ss_remove_cookies',
+						'name'			=> esc_html__( 'Disable User Cookies', 'socialsnap' ),
+						'desc'			=> __( 'Check this to disable user cookies. This will cause innacurate view counts.', 'socialsnap' ),
+						'type'			=> 'toggle',
+						'default'		=> false,
+					),
+					'ss_remove_user_data' => array(
+						'id'			=> 'ss_remove_user_data',
+						'name'			=> esc_html__( 'Disable User Data', 'socialsnap' ),
+						'desc'			=> __( 'Check this to disable storing the user IP address. This will cause innacurate click share counts.', 'socialsnap' ),
+						'type'			=> 'toggle',
 						'default'		=> false,
 					),
 				),

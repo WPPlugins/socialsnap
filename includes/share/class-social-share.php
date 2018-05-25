@@ -65,7 +65,7 @@ class SocialSnap_Social_Share {
 		$this->positions = socialsnap_get_social_share_positions();
 
 		// Crate marker that shares have expired and to fetch new
-		if ( ! is_admin() && socialsnap_share_count_expired( socialsnap_get_current_url(), socialsnap_get_current_post_id() ) ) {
+		if ( ! is_admin() ) {
 			add_action( 'wp_footer', array( $this, 'share_count_cache_expired' ), 99 );
 		}
 	}
@@ -110,18 +110,25 @@ class SocialSnap_Social_Share {
 
 				case 'inline_content' :
 
-					if ( is_singular() || socialsnap_settings( 'ss_ss_inline_content_full_content' ) ) {
-						add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 20 ); 
-					} else {
-						add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 20 );
+					if ( ! is_admin() ) {
+
+						if ( is_singular() || socialsnap_settings( 'ss_ss_inline_content_full_content' ) ) {
+							add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 20 ); 
+						} else {
+							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 20 );
+						}
 					}
 
 					break;
 
 				case 'on_media' :
-					add_filter( 'the_content', array( $this, 'filter_content_on_media_share' ), 20 ); 
-					add_filter( 'post_thumbnail_html', array( $this, 'filter_content_on_media_share' ) );
-					add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'filter_content_on_media_share' ), 20 ); 
+
+					if ( ! is_admin() ) {
+						add_filter( 'the_content', array( $this, 'filter_content_on_media_share' ), 30 ); 
+						add_filter( 'post_thumbnail_html', array( $this, 'filter_content_on_media_share' ), 30 );
+						add_filter( 'woocommerce_single_product_image_thumbnail_html', array( $this, 'filter_content_on_media_share' ), 30 ); 
+					}
+
 					break;
 
 				default:
@@ -430,10 +437,12 @@ class SocialSnap_Social_Share {
 			// Get classes from img
 			preg_match( '@class="([^"]+)"@' , $image , $image_classes );
 
-			$image_class = 'ss-on-media-container';
+			$image_class 		= 'ss-on-media-container';
+			$image_wrap_class 	= 'ss-on-media-image-wrap';
 
 			if ( isset( $image_classes[1] ) ) {
-				$image_class .= ' ' . $image_classes[1];
+				$image_class 		.= ' ' . $image_classes[1];
+				$image_wrap_class 	.= ' ' . $image_classes[1];
 			}
 
 			ob_start();
@@ -444,7 +453,7 @@ class SocialSnap_Social_Share {
 				return $content;
 			}
 
-			$replacement = '<div class="' . $image_class . '">' . $icons . $image . '</div>';
+			$replacement = '<div class="' . $image_class . '"><span class="' . $image_wrap_class . '">' . $image . $icons . '</span></div>';
 			$content     = str_replace( $image, $replacement, $content );
 		}
 
@@ -842,6 +851,8 @@ class SocialSnap_Social_Share {
 	 */
 	public function share_count_cache_expired() {
 
+		$expired = socialsnap_share_count_expired( socialsnap_get_current_url(), socialsnap_get_current_post_id() );
+
 		$url 		= socialsnap_get_current_url();
 		$post_id 	= socialsnap_get_current_post_id();
 
@@ -849,11 +860,43 @@ class SocialSnap_Social_Share {
 		$urls 		= apply_filters( 'socialsnap_alternative_urls', $urls, $post_id );
 		$urls 		= apply_filters( 'socialsnap_share_url_slashes_sanitize', $urls, 'facebook' );
 		$urls 		= array_unique( $urls );
+
+		// Only do for published pages
+		if ( 'publish' !== get_post_status( $post_id ) ) {
+			return;
+		}
+
+		// Skip WooCommerce account page.
+		if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+			return;
+		}
+
 		?>
 		<!-- Social Snap Share count cache indicator -->
 		<script type="text/javascript">
-			var SocialSnapShareCacheExpired = true;
-			var SocialSnapSSFacebookURLs 	= <?php echo wp_json_encode( $urls ); ?>
+
+			var SocialSnapURL 				= window.location.href;
+			var SocialSnapShareCacheExpired = <?php echo intval( $expired ); ?>;
+			var SocialSnapSSFacebookURLs 	= <?php echo wp_json_encode( $urls ); ?>;
+				
+			if ( -1 !== SocialSnapURL.indexOf('?ss_cache_refresh') ) {
+
+				SocialSnapShareCacheExpired = true;
+
+			} else {
+
+				var SocialSnapServerTimestamp 	= <?php echo time(); ?>;
+				var SocialSnapBrowserTimestamp 	= Date.now();
+
+				if ( ! SocialSnapBrowserTimestamp ) {
+					SocialSnapBrowserTimestamp = new Date().getTime();
+				}
+
+				SocialSnapBrowserTimestamp = Math.floor( SocialSnapBrowserTimestamp / 1000 );
+
+				SocialSnapShareCacheExpired = SocialSnapShareCacheExpired && ( SocialSnapBrowserTimestamp - SocialSnapServerTimestamp < 60 );
+			}
+
 		</script>
 		<!-- Social Snap Share count cache indicator -->
 		<?php
@@ -974,7 +1017,7 @@ class SocialSnap_Social_Share {
 			'all_networks'		=> true,
 		);
 
-		$defaults = apply_filters( 'socialsnap_social_share_shortcode_atts', $defaults );
+		$defaults = apply_filters( 'socialsnap_social_share_gutenberg_atts', $defaults );
 
 		$attributes['networks'] = isset( $attributes['networks'] ) ? $attributes['networks'] : '';
 		$attributes['networks'] = preg_replace( '/ |\t/', '', $attributes['networks'] );

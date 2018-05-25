@@ -2,7 +2,7 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, google, linkedin, stumbleupon follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 4.9.5
+Tested up to: 4.9.6
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -19,8 +19,9 @@ Social Snap is the leading WordPress social sharing plugin by helping you **driv
 Within minutes, you can have Social Snap up and running. Giving your new and repeat visitors the ability to share your content like wildfire!
 We take pride in providing **high-end UX/UI** within our product. That's why our **easy to use** interface and intuitive design make Social Snap the leading choice for beginners and advanced users looking for a social sharing plugin.
 
-> Social Snap is one of the most frequently used plugins I use to drive traffic and engagement. It's a necessity if you're serious about your social strategy.<br>
+> Social Snap is loaded with everything that you need for a killer social media strategy. If you're serious about driving more traffic and engagement, then you need to get it now!<br>
 > Syed Balkhi, WPBeginner.com
+
 
 Social Snap is loading asynchronously and it's using vector icons that won't slow down your website unlike other social sharing plugins. We spent months making sure Social Snap performance was top-notch. Expect nothing but the **fastest performance** when using it yourself and displaying Social Snap to your visitors.
 
@@ -221,6 +222,14 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.0.1 =
+- Added: GDPR Compliance options.
+- Added: Placement option for total share count on inline share buttons.
+- Fixed: Compatibility issues with cache plugins.
+- Fixed: Minor CSS issues with Click to Tweet boxes.
+- Fixed: On Media styling issues.
+- Fixed: Gutenberg compatibility.
 
 = 1.0.0 =
 * Initial release.
