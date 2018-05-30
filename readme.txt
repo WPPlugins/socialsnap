@@ -223,6 +223,9 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.0.2 =
+- Fixed: Input fields trigger in metaboxes.
+
 = 1.0.1 =
 - Added: GDPR Compliance options.
 - Added: Placement option for total share count on inline share buttons.
