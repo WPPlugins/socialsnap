@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.3 =
+- Added: Custom Share Target URL option for share buttons.
+- Fixed: PHP 7 Compatibility.
+
 = 1.0.2 =
 - Fixed: Input fields trigger in metaboxes.
 

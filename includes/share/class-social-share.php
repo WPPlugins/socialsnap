@@ -524,6 +524,8 @@ class SocialSnap_Social_Share {
 		);
 
 		$settings = array_replace_recursive( $defaults, $settings );
+
+		$settings = apply_filters( 'socialsnap_social_share_display_args', $settings );
 		
 		if ( ! $settings['post_id'] ) {
 			$settings['post_id'] = socialsnap_get_current_post_id();
@@ -589,7 +591,6 @@ class SocialSnap_Social_Share {
 		$defaults = array(
 			'post_id'		=> socialsnap_get_current_post_id(),
 			'permalink'		=> socialsnap_get_current_url(),
-			'title'			=> socialsnap_get_current_page_title(),
 			'image'			=> '',
 			'options'		=> array(
 				'networks'				=> array(),
@@ -604,10 +605,15 @@ class SocialSnap_Social_Share {
 		// Filter data with the default alues
 		$data = array_replace_recursive( $defaults, $data );
 
+		// Allow modification of data
+		$data = apply_filters( 'socialsnap_social_share_display_args', $data );
+
 		// Set up the Post ID
 		if ( ! $data['post_id'] ) {
 			$data['post_id'] = socialsnap_get_current_post_id( $data['permalink'] );
 		}
+
+		$data['title'] = socialsnap_get_current_page_title( $data['post_id'] );
 
 		// No networks specified, take from settings
 		if ( ! is_array( $data['options']['networks'] ) || empty( $data['options']['networks'] ) ) {

@@ -238,9 +238,13 @@ function socialsnap_build_share_url( $network, $args = array() ) {
  * @since 1.0.0
  * @return string, Title of the current page
  */
-function socialsnap_get_current_page_title() {
+function socialsnap_get_current_page_title( $post_id = 0 ) {
 
-	$title = get_the_title();
+	if ( ! $post_id ) {
+		$post_id = get_the_ID();
+	}
+
+	$title = get_the_title( $post_id );
 
 	if ( class_exists( 'WooCommerce' ) && is_checkout() || socialsnap_is_homepage() ) {
 		$title = get_bloginfo( 'name' );
@@ -281,7 +285,18 @@ function socialsnap_get_current_post_id( $permalink = null ) {
 
 	if ( isset( $permalink ) ) {
 		if ( in_array( $permalink, array( home_url(), home_url( '/' ) ) ) ) {
-			$post_id = -1;
+
+			$posts_page = get_option( 'page_for_posts' );
+			$front_page = get_option( 'page_on_front' );
+
+			if ( $front_page ) {
+				$post_id = $front_page;
+			} elseif ( $posts_page ) {
+				$post_id = $posts_page;
+			} else {
+				$post_id = -1;
+			}
+
 		} else {
 			$post_id = url_to_postid( $permalink );	
 		}
