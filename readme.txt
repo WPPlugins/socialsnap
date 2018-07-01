@@ -223,6 +223,9 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.0.4 =
+- Fixed: CSS display issue with On Media Share buttons.
+
 = 1.0.3 =
 - Added: Custom Share Target URL option for share buttons.
 - Fixed: PHP 7 Compatibility.
