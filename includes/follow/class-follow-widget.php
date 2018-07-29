@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
  */
 class SocialSnap_Social_Followers_Widget extends WP_Widget {
@@ -164,6 +164,7 @@ class SocialSnap_Social_Followers_Widget extends WP_Widget {
 			<em>
 				<?php _e( 'Semicolon separated list of networks.', 'socialsnap' ); ?><br/>
 				<?php _e( 'Leave empty to use all configured networks.', 'socialsnap' ); ?><br/>
+				<?php echo wp_kses( __( 'You can find the list of available networks <a href="https://socialsnap.com/help/features/available-social-networks/" target="_blank">here</a>.', 'socialsnap' ), socialsnap_get_allowed_html_tags() ); ?><br/>
 				<?php _e( 'Example: facebook;twitter;instagram', 'socialsnap' ); ?>
 			</em>
 		</p>

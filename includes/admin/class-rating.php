@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Rating {
@@ -64,17 +64,6 @@ class SocialSnap_Rating {
 		// Update the review option now.
 		update_option( 'socialsnap_rating', $rating );
 
-		// Display the rating notice.
-		$this->rating_notice();
-	}
-
-	/**
-	 * Maybe show review request.
-	 *
-	 * @since 1.0.0
-	 */
-	public function rating_notice() {
-
 		// Fetch total shares.
 		$shares = intval( socialsnap()->stats->get_stats( array(
 			'type'		=> 'share',
@@ -85,46 +74,22 @@ class SocialSnap_Rating {
 			return;
 		}
 
-		// We have a candidate! Output a review message.
-		?>
-		<div class="notice notice-info is-dismissible socialsnap-review-notice">
-			<p><?php esc_html_e( 'Hey, you just crossed 50 shares via Social Snap - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.', 'socialsnap' ); ?></p>
-			<p><strong><?php echo wp_kses( __( '~ Branko Conjic<br>Co-Founder of Social Snap', 'socialsnap' ), array( 'br' => array() ) ); ?></strong></p>
-			<p>
-				<a href="https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post" class="socialsnap-dismiss-review-notice socialsnap-review-out" target="_blank" rel="noopener"><?php esc_html_e( 'Ok, you deserve it', 'socialsnap' ); ?></a><br>
-				<a href="#" class="socialsnap-dismiss-review-notice" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Nope, maybe later', 'socialsnap' ); ?></a><br>
-				<a href="#" class="socialsnap-dismiss-review-notice" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'I already did', 'socialsnap' ); ?></a>
-			</p>
-		</div>
-		<script type="text/javascript">
-			jQuery( document ).ready( function ( $ ) {
-				$( document ).on( 'click', '.socialsnap-dismiss-review-notice, .socialsnap-review-notice button', function ( event ) {
-					if ( ! $( this ).hasClass( 'socialsnap-review-out' ) ) {
-						event.preventDefault();
-					}
-					$.post( ajaxurl, {
-						action: 'socialsnap_review_dismiss'
-					} );
-					$( '.socialsnap-review-notice' ).remove();
-				} );
-			} );
-		</script>
-		<?php
-	}
+		$message = esc_html__( 'Hey, you just crossed 50 shares via Social Snap - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation.', 'socialsnap' );
 
-	/**
-	 * Dismiss the review admin notice
-	 *
-	 * @since 1.0.0
-	 */
-	public function rating_notice_dismiss() {
+		$message .= '<p><strong>~ Branko Conjic<br>' . __( 'Co-Founder of Social Snap', 'socialsnap' ) . '</strong></p>';
 
-		$rating              = get_option( 'socialsnap_rating', array() );
-		$rating['time']      = time();
-		$rating['dismissed'] = true;
+		$message .= '<p>
+				<a href="https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post" class="socialsnap-notice-dismiss-button socialsnap-review-out" target="_blank" rel="noopener">' .  esc_html__( 'Ok, you deserve it', 'socialsnap' ) . '</a><br>
+				<a href="#" class="socialsnap-notice-dismiss-button" rel="noopener noreferrer">' . esc_html__( 'Nope, maybe later', 'socialsnap' ) . '</a><br>
+				<a href="#" class="socialsnap-notice-dismiss-button" rel="noopener noreferrer">' . esc_html__( 'I already did', 'socialsnap' ) . '</a>
+			</p>';
 
-		update_option( 'socialsnap_rating', $rating );
-		die;
+		socialsnap_print_notice( array(
+			'type'				=> 'info',
+			'message'			=> $message,
+			'message_id'		=> 'request-review-notice',
+			'is_dismissible'	=> true,
+		) );
 	}
 
 	/**

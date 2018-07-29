@@ -6,7 +6,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
  */
 
@@ -147,6 +147,10 @@ function socialsnap_build_share_url( $network, $args = array() ) {
 		case 'twitter' :
 			$related 	= apply_filters( 'socialsnap_twitter_related_users', false );
 			$via 		= apply_filters( 'socialsnap_twitter_via_username',  socialsnap_settings( 'ss_twitter_username' ) );
+
+			$custom_twt = get_post_meta( $args['post_id'], 'ss_ss_custom_tweet', true );
+
+			$args['title'] = $custom_twt ? $custom_twt : $args['title'];
 			
 			$url = socialsnap_twitter_share_url( 
 				$args['title'],
@@ -194,13 +198,6 @@ function socialsnap_build_share_url( $network, $args = array() ) {
 					'description' => $encoded_title,
 				), 'https://pinterest.com/pin/create/button/' );
 			}
-			break;
-
-		case 'stumbleupon' :
-			$url = add_query_arg( array(
-				'url' 		=> $encoded_permalink,
-				'title'		=> $encoded_title,
-			), 'https://www.stumbleupon.com/submit' );
 			break;
 
 		case 'tumblr' :
@@ -332,7 +329,7 @@ function socialsnap_get_current_post_id( $permalink = null ) {
 function socialsnap_filter_twitter_username( $username ) {
 	return str_replace( array( '@', ' '), '', strip_tags( stripslashes( $username ) ) );
 }
-add_filter( 'socialsnap_twitter_username', 'socialsnap_filter_twitter_username', 10, 1 );
+add_filter( 'socialsnap_sanitize_username', 'socialsnap_filter_twitter_username', 10, 1 );
 
 /**
  * Twitter Share URL.
@@ -350,7 +347,7 @@ function socialsnap_twitter_share_url( $text, $url, $via = false, $related = fal
 
 	if ( $via ) {
 		$url = add_query_arg( array (
-			'via' 	=> apply_filters( 'socialsnap_twitter_username', $via )
+			'via' 	=> apply_filters( 'socialsnap_sanitize_username', $via )
 		), $url );
 	}
 
@@ -376,7 +373,6 @@ function socialsnap_get_social_share_networks() {
 		'twitter'		=> 'Twitter',
 		'googleplus'	=> 'Google+',
 		'linkedin'		=> 'LinkedIn',
-		'stumbleupon' 	=> 'StumbleUpon',
 		'envelope'		=> 'Email',
 		'print'			=> __( 'Print', 'socialsnap' ),
 		'copy'			=> __( 'Copy Link', 'socialsnap' ),
@@ -422,7 +418,6 @@ function socialsnap_get_network_color( $network ) {
 		'pinterest' 	=> '#bd081c',
 		'linkedin' 		=> '#0077b5',
 		'tumblr' 		=> '#36465d',
-		'stumbleupon' 	=> '#eb4924',
 		'copy' 			=> '#323b43',
 		'other' 		=> '#323b43',
 		'instagram' 	=> '#c13584',
@@ -493,7 +488,6 @@ function socialsnap_get_social_share_networks_with_api() {
 
 	$networks = array(
 		'facebook',
-		'stumbleupon',
 	);
 
 	return apply_filters( 'socialsnap_social_share_networks_with_api', $networks );
@@ -1010,4 +1004,155 @@ function socialsnap_perform_remote_request( $action, $body = array(), $headers =
 
 	// Return the json decoded content.
 	return json_decode( $response_body );
+}
+
+/**
+ * Print admin notice.
+ *
+ * @since 1.0.5
+ * @param array $args           Notice configuration array.
+ */
+if ( ! function_exists( 'socialsnap_print_notice' ) ) {
+	function socialsnap_print_notice( $args ) {
+
+		$defaults = array(
+			'type'				=> 'success',
+			'message'			=> '',
+			'is_dismissible'	=> true,
+			'message_id'		=> '',
+			'expires'			=> 0,
+			'display_on'		=> '',
+		);
+
+		$args = wp_parse_args( $args, $defaults );
+
+		// Get dismissed info
+		if ( get_transient( 'socialsnap_notice_' . $args['message_id'] ) ) {
+			return;
+		}
+
+		// Check if we're on the right page
+		if ( '' !== $args['display_on'] ) {
+
+			$base = get_current_screen()->base;
+
+			if ( false === strpos( $base, $args['display_on'] ) ) {
+				return;
+			}
+		}
+		
+		$is_dismissible = $args['is_dismissible'] ? ' is-dismissible' : ''; ?>
+
+		<div id="<?php echo $args['message_id']; ?>" class="notice socialsnap-notice notice-<?php echo $args['type']; ?><?php echo $is_dismissible; ?>">
+			<p><?php printf( wp_kses( $args['message'], socialsnap_get_allowed_html_tags() ) ); ?></p>
+		</div>
+
+		<script type="text/javascript">
+			jQuery( document ).ready( function ( $ ) {
+
+				var msgid = "<?php echo $args['message_id']; ?>";
+
+				$( '#' + msgid ).on( 'click', '.notice-dismiss, .socialsnap-notice-dismiss-button', function ( event ) {
+
+					var expires = "<?php echo $args['expires']; ?>";
+					var nonce = "<?php echo wp_create_nonce( 'socialsnap_dismiss_notice' ); ?>";
+
+					$.post( ajaxurl, {
+						action: 		'socialsnap_dismiss_notice',
+						msgid: 			msgid,
+						expires: 		expires,
+						_ajax_nonce: 	nonce,
+					} );
+					
+				} );
+
+				$( '#' + msgid ).on( 'click', '.socialsnap-notice-dismiss-button', function ( event ) {
+					$(this).closest( '.socialsnap-notice' ).css( 'opacity', 0 ).slideUp(150);
+				} );
+
+			} );
+		</script>
+		<?php
+	}
+}
+
+/**
+ * Dismiss admin notice.
+ *
+ * @since 1.0.5
+ */
+if ( ! function_exists( 'socialsnap_dismiss_notice' ) ) {
+	function socialsnap_dismiss_notice() {
+
+		check_ajax_referer( 'socialsnap_dismiss_notice' );
+
+		if ( ! isset( $_POST['msgid'] ) ) {
+			die;
+		}
+
+		$message_id = sanitize_text_field( $_POST['msgid'] );
+		$expires 	= isset( $_POST['expires'] ) ? intval( sanitize_text_field( $_POST['expires'] ) ) : 0;
+
+		$message				= (array) get_transient( 'socialsnap_notice_' . $message_id );
+		$message['time']		= time();
+		$message['dismissed'] 	= true;
+
+		set_transient( 'socialsnap_notice_' . $message_id, $message, $expires );
+		die;
+	}
+}
+add_action( 'wp_ajax_socialsnap_dismiss_notice', 'socialsnap_dismiss_notice' );
+
+/**
+ * Array of allowed HTML Tags.
+ *
+ * @since 1.0.5
+ * @return array, allowed HTML tags.
+ */
+if ( ! function_exists( 'socialsnap_get_allowed_html_tags' ) ) {
+	function socialsnap_get_allowed_html_tags( $type = 'basic' ) {
+
+		$tags = array();
+		
+		switch ( $type ) {
+			
+			case 'basic':
+
+				$tags = array(
+					'strong'	=> array(),
+					'em'		=> array(),
+					'b'			=> array(),
+					'br'		=> array(),
+					'p'			=> array(),
+					'i'			=> array(),
+					'a'			=> array(
+						'href'		=> array(),
+						'rel'		=> array(),
+						'target'	=> array(),
+						'class'		=> array(),
+					)
+				);
+				break;
+			
+			default:
+
+				$tags = array(
+					'strong'	=> array(),
+					'em'		=> array(),
+					'b'			=> array(),
+					'br'		=> array(),
+					'p'			=> array(),
+					'i'			=> array(),
+					'a'			=> array(
+						'href'		=> array(),
+						'rel'		=> array(),
+						'target'	=> array(),
+						'class'		=> array(),
+					)
+				);
+				break;
+		}
+
+		return apply_filters( 'socialsnap_get_allowed_html_tags', $tags, $type );
+	}
 }

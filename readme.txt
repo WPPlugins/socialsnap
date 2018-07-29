@@ -1,8 +1,8 @@
 === Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap ===
 Contributors: socialsnap
-Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, google, linkedin, stumbleupon follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
+Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, google, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 4.9.6
+Tested up to: 4.9.7
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -19,9 +19,6 @@ Social Snap is the leading WordPress social sharing plugin by helping you **driv
 Within minutes, you can have Social Snap up and running. Giving your new and repeat visitors the ability to share your content like wildfire!
 We take pride in providing **high-end UX/UI** within our product. That's why our **easy to use** interface and intuitive design make Social Snap the leading choice for beginners and advanced users looking for a social sharing plugin.
 
-> Social Snap is loaded with everything that you need for a killer social media strategy. If you're serious about driving more traffic and engagement, then you need to get it now!<br>
-> Syed Balkhi, WPBeginner.com
-
 
 Social Snap is loading asynchronously and it's using vector icons that won't slow down your website unlike other social sharing plugins. We spent months making sure Social Snap performance was top-notch. Expect nothing but the **fastest performance** when using it yourself and displaying Social Snap to your visitors.
 
@@ -33,7 +30,6 @@ Easily add beautiful and highly customizable **social share buttons**. Choose fr
 * Twitter
 * Google+
 * LinkedIn
-* StumbleUpon
 * Pinterest Save (Pin It)
 * Email - Makes it easy to share via Gmail, Yahoo or any other email app
 * Print - Easily allow your visitors to print your content
@@ -176,7 +172,6 @@ You can choose from the most popular share providers, including:
 * Twitter
 * Google+
 * LinkedIn
-* StumbleUpon
 * Email
 * Print
 * Copy Link
@@ -185,7 +180,7 @@ Unlock 30+ share providers, share counters for all networks, URL shortening via 
 
 = Are share counters available? =
 
-In Lite version share counters are available for Facebook and StumbleUpon.
+In Lite version share counter is available for Facebook.
 
 Unlock share counters for 30+ networks (including Twitter, LinkedIn and Google+) by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
 
@@ -222,6 +217,20 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.0.5 =
+- Added: Pinterest via @username.
+- Added: Custom Tweet option.
+- Added: Min share count for Sticky bar.
+- Added: Social Meta Tag supports videos.
+- Fixed: Pinterest and Tumblr share count bug.
+- Fixed: Conflict with Visual Composer Custom CSS.
+- Fixed: On Media style bug.
+- Fixed: Meta tags for homepage.
+- Fixed: Snapchat style.
+- Removed: Activation notice on License page.
+- Removed: StumbleUpon network.
+- Removed: NewShareCount Twitter share count provider.
 
 = 1.0.4 =
 - Fixed: CSS display issue with On Media Share buttons.

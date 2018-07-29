@@ -1,5 +1,19 @@
 == Changelog ==
 
+= 1.0.5 =
+- Added: Pinterest via @username.
+- Added: Custom Tweet option.
+- Added: Min share count for Sticky bar.
+- Added: Social Meta Tag supports videos.
+- Fixed: Pinterest and Tumblr share count bug.
+- Fixed: Conflict with Visual Composer Custom CSS.
+- Fixed: On Media style bug.
+- Fixed: Meta tags for homepage.
+- Fixed: Snapchat style.
+- Removed: Activation notice on License page.
+- Removed: StumbleUpon network.
+- Removed: NewShareCount Twitter share count provider.
+
 = 1.0.4 =
 - Fixed: CSS display issue with On Media Share buttons.
 

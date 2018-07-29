@@ -94,7 +94,7 @@ class SocialSnap_Metabox {
 			add_meta_box(
 				$this->metabox['id'],
 				$this->metabox['title'],
-				socialsnap_is_gutenberg() ? array( &$this, 'render_gutenberg' ) : array( &$this, 'render_classic' ),
+				socialsnap_is_gutenberg() ? array( $this, 'render_gutenberg' ) : array( $this, 'render_classic' ),
 				$post_type,
 				socialsnap_is_gutenberg() ? 'side' : $this->metabox['context'],
 				$this->metabox['priority']

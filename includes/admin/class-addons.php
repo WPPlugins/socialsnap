@@ -7,7 +7,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Addons extends SocialSnap_Admin_Page {
@@ -273,26 +273,23 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 	 */
 	function socialsnap_addons_notice() {
 
-		if ( ! isset( $_GET['page'] ) ) {
-			return; 
-		}
-
-		// Bail if we are not on the Addons page.
-		if ( 'socialsnap-' . $this->page_slug !== $_GET['page'] ) {
-			return;
-		}
-
 		// User disabled these notices.
 		if ( socialsnap_settings( 'ss_remove_notices' ) ) {
 			return;
-		}	
+		}
 
-		// Display the notice only if not PRO - this notice is not dismissable
-		if ( ! socialsnap()->pro ) { ?>
-			<div class="socialsnap-addons-notice notice notice-info">
-				<p><strong><?php _e( 'Social Snap Addons are a PRO feature.', 'socialsnap' ); ?></strong><?php _e( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ); ?><br/><a href="<?php echo socialsnap_upgrade_link(); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php _e( 'Upgrade Now', 'socialsnap' ); ?></a></p>
-			</div>
-		<?php } 
+		if ( ! socialsnap()->pro ) {
+
+			$message = '<strong>' . __( 'Social Snap Addons are a PRO feature.', 'socialsnap' ) . '</strong>' . __( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ) . '<br/><a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-upgrade-button" target="_blank">' . __( 'Upgrade Now', 'socialsnap' ) . '</a>';
+
+			socialsnap_print_notice( array(
+				'type'				=> 'info',
+				'message'			=> $message,
+				'message_id'		=> 'upgrade-to-enable-addons',
+				'display_on'		=> 'socialsnap-addons',
+				'is_dismissible'	=> false,
+			) );
+		}
 	}
 }
 new SocialSnap_Addons;

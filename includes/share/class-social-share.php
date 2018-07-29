@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Social_Share {
@@ -41,7 +41,7 @@ class SocialSnap_Social_Share {
 			add_action( 'wp', 	array( $this, 'display_positions' ), 20 );
 		}
 
-		// Register a shortcode for Click to Tweet
+		// Register a shortcode for Social Share
 		add_shortcode( 'ss_social_share', 	array( $this, 'register_shortcodes' ) );
 
 		// Add support for Gutenberg
@@ -884,6 +884,7 @@ class SocialSnap_Social_Share {
 			var SocialSnapURL 				= window.location.href;
 			var SocialSnapShareCacheExpired = <?php echo intval( $expired ); ?>;
 			var SocialSnapSSFacebookURLs 	= <?php echo wp_json_encode( $urls ); ?>;
+			var SocialSnapPermalink 		= "<?php echo $url; ?>";
 				
 			if ( -1 !== SocialSnapURL.indexOf('?ss_cache_refresh') ) {
 

@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Field_editor_textarea {
@@ -41,7 +41,7 @@ class SocialSnap_Field_editor_textarea {
 
 		if ( $this->ctt && $this->countchar ) {
 
-			$username = strlen( apply_filters( 'socialsnap_twitter_username', socialsnap_settings( 'ss_twitter_username' ) ) );
+			$username = strlen( apply_filters( 'socialsnap_sanitize_username', socialsnap_settings( 'ss_twitter_username' ) ) );
 
 			if ( $username > 0 ) {
 				$this->countchar -= 6 + $username;	

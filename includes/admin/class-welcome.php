@@ -7,7 +7,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Welcome extends SocialSnap_Admin_Page {
@@ -26,8 +26,9 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 		$this->title 	 = __( 'Welcome to Social Snap!', 'socialsnap' );
 
 		// Actions
-		add_action( 'admin_menu', array( $this, 'register_pages' ), 12 );
-		add_action( 'admin_init', array( $this, 'redirect'  ), 9999 );
+		add_action( 'admin_menu', 		array( $this, 'register_pages' ), 12 );
+		add_action( 'admin_init', 		array( $this, 'redirect'  ), 9999 );
+		add_action( 'admin_notices', 	array( $this, 'display_notices' ) );
 
 		// Add AJAX handler for subscribe
 		add_action( 'wp_ajax_socialsnap_subscribe', array( $this, 'subscribe' ) );
@@ -289,39 +290,12 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 			if ( socialsnap()->pro ) {
 				$margin_top = ' style="margin-top: 25px;"';
 			} ?>
-			
-			
-			<div class="ss-welcome-testimonials ss-welcome-section ss-clearfix"<?php echo $margin_top; ?>>
-
-				<div class="ss-testimonial">
-					<p><?php _e( "Social Snap is loaded with everything that you need for a killer social media strategy. If you're serious about driving more traffic and engagement, then you need to get it now!", "socialsnap" ); ?></p>
-
-					<div class="ss-testimonial-stars">
-						<i class="dashicons dashicons-star-filled"></i>
-						<i class="dashicons dashicons-star-filled"></i>
-						<i class="dashicons dashicons-star-filled"></i>
-						<i class="dashicons dashicons-star-filled"></i>
-						<i class="dashicons dashicons-star-filled"></i>
-					</div><!-- END .ss-testimonials-stars -->
-
-					<div class="ss-testimonial-details">
-						<img class="ss-testimonial-avatar" src="<?php echo SOCIALSNAP_PLUGIN_URL . '/assets/images/syed.png'; ?>" width="48" height="48" alt="Syed Balkhi, WPBeginner" />
-
-						<div class="ss-testimonial-author">
-							<div>Syed Balkhi</div>
-							<div>Founder of WPBeginner.com</div>
-						</div>
-					</div><!-- END .ss-testimonial-details -->
-
-				</div><!-- END .ss-testimonial -->
-
-			</div><!-- END .ss-welcome-testimonials -->
 
 			<div class="ss-welcome-subscribe ss-welcome-section">
 				<div class="ss-subscribe-content">
 					<h2><?php _e( 'Stay in the loop!', 'socialsnap' ); ?></h2>
 
-					<h4 style="max-width: 340px"><?php _e( 'Sign up to receive emails for the latest Social Snap updates, features, and news.', 'socialsnap' ); ?></h4>
+					<h4 style="max-width:340px;"><?php _e( 'Sign up to receive emails for the latest Social Snap updates, features, and news.', 'socialsnap' ); ?></h4>
 
 					<div class="ss-subscribe-form">
 						<input type="email" placeholder="Enter your email address" value="<?php echo get_option( 'admin_email' ); ?>" />
@@ -411,5 +385,41 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 			'message' => isset( $response['message'] ) ? esc_html( $response['message'] ) : __( 'Success.', 'socialsnap' )
 		) );
 	}
+
+	/**
+	 * Outputs the Social Snap admin notices.
+	 *
+	 * @since 1.0.5
+	 */
+	public function display_notices() {	
+
+		$message = '<strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'On June 30th StumbleUpon was closed down and is no longer available.', 'socialsnap' );
+		$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
+
+		socialsnap_print_notice( array(
+			'type'				=> 'warning',
+			'message'			=> $message,
+			'message_id'		=> 'stumbleupon-removal',
+			'expires'			=> 0,
+			'is_dismissible'	=> false,
+			'display_on'		=> '',
+		) );
+
+		if ( socialsnap()->pro ) {
+
+			$message = '<strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts.', 'socialsnap' );
+			$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
+
+			socialsnap_print_notice( array(
+				'type'				=> 'warning',
+				'message'			=> $message,
+				'message_id'		=> 'newsharecounts-removal',
+				'expires'			=> 0,
+				'is_dismissible'	=> false,
+				'display_on'		=> '',
+			) );
+
+		}
+	}	
 }
 new SocialSnap_Welcome();

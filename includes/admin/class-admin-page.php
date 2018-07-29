@@ -7,7 +7,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Admin_Page {
@@ -28,10 +28,10 @@ class SocialSnap_Admin_Page {
 	public function __construct() {
 
 		// Load plugin assets
-		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
+		add_action( 'admin_enqueue_scripts', 	array( $this, 'load_assets' ) );
 
 		// Add filters for WordPress header and footer text
-		add_action( 'in_admin_header', 		 array( $this, 'admin_header' ),  			 100 );
+		add_action( 'in_admin_header', 		 	array( $this, 'admin_header' ),  			 100 );
 	}
 
 	/**
@@ -65,9 +65,10 @@ class SocialSnap_Admin_Page {
 		$strings = array(
 			'ajaxurl' 		=> admin_url( 'admin-ajax.php' ),
 			'nonce'			=> wp_create_nonce( 'socialsnap-admin' ),
-			'check_email' 	=> __( 'Invalid email address. Please check.', 'socialsnap' ),
-			'thanks_email' 	=> __( 'Thank you for subscribing!', 'socialsnap' ),
-			'error_email' 	=> __( 'Something went wrong. Please try again later.', 'socialsnap' )
+			'check_email' 	=> esc_html__( 'Invalid email address. Please check.', 'socialsnap' ),
+			'thanks_email' 	=> esc_html__( 'Thank you for subscribing!', 'socialsnap' ),
+			'error_email' 	=> esc_html__( 'Something went wrong. Please try again later.', 'socialsnap' ),
+			'uploaded_file' => esc_html__( 'Uploaded File', 'socialsnap' ),
 		);
 
 		wp_localize_script(

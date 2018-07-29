@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Field_editor_upload {
@@ -19,11 +19,18 @@ class SocialSnap_Field_editor_upload {
 		$this->field 		= $value['type'];
         $this->name 		= $value['name'];
         $this->id 			= $value['id'];
-        $this->default 		= isset( $value['default'] ) 	? $value['default'] 							: '';
-        $this->value 		= isset( $value['value'] ) 		? $value['value'] 								: '';
-        $this->description 	= isset( $value['desc'] ) 		? $value['desc'] 								: '';
-        $this->dependency 	= isset( $value['dependency'] ) ? $value['dependency'] 							: '';
-        $this->extradesc 	= isset( $value['extradesc'] ) 	? $value['extradesc'] 							: '';
+        $this->default 		= isset( $value['default'] ) 		? $value['default']		 : '';
+        $this->value 		= isset( $value['value'] ) 			? $value['value']		 : '';
+        $this->description 	= isset( $value['desc'] ) 			? $value['desc']		 : '';
+        $this->dependency 	= isset( $value['dependency'] ) 	? $value['dependency']	 : '';
+        $this->extradesc 	= isset( $value['extradesc'] ) 		? $value['extradesc']	 : '';
+        $this->allowed_type	= isset( $value['allowed_type'] ) 	? $value['allowed_type'] : array( 'image' );
+
+        $this->button_caption = esc_html__( 'Upload Image', 'socialsnap' );
+
+        if ( isset( $this->allowed_type ) && ! in_array( 'image', $this->allowed_type ) ) {
+        	$this->button_caption = esc_html__( 'Upload Video', 'socialsnap' );
+        }
 	}
 
 	/**
@@ -33,7 +40,24 @@ class SocialSnap_Field_editor_upload {
 	 */
 	public function render() {
 
-		$class = ! $this->value ? ' hidden' : '';
+		$class 	= ! $this->value ? ' hidden' : '';
+		$id		= is_array( $this->value ) && isset( $this->value['id'] ) ? $this->value['id'] : $this->value;
+		$edit	= '#';
+
+		$mime_type = '';
+
+		// We have an upload.
+		if ( $id ) {
+
+			$edit 		= admin_url( 'post.php?post='. $id .'&action=edit' );
+
+			// Determine the type of the uploaded file.
+			$mime_type 	= get_post_mime_type( $id );
+			$mime_type 	= explode( '/', $mime_type );
+			if ( is_array( $mime_type ) && ! empty( $mime_type ) ) {
+				$mime_type = $mime_type[0];
+			}
+		}
 
 		ob_start();
 		?>
@@ -52,40 +76,43 @@ class SocialSnap_Field_editor_upload {
 			<div class="ss-right-section">
 				<input id="<?php echo $this->id; ?>_img_id" type="hidden" name="<?php echo $this->id; ?>" value="<?php echo esc_attr( $this->value ); ?>">
 
-				<a class="ss-upload-button ss-button" id="<?php echo $this->id; ?>_button" href="#" data-title="<?php esc_html_e( 'Choose or upload a file', 'socialsnap' ); ?>" data-button="<?php esc_html_e( 'Use this image', 'socialsnap' ); ?>">
-					<?php esc_html_e( 'Upload Image', 'socialsnap' ); ?>	
+				<a class="ss-upload-button ss-button" id="<?php echo $this->id; ?>_button" href="#" data-title="<?php esc_html_e( 'Choose or upload a file', 'socialsnap' ); ?>" data-button="<?php esc_html_e( 'Use this file', 'socialsnap' ); ?>" data-type="<?php echo implode( $this->allowed_type, ',' ); ?>">
+					<?php echo $this->button_caption; ?>	
 				</a>
 
 				<div class="wp-clearfix"></div>
 				
-				<div id="<?php echo $this->id; ?>-preview" class="show-upload-image">
+				<div id="<?php echo $this->id; ?>-preview" class="show-upload-image mime-type-<?php echo $mime_type; ?>">
 
 					<?php
+
+					if ( $id && false !== strpos( $mime_type, 'image' ) ) {
+
+						$src  = wp_get_attachment_image_src ( $id, 'medium' );
+						$full = wp_get_attachment_image_src ( $id, 'full' );
+
+						echo '<img src="' . $src[0] . '" alt="' . $this->name . '"/>';
+
+					} elseif ( $id && false !== strpos( $mime_type, 'video' ) ) {
+						
+						$src = get_attached_file( $id );
+
+						echo '<span class="ss-video-name">' . basename( $src ) . '</span>';
+					}
 					
-					$img_id 	= $this->value;
-					$img_id 	= is_array( $img_id ) && isset( $img_id['id'] ) ? $img_id['id'] : $img_id;
-					$edit_image = '#';
-
-					// var_dump($img_id);
-
-					if ( $img_id ) {
-						$image_src  = wp_get_attachment_image_src ( $img_id, 'medium' );
-						$edit_image = admin_url('post.php?post='. $img_id .'&action=edit');
-						$image_full = wp_get_attachment_image_src ( $img_id, 'full' );
 					?>
-						<img src="<?php echo $image_src[0] ?>" alt="<?php echo $this->name; ?>"/>
-					<?php } ?>
+						
 
 					<div class="ss-image-tools">
 						
 						<a href="#" class="ss-remove-image<?php echo $class; ?>" id="<?php echo $this->id; ?>_remove"><i class="ss ss-close"></i></a>
 
-						<a href="<?php echo $edit_image; ?>" id="<?php echo $this->id; ?>_edit" target="_blank"><i class="dashicons dashicons-edit"></i></a>
-
+						<a href="<?php echo $edit; ?>" id="<?php echo $this->id; ?>_edit" target="_blank"><i class="dashicons dashicons-edit"></i></a>
+					
 						<span class="ss-image-dimension" id="<?php echo $this->id; ?>_dimension">
 							<?php 
-							if ( isset( $image_full[1] ) && isset( $image_full[2] ) ) {
-								echo $image_full[1] . 'px x ' . $image_full[2] . 'px';
+							if ( isset( $mime_type ) && false !== strpos( $mime_type, 'image' ) && isset( $full ) && isset( $full[1] ) && isset( $full[2] ) ) {
+								echo $full[1] . 'px x ' . $full[2] . 'px';
 							}
 							?>
 						</span>

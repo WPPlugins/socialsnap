@@ -5,7 +5,7 @@
  * @package    SocialSnap
  * @author     SocialSnap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap, LLC
  */
 class SocialSnap_CTT_Widget extends WP_Widget {

@@ -61,7 +61,6 @@ $config = array(
 						'options'		=> array(
 							'click_tracking'	=> __( 'Click Tracking', 'socialsnap' ),
 							'opensharecounts'	=> __( 'OpenShareCounts.com', 'socialsnap' ),
-							'newsharecounts'	=> __( 'NewShareCounts.com', 'socialsnap' ),
 						),
 						'default'		=> 'click_tracking',
 					),

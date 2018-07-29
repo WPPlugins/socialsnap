@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
  */
 
@@ -185,10 +185,6 @@ function socialsnap_generate_share_request_url( $network, $url ) {
 		case 'facebook':
 			$request_url = 'https://graph.facebook.com/?fields=og_object{likes.summary(true).limit(0)},share&id=';
 			break;
-
-		case 'stumbleupon':
-			$request_url = 'http://www.stumbleupon.com/services/1.01/badge.getinfo?url=';
-			break;
 	}
 	
 	$request_url = apply_filters( 'socialsnap_social_share_request_url', $request_url, $network, $url );
@@ -228,14 +224,6 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
 						$result = intval( $response->share->share_count );
 					}
 
-					break;
-
-				case 'stumbleupon':
-					$response = json_decode( $response );
-
-					if ( isset( $response->success ) && true == $response->success && isset( $response->result->views ) ) {
-						$result = intval( $response->result->views );
-					}
 					break;
 			}
 		}
@@ -334,7 +322,7 @@ function socialsnap_social_share_url_variations( $urls, $network ) {
 }
 
 // Contact Network API for share counts
-add_action( 'wp_ajax_ss_social_share_api_counts', 		'socialsnap_refresh_share_counts' );
+add_action( 'wp_ajax_ss_social_share_api_counts', 			'socialsnap_refresh_share_counts' );
 add_action( 'wp_ajax_nopriv_ss_social_share_api_counts', 	'socialsnap_refresh_share_counts' );
 
 /**
@@ -367,7 +355,7 @@ function socialsnap_refresh_share_counts() {
 	}
 
 	// Get list of social networks with API
-	$networks = socialsnap_get_social_share_networks_with_api();
+	$networks 	= socialsnap_get_social_share_networks_with_api();
 
 	$result 	= array();
 
@@ -391,15 +379,15 @@ function socialsnap_refresh_share_counts() {
 
 			// Get current counts
 			if ( -1 == $post_id ) {
-				$saved 	= get_option( 'socialsnap_homepage_share_count_' . $network );
+				$saved 	= intval( get_option( 'socialsnap_homepage_share_count_' . $network ) );
 			} else {
-				$saved 	= get_post_meta( $post_id, 'ss_ss_share_count_' . $network, true );
+				$saved 	= intval( get_post_meta( $post_id, 'ss_ss_share_count_' . $network, true ) );
 			}
 
 			// Get share count for each URL
 			if ( is_array( $urls ) && ! empty( $urls ) ) {
 				foreach ( $urls as $alt_url ) {
-					$count  += (int) socialsnap_get_share_count_api( $network, $alt_url );
+					$count  += intval( socialsnap_get_share_count_api( $network, $alt_url ) );
 				}		
 			}
 		}
@@ -413,8 +401,11 @@ function socialsnap_refresh_share_counts() {
 				update_post_meta( $post_id, 'ss_ss_share_count_' . $network, $count );
 			}
 
-			$result[ $network ] = $count;
+		} else {
+			$count = $saved;
 		}
+
+		$result[ $network ] = $count;
 	}
 
 	// Set expiration timestamp

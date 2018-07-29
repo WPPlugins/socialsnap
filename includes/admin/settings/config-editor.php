@@ -7,7 +7,7 @@ $ss_social_share = array(
 		'ss_ss_networks' => array(
 			'id'			=> 'ss_ss_networks',
 			'name'			=> esc_html__( 'Social Networks', 'socialsnap' ),
-			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use selected networks from settings panel. <br/><em>Example: facebook;twitter;googleplus</em>', 'socialsnap' ),
+			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use selected networks from settings panel. Find the list of all networks <a href="https://socialsnap.com/help/features/available-social-networks/" target="_blank">here</a>.<br/><br/><em>Example: facebook;twitter;googleplus</em>.', 'socialsnap' ),
 			'type'			=> 'editor_text',
 			'default'		=> '',
 		),
@@ -160,7 +160,7 @@ $ss_social_follow = array(
 		'ss_sf_networks' => array(
 			'id'			=> 'ss_sf_networks',
 			'name'			=> esc_html__( 'Social Networks', 'socialsnap' ),
-			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use all configured networks.<br/><em>Example: facebook;twitter;instagram</em>', 'socialsnap' ),
+			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use all configured networks. Find the list of all networks <a href="https://socialsnap.com/help/features/available-social-networks/" target="_blank">here</a>.<br/><br/><em>Example: facebook;twitter;instagram</em>', 'socialsnap' ),
 			'type'			=> 'editor_text',
 			'default'		=> '',
 		),

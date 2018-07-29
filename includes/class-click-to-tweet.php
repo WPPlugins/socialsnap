@@ -5,7 +5,7 @@
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
  */
 class SocialSnap_Click_To_Tweet {
@@ -132,7 +132,7 @@ class SocialSnap_Click_To_Tweet {
 		if ( '' === $ctt['via'] || '0' === $ctt['via'] || 'false' === $ctt['via'] ) {
 			$ctt['via'] = '';
 		} else {
-			$ctt['via'] = apply_filters( 'socialsnap_twitter_username', socialsnap_settings( 'ss_twitter_username' ) );
+			$ctt['via'] = apply_filters( 'socialsnap_sanitize_username', socialsnap_settings( 'ss_twitter_username' ) );
 		}
 
 		// Generate tweet URL
