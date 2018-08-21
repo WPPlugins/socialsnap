@@ -1,5 +1,14 @@
 == Changelog ==
 
+= 1.0.6 =
+- Added: Flipboard Share & Follow network.
+- Improved: Translation/Localization files.
+- Improved: Metabox fields reorganization.
+- Improved: Notices system.
+- Improved: Addons page.
+- Fixed: Social Share Recovery bug.
+- Fixed: SMS Share for iOS.
+
 = 1.0.5 =
 - Added: Pinterest via @username.
 - Added: Custom Tweet option.

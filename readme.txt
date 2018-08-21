@@ -2,7 +2,7 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, google, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 4.9.7
+Tested up to: 4.9.8
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -39,7 +39,7 @@ Easily add beautiful and highly customizable **social share buttons**. Choose fr
 * Display different buttons for mobile/desktop screens
 * "More Networks" button - Choose what networks you display and hide the rest inside the Social Snap widget to keep your site clean and clear
 
-> Unlock 30+ social networks and actions, share counters for all networks, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
+> Unlock 30+ social share networks and actions, share counters for all networks, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
 
 Grow your social following with **social follow buttons** and fan counters. Easily allow users to follow your brand across your preferred social media channel.
 
@@ -57,7 +57,7 @@ Choose where you would like to show your sharing buttons:
 
 * Before content, after content, or both before & after content
 * Floating Sidebar - Vertical, fixed to the left or right with plenty customization options available
-* On Media - Add share buttons or Pinterest Save button on your images
+* On Media - Add share buttons or Pinterest Save button on yourself images
 * As a shortcode, within your website's layout
 * In your theme/plugin code with template tags
 * Each placement can be optionally hidden on mobile devices
@@ -217,6 +217,15 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.0.6 =
+- Added: Flipboard Share & Follow network.
+- Improved: Translation/Localization files.
+- Improved: Metabox fields reorganization.
+- Improved: Notices system.
+- Improved: Addons page.
+- Fixed: Social Share Recovery bug.
+- Fixed: SMS Share for iOS.
 
 = 1.0.5 =
 - Added: Pinterest via @username.

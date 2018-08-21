@@ -96,30 +96,36 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 		$plugins = get_plugins();
 
 		$addons_list = array(
-			'available'	=> array(),
-			'upgrade'	=> array(),
+			'available'		=> array(),
+			'upgrade'		=> array(),
+			'coming_soon'	=> array(),
 		);
 
 		// Sort installable and upgradable addons
 		if ( is_array( $addons ) && ! empty( $addons ) ) {
 			foreach ( $addons as $addon ) {
 
-				$valid 			= false;
-
-				if ( socialsnap()->pro ) {
-					$license = socialsnap()->license->info();
-					$valid = ( 'valid' === $license['status'] ) && in_array( $license['slug'], $addon['package'] );
-				}
-
-				if ( $valid ) {
-					$addons_list['available'][] = $addon;
+				if ( '' === $addon['version'] ) {
+					$addons_list['coming_soon'][] = $addon;
 				} else {
-					$addons_list['upgrade'][] = $addon;
+
+					$valid = false;
+
+					if ( socialsnap()->pro ) {
+						$license = socialsnap()->license->info();
+						$valid = ( 'valid' === $license['status'] ) && in_array( $license['slug'], $addon['package'] );
+					}
+
+					if ( $valid ) {
+						$addons_list['available'][] = $addon;
+					} else {
+						$addons_list['upgrade'][] = $addon;
+					}
 				}
 			}
 		}
 
-		$addons = array_merge( $addons_list['available'], $addons_list['upgrade'] );
+		$addons = array_merge( $addons_list['available'], $addons_list['upgrade'], $addons_list['coming_soon'] );
 		?>
 
 		<div class="ss-row">
@@ -137,7 +143,13 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 					$button_action 	= 'addon-upgrade';
 					$button_url 	= '#';	
 					
-					if ( in_array( $addon, $addons_list['upgrade'] ) ) {
+					if ( in_array( $addon, $addons_list['coming_soon'] ) ) { 
+						$status 		= 'coming_soon';
+						$status_label 	= '';
+						$button_label 	= __( 'Coming Soon', 'socialsnap' );
+						$button_action 	= '';
+						$button_url 	= '#';
+					} elseif ( in_array( $addon, $addons_list['upgrade'] ) ) {
 						$status 		= 'upgrade';
 						$status_label 	= __( 'Not Installed', 'socialsnap' );
 						$button_label 	= __( 'Upgrade Now', 'socialsnap' );
@@ -166,26 +178,31 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 					} else {
 						$new_tab = '';
 					}
+
+					// Only Coming soon addons have disabled button
+					$disabled = 'coming_soon' !== $status ? '' : ' disabled="disabled"';
 					?>
 
 					<div class="ss-col-4">
 						<div class="ss-addon">
 							<div class="ss-addon-header">
-								<img width="90" src="<?php echo $addon['image']; ?>" />
-								<div class="ss-addon-description">
-									<h5><?php echo $addon['name']; ?></h5>
-									<p><?php echo $addon['desc']; ?></p>
-								</div>
+								<img src="<?php echo $addon['image']; ?>" />
 							</div><!-- END .ss-addon-header -->
+
+							<div class="ss-addon-description">
+								<h5><?php echo $addon['name']; ?></h5>
+								<p><?php echo $addon['desc']; ?></p>
+							</div>
 
 							<div class="ss-addon-footer ss-<?php echo $status; ?>">
 
 								<?php if ( 'upgrade' != $status ) { ?>
 									<div class="ss-addon-status"><?php echo $status_label; ?></div>
-									<?php } ?>
+								<?php } ?>
+								
 								<span class="ss-addon-action">
 									<span class="spinner"></span>
-									<a href="<?php echo $button_url; ?>" class="ss-button ss-button-secondary <?php echo $button_action; ?>" <?php echo $new_tab; ?> data-action="<?php echo $button_action; ?>" data-nonce="<?php echo wp_create_nonce( 'socialsnap_addon' ); ?>" data-plugin="<?php echo $plugin_basename; ?>"><?php echo $button_label; ?></a>
+									<a href="<?php echo $button_url; ?>" class="ss-button ss-button-secondary <?php echo $button_action; ?>" <?php echo $new_tab; ?> data-action="<?php echo $button_action; ?>" data-nonce="<?php echo wp_create_nonce( 'socialsnap_addon' ); ?>" data-plugin="<?php echo $plugin_basename; ?>"<?php echo $disabled; ?>><?php echo $button_label; ?></a>
 								</span>
 							</div>
 						</div>
@@ -280,12 +297,13 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 
 		if ( ! socialsnap()->pro ) {
 
-			$message = '<strong>' . __( 'Social Snap Addons are a PRO feature.', 'socialsnap' ) . '</strong>' . __( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ) . '<br/><a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-upgrade-button" target="_blank">' . __( 'Upgrade Now', 'socialsnap' ) . '</a>';
+			$message = '<p><strong>' . esc_html__( 'Social Snap Addons are a PRO feature.', 'socialsnap' ) . '</strong>' . esc_html__( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ) . '<br/><a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-upgrade-button" target="_blank">' . esc_html__( 'Upgrade Now', 'socialsnap' ) . '</a></p>';
 
 			socialsnap_print_notice( array(
 				'type'				=> 'info',
 				'message'			=> $message,
 				'message_id'		=> 'upgrade-to-enable-addons',
+				'class'				=> 'socialsnap-addons-notice',
 				'display_on'		=> 'socialsnap-addons',
 				'is_dismissible'	=> false,
 			) );

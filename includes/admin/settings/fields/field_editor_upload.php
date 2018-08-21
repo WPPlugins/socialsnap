@@ -74,7 +74,7 @@ class SocialSnap_Field_editor_upload {
 			</div>
 
 			<div class="ss-right-section">
-				<input id="<?php echo $this->id; ?>_img_id" type="hidden" name="<?php echo $this->id; ?>" value="<?php echo esc_attr( $this->value ); ?>">
+				<input id="<?php echo $this->id; ?>_img_id" type="hidden" name="<?php echo $this->id; ?>" value="<?php echo esc_attr( $id ); ?>">
 
 				<a class="ss-upload-button ss-button" id="<?php echo $this->id; ?>_button" href="#" data-title="<?php esc_html_e( 'Choose or upload a file', 'socialsnap' ); ?>" data-button="<?php esc_html_e( 'Use this file', 'socialsnap' ); ?>" data-type="<?php echo implode( $this->allowed_type, ',' ); ?>">
 					<?php echo $this->button_caption; ?>	

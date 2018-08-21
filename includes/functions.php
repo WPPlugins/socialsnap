@@ -972,6 +972,7 @@ function socialsnap_perform_remote_request( $action, $body = array(), $headers =
 			'tgm-updater-action'     => $action,
 			'tgm-updater-key'        => isset( $body['tgm-updater-key'] ) ? $body['tgm-updater-key'] : '',
 			'tgm-updater-wp-version' => get_bloginfo( 'version' ),
+			'tgm-updater-ss-version' => SOCIALSNAP_VERSION,
 			'tgm-updater-referer'    => site_url(),
 		)
 	);
@@ -1020,6 +1021,7 @@ if ( ! function_exists( 'socialsnap_print_notice' ) ) {
 			'message'			=> '',
 			'is_dismissible'	=> true,
 			'message_id'		=> '',
+			'class'				=> '',
 			'expires'			=> 0,
 			'display_on'		=> '',
 		);
@@ -1041,10 +1043,11 @@ if ( ! function_exists( 'socialsnap_print_notice' ) ) {
 			}
 		}
 		
+		$class = $args['class'] ? ' ' . $args['class'] : ''; 
 		$is_dismissible = $args['is_dismissible'] ? ' is-dismissible' : ''; ?>
 
-		<div id="<?php echo $args['message_id']; ?>" class="notice socialsnap-notice notice-<?php echo $args['type']; ?><?php echo $is_dismissible; ?>">
-			<p><?php printf( wp_kses( $args['message'], socialsnap_get_allowed_html_tags() ) ); ?></p>
+		<div id="<?php echo $args['message_id']; ?>" class="notice socialsnap-notice notice-<?php echo $args['type']; ?><?php echo $is_dismissible; ?><?php echo $class; ?>">
+			<?php printf( wp_kses( $args['message'], socialsnap_get_allowed_html_tags() ) ); ?>
 		</div>
 
 		<script type="text/javascript">

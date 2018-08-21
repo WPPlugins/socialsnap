@@ -393,7 +393,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 	 */
 	public function display_notices() {	
 
-		$message = '<strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'On June 30th StumbleUpon was closed down and is no longer available.', 'socialsnap' );
+		$message = '<p><strong>' . esc_html__( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . esc_html__( 'On June 30th StumbleUpon was closed down and is no longer available.', 'socialsnap' ) . '</p>';
 		$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
 
 		socialsnap_print_notice( array(
@@ -407,7 +407,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 
 		if ( socialsnap()->pro ) {
 
-			$message = '<strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts.', 'socialsnap' );
+			$message = '<p><strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts.', 'socialsnap' ) . '</p>';
 			$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
 
 			socialsnap_print_notice( array(
