@@ -85,7 +85,7 @@ function socialsnap_get_share_count ( $network, $args = array() ) {
 
 	// Get URL based on post ID
 	if ( '' == $args['url'] && '' != $args['post_id'] ) {
-		$args['url'] = apply_filters( 'socialsnap_social_share_permalink', socialsnap_get_current_url( $args['post_id'] ), $network );
+		$args['url'] = socialsnap_get_shared_permalink( array( 'post_id' => $args['post_id'], 'network' => $network ) );
 	}
 
 	if ( 0 == $args['post_id'] ) {
@@ -138,8 +138,10 @@ function socialsnap_update_total_share_count() {
 	$url 		= isset( $_data['url'] ) 		? esc_url_raw( $_data['url'] )							: '';
 	$post_id 	= isset( $_data['post_id'] ) 	? intval( sanitize_text_field( $_data['post_id'] ) ) 	: '';
 
+	$total 		= socialsnap_get_total_share_count( array( 'post_id' => $post_id, 'url' => $url ), true );
+
 	wp_send_json_success( array( 
-		'total_count' => socialsnap_format_number( socialsnap_get_total_share_count( array( 'post_id' => $post_id, 'url' => $url ) ) ) 
+		'total_count' => socialsnap_format_number( $total ) 
 	) );
 }
 
@@ -238,7 +240,7 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
  * @return integer, share count for for post
  * @since 1.0.0
  */
-function socialsnap_get_total_share_count( $args = array() ) {
+function socialsnap_get_total_share_count( $args = array(), $force_refresh = false ) {
 
 	// Default Args
 	$defaults = array(
@@ -259,30 +261,47 @@ function socialsnap_get_total_share_count( $args = array() ) {
 		$args['post_id'] = socialsnap_get_current_post_id( $args['url'] );
 	}
 
+	// Post ID is required
 	if ( 0 == $args['post_id'] || '' == $args['post_id'] ) {
 		return;
 	}
 
-	$total 		= 0;
-	$networks 	= socialsnap_get_social_share_networks();
+	$total = 0;
 
-	foreach ( $networks as $network => $name ) {
+	// Force refresh the total share count. Sum up share counts from all networks.
+	if ( $force_refresh ) {
 
-		if ( in_array( $network, array( 'heart' ) ) ) {
-			continue;
+		$networks 		= socialsnap_get_social_share_networks();
+		$current_url 	= socialsnap_get_current_url( $args['post_id'] );
+
+		foreach ( $networks as $network => $name ) {
+
+			if ( in_array( $network, array( 'heart' ) ) ) {
+				continue;
+			}
+
+			// Get URL based on post ID
+			if ( '' == $args['url']  && '' != $args['post_id'] ) {
+				$args['url'] = socialsnap_get_shared_permalink( array( 'permalink' => $current_url, 'network' => $network ) );
+			}
+
+			$total += socialsnap_get_share_count( $network, array( 'url' => $args['url'], 'post_id' => $args['post_id'] ) );
 		}
 
-		// Get URL based on post ID
-		if ( '' == $args['url']  && '' != $args['post_id'] ) {
-			$args['url'] = apply_filters( 'socialsnap_social_share_permalink', socialsnap_get_current_url( $args['post_id'] ), $network );
-		}
-
-		$total += socialsnap_get_share_count( $network, array( 'url' => $args['url'], 'post_id' => $args['post_id'] ) );
-
+		// Cache the new value
 		if ( -1 == $args['post_id'] ) {
 			update_option( 'socialsnap_homepage_share_count_total', $total );
 		} else {
 			update_post_meta( $args['post_id'], 'ss_total_share_count', $total );
+		}
+
+	} else {
+
+		// Get cached value
+		if ( -1 == $args['post_id'] ) {
+			$total = get_option( 'socialsnap_homepage_share_count_total' );
+		} else {
+			$total = get_post_meta( $args['post_id'], 'ss_total_share_count', true );
 		}
 	}
 
@@ -290,14 +309,14 @@ function socialsnap_get_total_share_count( $args = array() ) {
 }
 
 // Get URL Variations
-add_filter( 'socialsnap_share_url_slashes_sanitize', 	 'socialsnap_social_share_url_variations', 10, 2 );
+add_filter( 'socialsnap_share_url_slashes_sanitize', 	 'socialsnap_social_share_url_variations', 10, 3 );
 
 /**
  * Get URL variations, with or without slashes.
  *
  * @since 1.0.0
  */
-function socialsnap_social_share_url_variations( $urls, $network ) {
+function socialsnap_social_share_url_variations( $urls, $network, $args = array() ) {
 
 	if ( ! is_array( $urls ) || empty( $urls ) ) {
 		return $urls;

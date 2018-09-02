@@ -48,7 +48,11 @@ class SocialSnap_Field_editor_textarea {
 			}
 
 			if ( socialsnap_settings( 'ss_ctt_include_link' ) ) {
-				$this->countchar -= 1 + strlen( apply_filters( 'socialsnap_social_share_permalink', get_permalink( get_the_ID() ), 'twitter' ) );
+				$args = array(
+					'permalink'	=> get_permalink(),
+					'network'	=> 'twitter'
+				);
+				$this->countchar -= 1 + strlen( socialsnap_get_shared_permalink( $args ) );
 			}
 		}
 

@@ -126,7 +126,7 @@ class SocialSnap_Click_To_Tweet {
 		}
 
 		if ( '' !== $ctt['link'] && '0' !== $ctt['link'] && 'false' !== $ctt['link'] ) {
-			$ctt['link'] = apply_filters( 'socialsnap_social_share_permalink', socialsnap_get_current_url(), 'twitter' );
+			$ctt['link'] = socialsnap_get_shared_permalink( array( 'network' => 'twitter' ) );
 		}
 
 		if ( '' === $ctt['via'] || '0' === $ctt['via'] || 'false' === $ctt['via'] ) {

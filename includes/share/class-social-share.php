@@ -222,6 +222,7 @@ class SocialSnap_Social_Share {
 
 		$all_networks 	= socialsnap_get_social_share_networks(); 
 		$post_id 		= socialsnap_get_current_post_id();
+		$post_title 	= socialsnap_get_current_page_title();
 		$current_link 	= socialsnap_get_current_url();
 		
 		ob_start();
@@ -239,8 +240,9 @@ class SocialSnap_Social_Share {
 					<div class="ss-popup-networks ss-clearfix">
 						<?php foreach ( $all_networks as $id => $name ) { 
 
-							$share_url 			= socialsnap_build_share_url( $id );
-							$permalink 			= apply_filters( 'socialsnap_social_share_permalink', $current_link, $id );
+							$permalink 			= socialsnap_get_shared_permalink( array( 'permalink' => $current_link, 'network' => $id ) );
+							$share_url 			= socialsnap_get_share_url( $id, array( 'permalink' => $permalink, 'title' => $post_title ) );
+
 							$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class 		= apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
 							?>
@@ -257,7 +259,7 @@ class SocialSnap_Social_Share {
 					</div><!-- END .ss-popup-networks -->
 
 					<div class="ss-copy-action">
-						<input type="text" readonly="readonly" value="<?php echo apply_filters( 'socialsnap_social_share_permalink', $current_link, $post_id ); ?>" class="ss-copy-action-field" />
+						<input type="text" readonly="readonly" value="<?php echo socialsnap_get_shared_permalink( array( 'permalink' => $current_link, 'network' => 'copy' ) ); ?>" class="ss-copy-action-field" />
 						<a href="#" class="ss-button"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
 						<i class="ss ss-copy"></i>
 					</div><!-- END .ss-copy-action -->
@@ -480,7 +482,7 @@ class SocialSnap_Social_Share {
 			<?php 
 			if ( 'pin_it' === $button_type || is_admin() ) { 
 
-				$share_url = is_admin() ? '#' : socialsnap_build_share_url( 'pinterest', array( 'image' => $image_src ) );
+				$share_url = is_admin() ? '#' : socialsnap_get_share_url( 'pinterest', array( 'image' => $image_src ) );
 				?>
 				<ul class="ss-social-icons-container ss-on-media-pinit">
 					<li>
@@ -613,7 +615,7 @@ class SocialSnap_Social_Share {
 			$data['post_id'] = socialsnap_get_current_post_id( $data['permalink'] );
 		}
 
-		$data['title'] = socialsnap_get_current_page_title( $data['post_id'] );
+		$data['title'] = socialsnap_get_shared_title( array( 'post_id' => $data['post_id'] ) );
 
 		// No networks specified, take from settings
 		if ( ! is_array( $data['options']['networks'] ) || empty( $data['options']['networks'] ) ) {
@@ -646,7 +648,7 @@ class SocialSnap_Social_Share {
 				}
 
 				if ( ! $data['permalink'] ) {
-					$permalink = apply_filters( 'socialsnap_social_share_permalink', socialsnap_get_current_url(), $network );
+					$permalink = socialsnap_get_shared_permalink( array( 'network' => $network ) );
 				} else {
 					$permalink = $data['permalink'];
 				}
@@ -667,7 +669,7 @@ class SocialSnap_Social_Share {
 				}
 
 				$hide_class 		= implode( ' ', $hide_class );
-				$share_url 			= is_admin() ? '#' : socialsnap_build_share_url( $network, array( 'image' => $data['image'], 'post_id' => $data['post_id'] ) );
+				$share_url 			= is_admin() ? '#' : socialsnap_get_share_url( $network, array( 'image' => $data['image'], 'post_id' => $data['post_id'], 'permalink' => $permalink, 'title' => $data['title'] ) );
 				$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $network, $data['post_id'], $location );
 				?>
 				<li class="<?php echo $hide_class; ?>">

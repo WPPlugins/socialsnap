@@ -355,7 +355,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 		);
 
 		$args = array(
-			'user-agent' => 'SocialSnap/' . SOCIALSNAP_VERSION . '; ' . home_url(),
+			'user-agent' => 'SocialSnap/' . SOCIALSNAP_VERSION . '; ' . esc_url( home_url() ),
 		);
 
 		// Send request to socialsnap.com
