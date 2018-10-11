@@ -648,25 +648,25 @@ msgstr ""
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:263
+#: includes/share/class-social-share.php:268
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:263
+#: includes/share/class-social-share.php:268
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:491
+#: includes/share/class-social-share.php:496
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:561
+#: includes/share/class-social-share.php:566
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:761
+#: includes/share/class-social-share.php:768
 msgid "More Networks"
 msgstr ""
 
@@ -2026,6 +2026,7 @@ msgstr ""
 msgid "If your license has been upgraded or is incorrect, %1$sclick here to force a refresh%2$s."
 msgstr ""
 
+#. translators: %s - plugin settings page URL.
 #: pro/includes/admin/class-license.php:239
 msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social Snap to enable automatic updates."
 msgstr ""

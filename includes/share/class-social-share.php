@@ -247,7 +247,7 @@ class SocialSnap_Social_Share {
 							$icon_class 		= apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
 							?>
 							
-							<div class="ss-popup-network">
+							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
 								<a href="<?php echo $share_url; ?>" data-id="<?php echo $id; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?>>
 									<i class="ss ss-<?php echo $id; ?>"></i>
 									<span><?php echo $name; ?></span>
@@ -259,7 +259,12 @@ class SocialSnap_Social_Share {
 					</div><!-- END .ss-popup-networks -->
 
 					<div class="ss-copy-action">
-						<input type="text" readonly="readonly" value="<?php echo socialsnap_get_shared_permalink( array( 'permalink' => $current_link, 'network' => 'copy' ) ); ?>" class="ss-copy-action-field" />
+
+						<?php 
+						$permalink = socialsnap_get_shared_permalink( array( 'permalink' => $current_link, 'network' => 'copy' ) );
+						$permalink = apply_filters( 'socialsnap_complete_shared_permalink', $permalink, 'copy' );
+						?>
+						<input type="text" readonly="readonly" value="<?php echo esc_url( $permalink ); ?>" class="ss-copy-action-field" />
 						<a href="#" class="ss-button"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
 						<i class="ss ss-copy"></i>
 					</div><!-- END .ss-copy-action -->
@@ -652,6 +657,8 @@ class SocialSnap_Social_Share {
 				} else {
 					$permalink = $data['permalink'];
 				}
+
+				$permalink = apply_filters( 'socialsnap_complete_shared_permalink', $permalink, $network );
 
 				$network_settings = wp_parse_args( $network_settings, array(
 					'desktop_visibility'	=> ! in_array( $network, array_keys( $mobile_only_networks ) ),

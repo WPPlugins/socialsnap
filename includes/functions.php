@@ -147,7 +147,7 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 			$related 	= apply_filters( 'socialsnap_twitter_related_users', false );
 			$via 		= apply_filters( 'socialsnap_twitter_via_username',  socialsnap_settings( 'ss_twitter_username' ) );
 
-			$custom_twt = $post_id > 0 ? get_post_meta( $args['post_id'], 'ss_ss_custom_tweet', true ) : false;
+			$custom_twt = $args['post_id'] > 0 ? get_post_meta( $args['post_id'], 'ss_ss_custom_tweet', true ) : false;
 
 			$args['title'] = $custom_twt ? $custom_twt : $args['title'];
 			

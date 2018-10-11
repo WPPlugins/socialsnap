@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.0.8 =
+- Fixed: Bitly URL shortening bug.
+- Fixed: Pinterest Pinit button bug.
+
 = 1.0.7 =
 - Improved: Plugin performance, faster loading time.
 

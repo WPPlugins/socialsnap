@@ -8,37 +8,36 @@ Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The best WordPress social sharing plugin. Facebook, Twitter, Google+, LinkedIn and more. Click to Tweet and Social Follow buttons.
+The best social sharing plugin. Share buttons for Facebook, Twitter, Google+, LinkedIn and more. Click to Tweet and more.
 
 == Description ==
 
 = WordPress Social Sharing Plugin =
 
-Social Snap is the leading WordPress social sharing plugin by helping you **drive more traffic and increase engagement** by leveraging the power of social media. Learn more at <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">Social Snap</a>.
+Social Snap is the leading WordPress social sharing plugin that helps you **drive more traffic and increase engagement** by leveraging the power of social media. Learn more at <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">Social Snap</a>.
 
 Within minutes, you can have Social Snap up and running. Giving your new and repeat visitors the ability to share your content like wildfire!
 We take pride in providing **high-end UX/UI** within our product. That's why our **easy to use** interface and intuitive design make Social Snap the leading choice for beginners and advanced users looking for a social sharing plugin.
 
-
-Social Snap is loading asynchronously and it's using vector icons that won't slow down your website unlike other social sharing plugins. We spent months making sure Social Snap performance was top-notch. Expect nothing but the **fastest performance** when using it yourself and displaying Social Snap share and follow options to your visitors.
+Social Snap is loading asynchronously and it's using vector icons that won't slow down your website unlike other social sharing plugins. We spent months making sure Social Snap performance was top-notch. Expect nothing but the **fastest performance** when using it yourself and displaying Social Snap social share and follow options to your visitors.
 
 = Social Share & Follow Buttons =
 
 Easily add beautiful and highly customizable **social share buttons**. Choose from most popular social networks and actions.
 
-* Facebook
-* Twitter
-* Google+
-* LinkedIn
+* Facebook Share Buttons
+* Twitter Share Buttons
+* Google+ Share Buttons
+* LinkedIn Share Buttons
 * Email - Makes it easy to share via Gmail, Yahoo or any other email app
 * Print - Easily allow your visitors to print your content
 * Copy Link - Allows your visitors to copy the current page URL in one click and quickly share with friends.
 * Display individual and/or total share counts
 * Easily edit share button labels and maximize engagement
 * Display different share buttons for mobile/desktop screens
-* "More Networks" button - Choose which share networks you display and hide the rest inside the Social Snap widget to keep your site clean and clear
+* "More Networks" button - Choose which share buttons you display and hide the rest inside the Social Snap widget to keep your site clean and clear
 
-> Unlock 30+ social sharing networks and actions, share counters for all networks, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
+> Unlock 30+ social share buttons and actions, share counters for all buttons, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
 
 Grow your social following with **social follow buttons** and fan counters. Easily allow users to follow your brand across your preferred social media channel.
 
@@ -54,12 +53,12 @@ Grow your social following with **social follow buttons** and fan counters. Easi
 
 Choose where you would like to show your share buttons:
 
-* Content share buttons: before content, after content, or both before & after content
-* Floating Sidebar - Vertical share bar, fixed to the left or right with plenty customization options available to the share buttons
-* On Media - Add share buttons or Pinterest Save button on your images
-* As a shortcode, within your website's layout
+* Content share buttons: share buttons before content, share buttons after content, or both before & after content
+* Floating Sidebar Share Buttons - Vertical share bar, fixed to the left or right with plenty customization options available to the share buttons
+* On Media Share Buttons - Add share buttons or Pinterest Save (Pinit) button on your images
+* As a shortcode, social share buttons within your website's layout
 * In your theme/plugin code with template tags
-* Each sharing button placement can be optionally hidden on mobile devices
+* Each share button placement can be optionally hidden on mobile devices
 
 = Highly Customizable =
 
@@ -166,19 +165,19 @@ Absolutely not. Social Snap is carefully built with performance in mind. We have
 
 Absolutely not. Our user-friendly interface and intuitive design make Social Snap very easy to use. We created Social Snap to give EVERYONE access to all the powerful tools they would need to have a successful social media strategy.
 
-= Which share providers are supported? =
+= Which share buttons are supported? =
 
-You can choose from the most popular share providers, including:
+You can choose from the most popular share buttons, including:
 
-* Facebook
-* Twitter
-* Google+
-* LinkedIn
-* Email
-* Print
-* Copy Link
+* Facebook Share Buttons
+* Twitter Share Buttons
+* Google+ Share Buttons
+* LinkedIn Share Buttons
+* Email Share
+* Print Button
+* Copy Link Button
 
-Unlock 30+ share providers, share counters for all networks, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
+Unlock 30+ share buttons, share counters for all networks, URL shortening via Bitly and more awesome features by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
 
 = Are share counters available? =
 
@@ -190,8 +189,8 @@ Unlock share counters for 30+ networks (including Twitter, LinkedIn and Google+)
 
 The most popular Social Snap PRO features are:
 
-* 30+ Share Providers with Share Counters
-* 5 Share Buttons Placement Options including Floating Sidebar, Inline Buttons, On Media, Share Hub and Sticky Bar
+* 30+ Share Buttons with Share Counters
+* 5 Social Share Buttons Placement Options including Floating Sidebar Share Buttons, Inline Share Buttons, On Media Share Buttons, Share Hub and Sticky Bar
 * Share Count Recovery
 * Additional Customization Options
 * URL Shortening via Bitly
@@ -212,6 +211,44 @@ The most popular Social Snap PRO features are:
 
 You can get access to additional features, addons and premium support by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>. Purchasing a Pro license gets you access to the full version of Social Snap, automatic updates, priority support, and all Social Snap Addons!
 
+= Which social share buttons are included in Social Snap PRO? =
+
+* Facebook Share
+* Twitter Share
+* Google+ Share
+* LinkedIn Share
+* Pinterest Share
+* Tumblr Share
+* Skype Share
+* Buffer Share
+* Pocket Share
+* VKontakte Share
+* Xing Share
+* Reddit Share
+* Flipboard Share
+* MySpace Share
+* Delicious Share
+* Amazon
+* Digg Share
+* Evernote
+* Blogger
+* LiveJournal
+* Baidu
+* NewsVine
+* Yummly Share
+* Yahoo
+* WhatsApp Share
+* Viber Share
+* Telegram Share
+* SMS
+* Facebook Messenger Share
+* Like Button
+* Email Share
+* Print Button
+* Copy Link Button
+
+<a href="https://socialsnap.com/features/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion">View all features.</a>
+
 = Can I translate Social Snap? =
 
 Yes, Social Snap has full translation and localization support via the "socialsnap" textdomain. All .mo and .po translation files should go into the languages folder in the base of the plugin.
@@ -219,6 +256,10 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.0.8 =
+- Fixed: Bitly URL shortening bug.
+- Fixed: Pinterest Pinit button bug.
 
 = 1.0.7 =
 - Improved: Plugin performance, faster loading time.
