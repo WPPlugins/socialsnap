@@ -28,6 +28,7 @@ class SocialSnap_Field_restore {
 	 * @since 1.0.0
 	 */
 	public function render() {
+		
 		ob_start(); 
 		?>
 		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-restore-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>">

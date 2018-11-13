@@ -116,10 +116,6 @@ msgstr ""
 msgid "Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome"
 msgstr ""
 
-#: includes/class-plugin-compatibility.php:127
-msgid "<strong>Social Snap</strong> plugin is the official replacement for Floating Social Bar plugin. Please %1$sdeactivate Floating Social Bar%2$s plugin. No worries, your settings are saved in Social Snap settings."
-msgstr ""
-
 #: includes/functions.php:412, pro/includes/share/class-social-share-pro.php:201
 msgid "Print"
 msgstr ""
@@ -420,7 +416,7 @@ msgstr ""
 msgid "See Premium Features"
 msgstr ""
 
-#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1216
+#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1225
 msgid "Go Premium"
 msgstr ""
 
@@ -444,11 +440,11 @@ msgstr ""
 msgid "Top Posts Widget"
 msgstr ""
 
-#: includes/admin/class-welcome.php:260, includes/admin/settings/config-settings.php:1167
+#: includes/admin/class-welcome.php:260, includes/admin/settings/config-settings.php:1176
 msgid "Social Login"
 msgstr ""
 
-#: includes/admin/class-welcome.php:261, includes/admin/settings/config-settings.php:1183
+#: includes/admin/class-welcome.php:261, includes/admin/settings/config-settings.php:1192
 msgid "Boost Old Posts"
 msgstr ""
 
@@ -498,6 +494,34 @@ msgstr ""
 
 #: includes/admin/class-welcome.php:410
 msgid "NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts."
+msgstr ""
+
+#: includes/compatibility/class-fsb-compatibility.php:54
+msgid "Floating Social Bar"
+msgstr ""
+
+#: includes/compatibility/class-fsb-compatibility.php:55
+msgid "Import Floating Social Bar settings"
+msgstr ""
+
+#: includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-sw-compatibility.php:56, includes/admin/settings/config-settings.php:1156, includes/admin/settings/fields/field_import.php:47
+msgid "Import Settings"
+msgstr ""
+
+#: includes/compatibility/class-fsb-compatibility.php:59
+msgid "Are you sure you want to import Floating Social Bar settings?"
+msgstr ""
+
+#: includes/compatibility/class-sw-compatibility.php:54
+msgid "Social Warfare"
+msgstr ""
+
+#: includes/compatibility/class-sw-compatibility.php:55
+msgid "Import Social Warfare settings"
+msgstr ""
+
+#: includes/compatibility/class-sw-compatibility.php:59
+msgid "Are you sure you want to import Social Warfare settings?"
 msgstr ""
 
 #: includes/follow/class-follow-widget.php:48
@@ -640,33 +664,33 @@ msgstr[1] ""
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:231
+#: includes/share/class-social-share.php:237
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:231, includes/share/class-social-share.php:235
+#: includes/share/class-social-share.php:237, includes/share/class-social-share.php:241
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:268
+#: includes/share/class-social-share.php:274
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:268
+#: includes/share/class-social-share.php:274
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:496
+#: includes/share/class-social-share.php:502
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:566
+#: includes/share/class-social-share.php:572
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:768
+#: includes/share/class-social-share.php:774
 msgid "More Networks"
 msgstr ""
 
@@ -782,7 +806,7 @@ msgstr ""
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:544, includes/admin/settings/config-settings.php:872, includes/admin/settings/config-settings.php:1159, includes/admin/settings/config-settings.php:1175, includes/admin/settings/config-settings.php:1190, includes/admin/settings/config-settings.php:1205, pro/includes/share/class-social-share-pro.php:1347
+#: pro/includes/class-meta-tags.php:544, includes/admin/settings/config-settings.php:872, includes/admin/settings/config-settings.php:1168, includes/admin/settings/config-settings.php:1184, includes/admin/settings/config-settings.php:1199, includes/admin/settings/config-settings.php:1214, pro/includes/share/class-social-share-pro.php:1347
 msgid "Note:"
 msgstr ""
 
@@ -1850,7 +1874,7 @@ msgstr ""
 msgid "Enter your Twitter @username. This is used for Twitter share functionality (via @username)."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1054, includes/admin/settings/config-settings.php:1087, includes/admin/settings/config-settings.php:1113
+#: includes/admin/settings/config-settings.php:1054, includes/admin/settings/config-settings.php:1088, includes/admin/settings/config-settings.php:1096, includes/admin/settings/config-settings.php:1122
 msgid "Advanced"
 msgstr ""
 
@@ -1883,94 +1907,98 @@ msgid "Automatically shorten all links on share buttons. "
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:1086
+msgid "Plugin Migration"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:1087
+msgid "Import settings from other social plugins. "
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:1095
 msgid "Plugin Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1091
+#: includes/admin/settings/config-settings.php:1100
 msgid "Hide plugin announcements and update details."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1097
+#: includes/admin/settings/config-settings.php:1106
 msgid "Remove Social Snap related data on plugin deletion"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1103
+#: includes/admin/settings/config-settings.php:1112
 msgid "Warning: "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1104
+#: includes/admin/settings/config-settings.php:1113
 msgid "This will remove all stored data."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1112
+#: includes/admin/settings/config-settings.php:1121
 msgid "GDPR Compliance"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1117
+#: includes/admin/settings/config-settings.php:1126
 msgid "Disable User Cookies"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1118
+#: includes/admin/settings/config-settings.php:1127
 msgid "Check this to disable user cookies. This will cause innacurate view counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1124
+#: includes/admin/settings/config-settings.php:1133
 msgid "Disable User Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1125
+#: includes/admin/settings/config-settings.php:1134
 msgid "Check this to disable storing the user IP address. This will cause innacurate click share counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1136
+#: includes/admin/settings/config-settings.php:1145
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1141, includes/admin/settings/fields/field_export.php:46
+#: includes/admin/settings/config-settings.php:1150, includes/admin/settings/fields/field_export.php:46
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1147, includes/admin/settings/fields/field_import.php:47
-msgid "Import Settings"
-msgstr ""
-
-#: includes/admin/settings/config-settings.php:1153
+#: includes/admin/settings/config-settings.php:1162
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1154
+#: includes/admin/settings/config-settings.php:1163
 msgid "Reset Social Snap settings to default values."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1160
+#: includes/admin/settings/config-settings.php:1169
 msgid "The export contains plugin settings only."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1169
+#: includes/admin/settings/config-settings.php:1178
 msgid "Enable visitors to log in via Social Networks. "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1176
+#: includes/admin/settings/config-settings.php:1185
 msgid "Install Social Login from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1184, includes/admin/settings/config-settings.php:1199
+#: includes/admin/settings/config-settings.php:1193, includes/admin/settings/config-settings.php:1208
 msgid "Bring more traffic to your old posts by sharing on your social networks automatically."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1191
+#: includes/admin/settings/config-settings.php:1200
 msgid "Install Boost Old Posts from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1198
+#: includes/admin/settings/config-settings.php:1207
 msgid "Social Auto-Poster"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1206
+#: includes/admin/settings/config-settings.php:1215
 msgid "Install Social Auto-Poster from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1217
+#: includes/admin/settings/config-settings.php:1226
 msgid "Get access to 40+ networks, automatic counters and more awesome features."
 msgstr ""
 
@@ -2539,6 +2567,14 @@ msgctxt "Widget"
 msgid "Display total share/view count"
 msgstr ""
 
+#: includes/admin/settings/fields/field_button.php:25
+msgid "Button"
+msgstr ""
+
+#: includes/admin/settings/fields/field_checkbox_group.php:58
+msgid "Shop"
+msgstr ""
+
 #: includes/admin/settings/fields/field_color.php:60
 msgid "Select color"
 msgstr ""
@@ -2563,11 +2599,11 @@ msgstr ""
 msgid "Use this file"
 msgstr ""
 
-#: includes/admin/settings/fields/field_restore.php:44
+#: includes/admin/settings/fields/field_restore.php:45
 msgid "Are you sure you want to reset all settings?"
 msgstr ""
 
-#: includes/admin/settings/fields/field_restore.php:44
+#: includes/admin/settings/fields/field_restore.php:45
 msgid "Reset to Default"
 msgstr ""
 

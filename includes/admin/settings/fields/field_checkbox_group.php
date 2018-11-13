@@ -47,9 +47,16 @@ class SocialSnap_Field_checkbox_group {
 						if ( is_array( $ss_pt ) && ! empty( $ss_pt ) ) {
 							foreach ( $ss_pt as $key => $value) {
 								$this->options[ $key ] = array(
-									'title' 	=> $value,
+									'title' => $value,
 								);
 							}
+						}
+
+						// Add Shop option.
+						if ( class_exists( 'WooCommerce' ) ) {
+							$this->options[ 'shop' ] = array( 
+								'title' => __( 'Shop', 'socialsnap' ),
+							);
 						}
 
 						break;

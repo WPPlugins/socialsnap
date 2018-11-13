@@ -257,6 +257,12 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.0.9 =
+- Added: Social Sharing buttons for WooCommerce Shop page.
+- Added: Migration support: Social Warfare.
+- Added: Automatic follower count: Twitch.
+- Fixed: Minor PHP bugs.
+
 = 1.0.8 =
 - Fixed: Bitly URL shortening bug.
 - Fixed: Pinterest Pinit button bug.

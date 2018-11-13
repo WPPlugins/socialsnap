@@ -154,13 +154,13 @@ class SocialSnap_Social_Share {
 			return false;
 		}
 
-		foreach ( $settings as $page => $settings ) {
+		foreach ( $settings as $key => $value ) {
 
-			if ( ! $settings ) {
+			if ( ! $value ) {
 				continue;
 			}
 
-			switch( $page ) {
+			switch( $key ) {
 				case 'home':
 					if ( is_front_page() ) {
 						return true;
@@ -173,8 +173,14 @@ class SocialSnap_Social_Share {
 					}
 					break;
 
+				case 'shop' :
+					if ( function_exists( 'is_shop' ) && is_shop() ) {
+						return true;
+					}
+					break;
+
 				default:
-					if ( post_type_exists( $page ) && is_singular( $page ) && ! socialsnap_is_homepage() )  {
+					if ( post_type_exists( $key ) && is_singular( $key ) && ! socialsnap_is_homepage() )  {
 						return true;
 					}
 					break;

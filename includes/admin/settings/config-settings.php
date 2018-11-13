@@ -1081,6 +1081,15 @@ $config = array(
 				'type' 			=> 'subgroup',
 				'fields' 		=> array(),
 			),
+			'ss_plugin_migration' => array(
+				'id' 			=> 'ss_plugin_migration',
+				'name' 			=> __( 'Plugin Migration', 'socialsnap' ),
+				'desc'			=> __( 'Import settings from other social plugins. ', 'socialsnap' ),
+				'parent_name'	=> __( 'Advanced', 'socialsnap' ),
+				'fields'		=> apply_filters( 'socialsnap_plugin_migration', array(
+					
+				) ),
+			),
 			'ss_plugin_data' => array(
 				'id' 			=> 'ss_plugin_data',
 				'name' 			=> __( 'Plugin Data', 'socialsnap' ),

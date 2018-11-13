@@ -61,8 +61,8 @@ class SocialSnap_Field_editor_dropdown {
 						<?php 
 						foreach ( $this->options as $key => $value ) { 
 							echo '<option value="'. $key .'"'. selected( $key, $this->value, false ) .'>'. $value .'</option>';
-							?>
-						<? } ?>
+						}
+						?>
 
 					</select>
 				<?php } ?>
