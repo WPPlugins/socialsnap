@@ -39,7 +39,7 @@ class SocialSnap_SW_Compatibility {
 		add_filter( 'socialsnap_plugin_migration', array( $this, 'add_to_settings' ) );
 
 		// AJAX callback to import settings.
-		add_action( 'wp_ajax_socialsnap_sw_migrate', array( $this, 'import_settings' ) );
+		add_action( 'wp_ajax_socialsnap_sw_migrate', array( $this, 'migrate_settings' ) );
 	}
 
 	/**
@@ -56,20 +56,54 @@ class SocialSnap_SW_Compatibility {
 			'text'    => __( 'Import Settings', 'socialsnap' ),
 			'type'    => 'button',
 			'action'  => 'socialsnap_sw_migrate' ,
-			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare settings?', 'socialsnap' ),
+			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
 		return $fields;
 	}
 
 	/**
-	 * Import settings. Populates Social Snap settings from Floating Social Bar settings.
+	 * Migrate SWF options & post meta.
 	 *
 	 * @since 1.0.9
 	 */
-	public function import_settings() {
+	public function migrate_settings() {
 
 		check_ajax_referer( 'socialsnap-admin' );
+
+		$this->import_settings();
+
+		$meta_key_map = array(
+			'swp_og_image'        => 'ss_smt_image',
+			'swp_og_title'        => 'ss_smt_title',
+			'swp_og_description'  => 'ss_smt_description',
+			'swp_pinterest_image' => 'ss_image_pinterest',
+			'swp_custom_tweet'    => 'ss_ss_custom_tweet',
+			'swp_recovery_url'    => 'ss_share_recovery_url',
+			// 'swp_pinterest_description' => '',
+			// 'swp_pin_browser_extension',
+			// 'swp_pin_browser_extension_location',
+			// 'swp_pin_browser_extension_url',
+			// 'swp_post_location',
+			// 'swp_float_location',
+			// 'swp_twitter_id',
+		);
+
+		foreach ( $meta_key_map as $old_key => $new_key ) {
+			$this->import_post_meta( $old_key, $new_key );
+		}
+
+		die();
+	}
+
+	/**
+	 * Import settings. Populates Social Snap settings from SWF settings.
+	 *
+	 * @since 1.1.0
+	 */
+	public function import_settings() {
+
+		set_time_limit( 300 );
 
 		$ss_settings = get_option( SOCIALSNAP_SETTINGS );
 		$sw_settings = $this->options;
@@ -359,7 +393,32 @@ class SocialSnap_SW_Compatibility {
 		}
 
 		update_option( SOCIALSNAP_SETTINGS, $ss_settings );
-		die();
+	}
+
+	/**
+	 * Import post meta. Populates post meta from SWF metaboxes.
+	 *
+	 * @since 1.1.0
+	 */
+	public function import_post_meta( $old_key, $new_key ) {
+
+		global $wpdb;
+
+		set_time_limit( 300 );
+
+		$query = "
+			SELECT postmeta.post_id, postmeta.meta_value
+			FROM   $wpdb->postmeta postmeta
+			WHERE  postmeta.meta_key = %s
+		";
+
+		$results = $wpdb->get_results( $wpdb->prepare( $query, $old_key ) );
+
+		if ( ! empty( $results ) ) {
+			foreach ( $results as $row ) {
+				update_post_meta( $row->post_id, $new_key, $row->meta_value );
+			}
+		}
 	}
 
 }

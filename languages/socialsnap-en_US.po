@@ -108,7 +108,7 @@ msgstr ""
 msgid "Enter Tweet Content here..."
 msgstr ""
 
-#: includes/class-click-to-tweet.php:150, includes/class-click-to-tweet.php:152, includes/class-click-to-tweet.php:153, includes/functions.php:492, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:972
+#: includes/class-click-to-tweet.php:150, includes/class-click-to-tweet.php:152, includes/class-click-to-tweet.php:153, includes/functions.php:498, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:972
 msgid "Click to Tweet"
 msgstr ""
 
@@ -116,19 +116,19 @@ msgstr ""
 msgid "Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome"
 msgstr ""
 
-#: includes/functions.php:412, pro/includes/share/class-social-share-pro.php:201
+#: includes/functions.php:418, pro/includes/share/class-social-share-pro.php:201
 msgid "Print"
 msgstr ""
 
-#: includes/functions.php:413, pro/includes/share/class-social-share-pro.php:202
+#: includes/functions.php:419, pro/includes/share/class-social-share-pro.php:202
 msgid "Copy Link"
 msgstr ""
 
-#: includes/functions.php:491
+#: includes/functions.php:497
 msgid "Other"
 msgstr ""
 
-#: includes/functions.php:908
+#: includes/functions.php:914
 msgid "Upgrade"
 msgstr ""
 
@@ -509,7 +509,7 @@ msgid "Import Settings"
 msgstr ""
 
 #: includes/compatibility/class-fsb-compatibility.php:59
-msgid "Are you sure you want to import Floating Social Bar settings?"
+msgid "Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process."
 msgstr ""
 
 #: includes/compatibility/class-sw-compatibility.php:54
@@ -521,7 +521,7 @@ msgid "Import Social Warfare settings"
 msgstr ""
 
 #: includes/compatibility/class-sw-compatibility.php:59
-msgid "Are you sure you want to import Social Warfare settings?"
+msgid "Are you sure you want to import Social Warfare settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process."
 msgstr ""
 
 #: includes/follow/class-follow-widget.php:48
@@ -762,103 +762,103 @@ msgstr ""
 msgid "Bitly authorization and URL shortening will not work on localhost."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:490
+#: pro/includes/class-meta-tags.php:497
 msgid "Enable Social Meta"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:496
+#: pro/includes/class-meta-tags.php:503
 msgid "Default Share Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:497
+#: pro/includes/class-meta-tags.php:504
 msgid "Upload an image that represents your website when shared on social networks. This field is used only if Featured Image or post specific image is not set. Recommended size is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:507
+#: pro/includes/class-meta-tags.php:514
 msgid "Twitter Card Layout"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:508
+#: pro/includes/class-meta-tags.php:515
 msgid "The Summary Card is designed to give the reader a preview of the content before clicking through to your website."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:511
+#: pro/includes/class-meta-tags.php:518
 msgid "Summary"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:512
+#: pro/includes/class-meta-tags.php:519
 msgid "Summary with Large Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:522
+#: pro/includes/class-meta-tags.php:529
 msgid "Website Twitter Username"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:523
+#: pro/includes/class-meta-tags.php:530
 msgid "The Twitter @username the card should be attributed to."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:533
+#: pro/includes/class-meta-tags.php:540
 msgid "Website Facebook Profile URL"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:534
+#: pro/includes/class-meta-tags.php:541
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:544, includes/admin/settings/config-settings.php:872, includes/admin/settings/config-settings.php:1168, includes/admin/settings/config-settings.php:1184, includes/admin/settings/config-settings.php:1199, includes/admin/settings/config-settings.php:1214, pro/includes/share/class-social-share-pro.php:1347
+#: pro/includes/class-meta-tags.php:551, includes/admin/settings/config-settings.php:872, includes/admin/settings/config-settings.php:1168, includes/admin/settings/config-settings.php:1184, includes/admin/settings/config-settings.php:1199, includes/admin/settings/config-settings.php:1214, pro/includes/share/class-social-share-pro.php:1347
 msgid "Note:"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:545
+#: pro/includes/class-meta-tags.php:552
 msgid "Post authors can specify their Twitter and Facebook info in %s settings."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:545
+#: pro/includes/class-meta-tags.php:552
 msgid "Profile"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:574
+#: pro/includes/class-meta-tags.php:581
 msgid "Social Media Title"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:576
+#: pro/includes/class-meta-tags.php:583
 msgid "A title which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and Google+."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:582
+#: pro/includes/class-meta-tags.php:589
 msgid "Social Media Description"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:584
+#: pro/includes/class-meta-tags.php:591
 msgid "A description which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and Google+."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:590
+#: pro/includes/class-meta-tags.php:597
 msgid "Social Media Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:592
+#: pro/includes/class-meta-tags.php:599
 msgid "Upload an image which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and Google+."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:593
+#: pro/includes/class-meta-tags.php:600
 msgid "Recommended image dimension is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:598
+#: pro/includes/class-meta-tags.php:605
 msgid "Social Media Video"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:600
+#: pro/includes/class-meta-tags.php:607
 msgid "Upload a video which will be displayed when this post is shared on networks. Note that your video is not guaranteed to play in-line based on a variety of factors."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:601
+#: pro/includes/class-meta-tags.php:608
 msgid "Recommended video extension is mp4."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:607, includes/admin/settings/config-settings.php:1022
+#: pro/includes/class-meta-tags.php:614, includes/admin/settings/config-settings.php:1022
 msgid "Social Meta"
 msgstr ""
 
@@ -2054,72 +2054,76 @@ msgstr ""
 msgid "If your license has been upgraded or is incorrect, %1$sclick here to force a refresh%2$s."
 msgstr ""
 
+#: pro/includes/admin/class-license.php:119
+msgid "To access your license keys, log in to your %1$sSocial Snap account%2$s."
+msgstr ""
+
 #. translators: %s - plugin settings page URL.
-#: pro/includes/admin/class-license.php:239
+#: pro/includes/admin/class-license.php:245
 msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social Snap to enable automatic updates."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:262, pro/includes/admin/class-license.php:633
+#: pro/includes/admin/class-license.php:268, pro/includes/admin/class-license.php:639
 msgid "Your license key for Social Snap has expired. Please <a href=\"%s\">enter a valid license key</a> or <a href=\"%s\" target=\"_blank\">purchase a new subscription</a>."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:284
+#: pro/includes/admin/class-license.php:290
 msgid "Your license key for Social Snap has been disabled. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:293
+#: pro/includes/admin/class-license.php:299
 msgid "Your license key for Social Snap is invalid. The key no longer exists or the user associated with the key has been deleted. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:311, pro/includes/admin/class-license.php:330, pro/includes/admin/class-license.php:349
+#: pro/includes/admin/class-license.php:317, pro/includes/admin/class-license.php:336, pro/includes/admin/class-license.php:355
 msgid "Please enter a license key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:379, pro/includes/admin/class-license.php:453, pro/includes/admin/class-license.php:497
+#: pro/includes/admin/class-license.php:385, pro/includes/admin/class-license.php:459, pro/includes/admin/class-license.php:503
 msgid "There was an error connecting to the remote key API. Please try again later."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:405
+#: pro/includes/admin/class-license.php:411
 msgid "License activated successfully!"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:471
+#: pro/includes/admin/class-license.php:477
 msgid "You have deactivated the key from this site successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:523
+#: pro/includes/admin/class-license.php:529
 msgid "Your license key has been refreshed successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:579
+#: pro/includes/admin/class-license.php:585
 msgid "You entered an invalid license for this product."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:583
+#: pro/includes/admin/class-license.php:589
 msgid "Your license key has expired."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:587
+#: pro/includes/admin/class-license.php:593
 msgid "Your license key is inactive."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:592
+#: pro/includes/admin/class-license.php:598
 msgid "Your license key has beed disabled."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:596
+#: pro/includes/admin/class-license.php:602
 msgid "Your license key is not active for this URL."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:600
+#: pro/includes/admin/class-license.php:606
 msgid "The key you entered belongs to a bundle, please use the product specific license key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:604
+#: pro/includes/admin/class-license.php:610
 msgid "Your license key has reached its activation limit"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:608
+#: pro/includes/admin/class-license.php:614
 msgid "There was an error with this license key"
 msgstr ""
 

@@ -56,7 +56,7 @@ class SocialSnap_FSB_Compatibility {
 			'text'    => __( 'Import Settings', 'socialsnap' ),
 			'type'    => 'button',
 			'action'  => 'socialsnap_fsb_migrate' ,
-			'confirm' => esc_html__( 'Are you sure you want to import Floating Social Bar settings?', 'socialsnap' ),
+			'confirm' => esc_html__( 'Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
 		return $fields;

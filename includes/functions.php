@@ -294,7 +294,7 @@ function socialsnap_get_current_page_title( $post_id = 0 ) {
 function socialsnap_get_current_url( $post_id = '' ) {
 
 	if ( ! $post_id ) {
-		$post_id 	= get_the_ID();
+		$post_id = socialsnap_get_current_post_id();
 	}
 
 	$permalink = get_permalink( $post_id );
@@ -316,6 +316,7 @@ function socialsnap_get_current_url( $post_id = '' ) {
 function socialsnap_get_current_post_id( $permalink = null ) {
 
 	if ( isset( $permalink ) ) {
+
 		if ( in_array( $permalink, array( home_url(), home_url( '/' ) ) ) ) {
 
 			$posts_page = get_option( 'page_for_posts' );
@@ -329,9 +330,14 @@ function socialsnap_get_current_post_id( $permalink = null ) {
 				$post_id = -1;
 			}
 
+		} elseif ( function_exists( 'wc_get_page_id' ) && in_array( $permalink, array( get_post_type_archive_link( 'product' ), get_permalink( wc_get_page_id( 'shop' ) ) ) ) ) {
+			$post_id = wc_get_page_id( 'shop' );
 		} else {
 			$post_id = url_to_postid( $permalink );	
 		}
+
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$post_id = wc_get_page_id( 'shop' );
 	} elseif ( is_singular() ) {
 		$post_id = get_the_ID();
 	} elseif ( socialsnap_is_homepage() ) {
@@ -693,7 +699,7 @@ function socialsnap_is_homepage() {
 function socialsnap_get_excerpt( $post_id = '' ) {
 	
 	if ( '' === $post_id ) {
-		$post_id = get_the_ID();
+		$post_id = socialsnap_get_current_post_id();
 	}
 
 	$excerpt 		= '';

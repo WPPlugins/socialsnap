@@ -257,6 +257,15 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.0 =
+- Added: Automatic follower count: YouTube.
+- Added: Automatic follower count: LinkedIn.
+- Improved: Migration support: Social Warfare - migrate post meta.
+- Improved: SEO optimization.
+- Fixed: Share count not accurate on WooCommerce shop page.
+- Fixed: Social Meta Tags not accurate on shop page and stati	c homepage.
+- Fixed: Compatibility with Yoast SEO plugin.
+
 = 1.0.9 =
 - Added: Social Sharing buttons for WooCommerce Shop page.
 - Added: Migration support: Social Warfare.

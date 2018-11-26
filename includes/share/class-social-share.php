@@ -113,9 +113,9 @@ class SocialSnap_Social_Share {
 					if ( ! is_admin() ) {
 
 						if ( is_singular() || socialsnap_settings( 'ss_ss_inline_content_full_content' ) ) {
-							add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 20 ); 
+							add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 1000 ); 
 						} else {
-							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 20 );
+							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 1000 );
 						}
 					}
 
@@ -355,9 +355,9 @@ class SocialSnap_Social_Share {
 
 			<?php // Echo share label
 			if ( $options['share_label'] ) { ?>
-				<h4 class="ss-social-share-label">
+				<p class="ss-social-share-label">
 					<span><?php echo $options['share_label']; ?></span>
-				</h4>
+				</p>
 			<?php } ?>
 			
 			<div class="ss-inline-share-content">
