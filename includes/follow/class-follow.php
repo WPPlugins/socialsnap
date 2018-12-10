@@ -1,7 +1,7 @@
 <?php
 /**
  * Social Follow Class.
- * Supports shortcode, gutenberg element, automatic and manual follewer counts.
+ * Supports shortcode, block editor element, automatic and manual follewer counts.
  *
  * @package    Social Snap
  * @author     Social Snap
@@ -66,8 +66,8 @@ class SocialSnap_Social_Follow {
 		// Add live preview
 		add_action( 'socialsnap_live_preview', 			array( $this, 'preview_settings' ) );
 
-		// Add support for Gutenberg
-		add_action( 'plugins_loaded', 					array( $this, 'gutenberg_support' ) );
+		// Add support for Block Editor.
+		add_action( 'plugins_loaded', 					array( $this, 'block_editor_support' ) );
 
 		// Filter only configured networks
 		add_filter( 'socialsnap_configured_networks', 	array( $this, 'get_configured_networks' ) );
@@ -529,27 +529,27 @@ class SocialSnap_Social_Follow {
 	}
 
 	/**
-	 * Register Gutenberg Block for Social Follow
+	 * Register Block for Social Follow.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_support() {
+	public function block_editor_support() {
 
 		if ( ! function_exists( 'register_block_type' ) ) {
 			return;
 		}
 
 		register_block_type( 'socialsnap/social-follow', array(
-			'render_callback' => array( $this, 'gutenberg_block_social_follow' ),
+			'render_callback' => array( $this, 'block_editor_social_follow' ),
 		) );
 	}
 
 	/**
-	 * Social Follow Gutenberg support
+	 * Social Follow block editor support.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_block_social_follow( $attributes ) {
+	public function block_editor_social_follow( $attributes ) {
 		ob_start();
 
 		$defaults = array(

@@ -393,18 +393,6 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 	 */
 	public function display_notices() {	
 
-		$message = '<p><strong>' . esc_html__( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . esc_html__( 'On June 30th StumbleUpon was closed down and is no longer available.', 'socialsnap' ) . '</p>';
-		$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
-
-		socialsnap_print_notice( array(
-			'type'				=> 'warning',
-			'message'			=> $message,
-			'message_id'		=> 'stumbleupon-removal',
-			'expires'			=> 0,
-			'is_dismissible'	=> false,
-			'display_on'		=> '',
-		) );
-
 		if ( socialsnap()->pro ) {
 
 			$message = '<p><strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts.', 'socialsnap' ) . '</p>';

@@ -446,8 +446,10 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 					<?php if ( 'on_media' === $element ) { ?>
 
 						<div class="ss-image-preview ss-on-media-container ss-bottom-left-position ss-with-overlay">
-							<?php do_action( 'preview_social_share_' . $element ); ?>
-							<img src="<?php echo SOCIALSNAP_PLUGIN_URL . 'assets/images/image-placeholder.jpg'; ?>" />
+							<span class="ss-on-media-image-wrap">
+								<?php do_action( 'preview_social_share_' . $element ); ?>
+								<img src="<?php echo SOCIALSNAP_PLUGIN_URL . 'assets/images/image-placeholder.jpg'; ?>" />
+							</span>
 						</div><!-- END .ss-image-preview -->
 
 					<?php } elseif ( 'inline_content' === $element ) { ?>

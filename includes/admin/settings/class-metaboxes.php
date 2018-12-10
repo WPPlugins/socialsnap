@@ -27,10 +27,25 @@ class SocialSnap_Metabox {
 
 		$this->metabox = $metabox;
 
-		add_action( 'admin_menu', 	array( $this, 'add_metaboxes' ) );
-		add_action( 'save_post', 	array( $this, 'save_metaboxes' ) );
+		// Call the register function.
+		add_action( 'load-post.php', array( $this, 'register' ), 95 );
+		add_action( 'load-post-new.php', array( $this, 'register' ), 95 );
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
+	}
+
+	/**
+	 * Registration callback.
+	 *
+	 * @since  1.1.1
+	 */
+	public function register() {
+
+		// Add metaboxes.
+		add_action( 'add_meta_boxes', array( $this, 'add_metaboxes' ), 5, 2 );
+
+		// Save metaboxes.
+		add_action( 'save_post', array( $this, 'save_metaboxes' ) );
 	}
 
 	/**
@@ -42,7 +57,6 @@ class SocialSnap_Metabox {
 
 		global $post;
 
-		// if ( ! socialsnap_is_gutenberg() && ( $hook == 'post-new.php' || $hook == 'post.php' ) ) {
 		if ( $hook == 'post-new.php' || $hook == 'post.php' ) {
 			if ( in_array( $post->post_type, $this->metabox['post_type'] ) ) {     
 				wp_enqueue_style(
@@ -68,7 +82,7 @@ class SocialSnap_Metabox {
 	 *
 	 * @since 1.0.0
 	 */
-	public function add_metaboxes() {
+	public function add_metaboxes( $post_type, $post ) {
 
 		if ( ! function_exists( 'add_meta_box' ) ) {
 			return;
@@ -90,19 +104,27 @@ class SocialSnap_Metabox {
 			$this->metabox['priority'] = 'high';
 		}
 
-		foreach ( $this->metabox['post_type'] as $post_type ) {
-			add_meta_box(
-				$this->metabox['id'],
-				$this->metabox['title'],
-				socialsnap_is_gutenberg() ? array( $this, 'render_gutenberg' ) : array( $this, 'render_classic' ),
-				$post_type,
-				socialsnap_is_gutenberg() ? 'side' : $this->metabox['context'],
-				$this->metabox['priority']
-				//,
-				// array(
-				// 	'__back_compat_meta_box' => true,
-				// )
-			);
+		if ( in_array( $post_type, $this->metabox['post_type'] ) ) {
+
+			if ( socialsnap_is_block_editor( $post->ID ) ) {
+				add_meta_box(
+					$this->metabox['id'] . '_block_editor',
+					$this->metabox['title'],
+					array( $this, 'render_block_editor' ),
+					$post_type,
+					'side',
+					$this->metabox['priority']
+				);
+			} else {
+				add_meta_box(
+					$this->metabox['id'],
+					$this->metabox['title'],
+					array( $this, 'render_classic' ),
+					$post_type,
+					$this->metabox['context'],
+					$this->metabox['priority']
+				);
+			}
 		}
 	}
 
@@ -256,11 +278,11 @@ class SocialSnap_Metabox {
 	}
 
 	/**
-	 * Render the metabox options for Gutenberg Editor
+	 * Render the metabox options for Block Editor
 	 *
 	 * @since 1.0.0
 	 */
-	public function render_gutenberg( $post ) { 
+	public function render_block_editor( $post ) { 
 		
 		// No Options are set
 		if ( ! is_array( $this->metabox['options'] ) || empty( $this->metabox['options'] ) ) {
@@ -298,7 +320,7 @@ class SocialSnap_Metabox {
 
 		$output .= '<input type="hidden" name="' . $this->metabox['id'] . '_noncename" id="' . $this->metabox['id'] . '_noncename" value="' . wp_create_nonce( 'socialsnap-metaboxes' ) . '" />';
 		
-		echo apply_filters( 'socialsnap_metabox_gutenberg_output', $output );
+		echo apply_filters( 'socialsnap_metabox_block_editor_output', $output );
 	}
 }
 
@@ -308,7 +330,7 @@ class SocialSnap_Metabox {
  * @package    Social Snap
  * @author     Social Snap
  * @since      1.0.0
- * @license    GPL-2.0+
+ * @license    GPL-3.0+
  * @copyright  Copyright (c) 2018, Social Snap LLC
 */
 class SocialSnap_Metaboxes {

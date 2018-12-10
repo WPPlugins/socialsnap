@@ -141,6 +141,7 @@ $ss_click_to_tweet = array(
 			'type'			=> 'editor_dropdown',
 			'options'		=> array(
 				'default'	=> __( 'Default', 'socialsnap'),
+				'1'			=> __( 'Style 1', 'socialsnap'),
 				'2'			=> __( 'Style 2', 'socialsnap'),
 				'3'			=> __( 'Style 3', 'socialsnap'),
 				'4'			=> __( 'Style 4', 'socialsnap'),

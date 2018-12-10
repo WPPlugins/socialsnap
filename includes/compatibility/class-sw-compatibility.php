@@ -74,13 +74,13 @@ class SocialSnap_SW_Compatibility {
 		$this->import_settings();
 
 		$meta_key_map = array(
-			'swp_og_image'        => 'ss_smt_image',
-			'swp_og_title'        => 'ss_smt_title',
-			'swp_og_description'  => 'ss_smt_description',
-			'swp_pinterest_image' => 'ss_image_pinterest',
-			'swp_custom_tweet'    => 'ss_ss_custom_tweet',
-			'swp_recovery_url'    => 'ss_share_recovery_url',
-			// 'swp_pinterest_description' => '',
+			'swp_og_image'              => 'ss_smt_image',
+			'swp_og_title'              => 'ss_smt_title',
+			'swp_og_description'        => 'ss_smt_description',
+			'swp_pinterest_image'       => 'ss_image_pinterest',
+			'swp_custom_tweet'          => 'ss_ss_custom_tweet',
+			'swp_recovery_url'          => 'ss_share_recovery_url',
+			'swp_pinterest_description' => 'ss_pinterest_description',
 			// 'swp_pin_browser_extension',
 			// 'swp_pin_browser_extension_location',
 			// 'swp_pin_browser_extension_url',
@@ -93,7 +93,8 @@ class SocialSnap_SW_Compatibility {
 			$this->import_post_meta( $old_key, $new_key );
 		}
 
-		die();
+		// Send success message.
+		wp_send_json_success( array( 'message' => esc_html__( 'Social Warfare settings imported successfully.', 'sinatra' ) ) );
 	}
 
 	/**

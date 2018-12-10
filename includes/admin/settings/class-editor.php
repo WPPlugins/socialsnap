@@ -27,79 +27,58 @@ class SocialSnap_Admin_Editor {
 	 */
 	public function __construct() {
 
-		// Add Tiny MCE Media button
-		add_action ( 'media_buttons', 				array( $this, 'media_button' ), 20 );
-		add_filter ( 'admin_init', 					array( $this, 'add_tinymce_filters' ) );
+		// Add Tiny MCE Media button.
+		add_action ( 'media_buttons', array( $this, 'media_button' ), 20 );
+		add_filter ( 'admin_init', array( $this, 'add_tinymce_filters' ) );
 
-		// Add Gutenberg Support
-		add_action( 'plugins_loaded', 				array( $this, 'initialize_gutenberg' ) );
+		// Add Block Editor Support.
+		add_action( 'plugins_loaded', array( $this, 'initialize_block_editor' ) );
 	}
 
 	/**
-	 * Integrate Social Snap with Gutenberg
+	 * Integrate Social Snap with block editor.
 	 *
 	 * @since 1.0.0
 	 */
-	public function initialize_gutenberg() {
+	public function initialize_block_editor() {
 
-		add_action( 'enqueue_block_editor_assets', 	array( $this, 'gutenberg_editor_assets' ) );
+		add_action( 'enqueue_block_editor_assets', 	array( $this, 'block_editor_assets' ) );
 	}
 
 	/**
-	 * Extend the Gutenberg editor with Click to Tweet block
+	 * Enqueue assets for block editor.
 	 *
 	 * @since 1.0.0
 	 * @param array $settings
 	 * @return array
 	 */
-	public function gutenberg_editor_assets() {
-
-		// wp_enqueue_script(
-		// 	'socialsnap-gutenberg-editor-js',
-		// 	SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-gutenberg.js',
-		// 	array( 'wp-blocks', 'wp-i18n', 'wp-element' ),
-		// 	SOCIALSNAP_VERSION
-		// );
-
-		// wp_enqueue_style(
-		// 	'socialsnap-gutenberg-editor-style',
-		// 	SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-gutenberg.css',
-		// 	array( 'wp-edit-blocks' ), 
-		// 	SOCIALSNAP_VERSION
-		// );
-		// 
-		// 
-		// 	wp_enqueue_script(
-		// 	'socialsnap-gutenberg-editor-js',
-		// 	SOCIALSNAP_PLUGIN_URL . 'assets/js/dev/admin-gutenberg.build.js',
-		// 	array( 'wp-blocks', 'wp-i18n', 'wp-element' ),
-		// 	filemtime( SOCIALSNAP_PLUGIN_DIR . 'assets/js/dev/admin-gutenberg.build.js' )
-		// );
+	public function block_editor_assets() {
 
 		wp_enqueue_script(
-			'socialsnap-gutenberg-editor-js',
-			SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-gutenberg.js',
-			array( 'wp-blocks', 'wp-i18n', 'wp-element' ),
-			filemtime( SOCIALSNAP_PLUGIN_DIR . 'assets/js/admin-gutenberg.js' )
+			'socialsnap-block-editor-js',
+			SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-block-editor.js',
+			array( 'wp-editor', 'wp-blocks', 'wp-i18n', 'wp-element' ),
+			filemtime( SOCIALSNAP_PLUGIN_DIR . 'assets/js/admin-block-editor.js' )
 		);
 
 		wp_enqueue_style(
-			'socialsnap-gutenberg-editor-style',
-			SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-gutenberg.css',
+			'socialsnap-block-editor-style',
+			SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-block-editor.css',
 			array( 'wp-edit-blocks' ), 
-			filemtime( SOCIALSNAP_PLUGIN_DIR . 'assets/css/admin-gutenberg.css' )
+			filemtime( SOCIALSNAP_PLUGIN_DIR . 'assets/css/admin-block-editor.css' )
 		);
 
 		// Localize variables to be used in plugin JavaScript files.
 		$strings = array(
 			'follow_networks'	=> socialsnap_get_social_follow_networks(),
 			'share_networks'	=> socialsnap_get_social_share_networks(),
+			'ctt_default_style' => socialsnap_settings( 'ss_ctt_preview_style' ),
 			'is_pro'			=> socialsnap()->pro
 		);
 
 		wp_localize_script(
-			'socialsnap-gutenberg-editor-js',
-			'socialsnap_gutenberg',
+			'socialsnap-block-editor-js',
+			'socialsnap_block_editor',
 			$strings
 		);
 

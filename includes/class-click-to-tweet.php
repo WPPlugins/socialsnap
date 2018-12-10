@@ -17,45 +17,45 @@ class SocialSnap_Click_To_Tweet {
 	 */
 	public function __construct() {
 
-		// Add settings from the Click to Tweet settings panel
+		// Add settings from the Click to Tweet settings panel.
 		add_filter( 'socialsnap_ctt_settings', 			array( $this, 'get_default_settings' ), 10, 1 );
 
-		// Register a shortcode for Click to Tweet
+		// Register a shortcode for Click to Tweet.
 		add_shortcode( 'ss_click_to_tweet', 			array( $this, 'register_shortcodes' ) );
 
-		// Add live preview
+		// Add live preview.
 		add_action( 'socialsnap_live_preview', 			array( $this, 'preview_settings' ) );
 
-		// Add support for Gutenberg
-		add_action( 'plugins_loaded', 					array( $this, 'gutenberg_support' ) );
+		// Add support for block editor.
+		add_action( 'plugins_loaded', 					array( $this, 'block_editor_support' ) );
 		
-		// Add record to DB on CTT click
+		// Add record to DB on CTT click.
 		add_action( 'wp_ajax_ss_ctt_clicked', 			array( $this, 'add_to_stats_db' ) );
 		add_action( 'wp_ajax_nopriv_ss_ctt_clicked', 	array( $this, 'add_to_stats_db' ) );
 	}
 
 	/**
-	 * Register Gutenberg Block for Click to Tweet.
+	 * Register Block for Click to Tweet.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_support() {
+	public function block_editor_support() {
 
 		if ( ! function_exists( 'register_block_type' ) ) {
 			return;
 		}
 
 		register_block_type( 'socialsnap/click-to-tweet', array(
-			'render_callback' => array( $this, 'gutenberg_block_click_to_tweet' ),
+			'render_callback' => array( $this, 'block_editor_click_to_tweet' ),
 		) );
 	}
 
 	/**
-	 * Click to Tweet Block Gutenberg support.
+	 * Click to Tweet Block block editor support.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_block_click_to_tweet( $attributes ) {
+	public function block_editor_click_to_tweet( $attributes ) {
 
 		ob_start();
 		
@@ -133,6 +133,10 @@ class SocialSnap_Click_To_Tweet {
 			$ctt['via'] = '';
 		} else {
 			$ctt['via'] = apply_filters( 'socialsnap_sanitize_username', socialsnap_settings( 'ss_twitter_username' ) );
+		}
+
+		if ( 'default' === $ctt['style'] || ! $ctt['style'] ) {
+			$ctt['style'] = socialsnap_settings( 'ss_ctt_preview_style' );
 		}
 
 		// Generate tweet URL

@@ -148,6 +148,7 @@ class SocialSnap_CTT_Widget extends WP_Widget {
 
 			<select id="<?php echo $this->get_field_id( 'style' ); ?>" name="<?php echo $this->get_field_name( 'style' ); ?>" class="widefat">
 				<option value="default" <?php selected( $instance['style'], 'default', true ); ?>><?php _ex( 'Default', 'Widget', 'socialsnap' ); ?></option>
+				<option value="1" <?php selected( $instance['style'], '1', true ); ?>><?php _ex( 'Style 1', 'Widget', 'socialsnap' ); ?></option>
 				<option value="2" <?php selected( $instance['style'], '2', true ); ?>><?php _ex( 'Style 2', 'Widget', 'socialsnap' ); ?></option>
 				<option value="3" <?php selected( $instance['style'], '3', true ); ?>><?php _ex( 'Style 3', 'Widget', 'socialsnap' ); ?></option>
 				<option value="4" <?php selected( $instance['style'], '4', true ); ?>><?php _ex( 'Style 4', 'Widget', 'socialsnap' ); ?></option>

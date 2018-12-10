@@ -127,7 +127,9 @@ class SocialSnap_FSB_Compatibility {
 		}
 
 		update_option( SOCIALSNAP_SETTINGS, $ss_settings );
-		die();
+
+		// Send success message.
+		wp_send_json_success( array( 'message' => esc_html__( 'Social Warfare settings imported successfully.', 'sinatra' ) ) );
 	}
 
 }

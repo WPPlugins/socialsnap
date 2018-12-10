@@ -42,10 +42,10 @@ class SocialSnap_Social_Share {
 		}
 
 		// Register a shortcode for Social Share
-		add_shortcode( 'ss_social_share', 	array( $this, 'register_shortcodes' ) );
+		add_shortcode( 'ss_social_share', array( $this, 'register_shortcodes' ) );
 
-		// Add support for Gutenberg
-		add_action( 'plugins_loaded', 		array( $this, 'gutenberg_support' ) );
+		// Add support for Block Editor.
+		add_action( 'plugins_loaded', array( $this, 'block_editor_support' ) );
 	}
 
 	/**
@@ -251,6 +251,11 @@ class SocialSnap_Social_Share {
 
 							$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class 		= apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
+
+							if ( 'pinterest' === $id ) {
+								$additional_data = $additional_data . ' data-ss-ss-link="' . esc_url( $share_url ) . '"';
+								$share_url       = '#';
+							}
 							?>
 							
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
@@ -696,6 +701,13 @@ class SocialSnap_Social_Share {
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $network . '-color', $network, $data['post_id'] ); ?>
 
+						<?php
+						if ( 'pinterest' === $network ) {
+							$additional_data = $additional_data . ' data-ss-ss-link="' . esc_url( $share_url ) . '"';
+							$share_url       = '#';
+						}
+						?>
+
 						<a href="<?php echo $share_url; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?>>
 					<?php } ?>
 
@@ -1004,27 +1016,27 @@ class SocialSnap_Social_Share {
 	}
 
 	/**
-	 * Register Gutenberg Block for Social Share
+	 * Register Block for Social Share.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_support() {
+	public function block_editor_support() {
 
 		if ( ! function_exists( 'register_block_type' ) ) {
 			return;
 		}
 
 		register_block_type( 'socialsnap/social-share', array(
-			'render_callback' => array( $this, 'gutenberg_block_social_share' ),
+			'render_callback' => array( $this, 'block_editor_social_share' ),
 		) );
 	}
 
 	/**
-	 * Social Share Gutenberg support
+	 * Social Share block editor support.
 	 *
 	 * @since 1.0.0
 	 */
-	public function gutenberg_block_social_share( $attributes ) {
+	public function block_editor_social_share( $attributes ) {
 		ob_start();
 
 		$defaults = array(
@@ -1039,7 +1051,7 @@ class SocialSnap_Social_Share {
 			'all_networks'		=> true,
 		);
 
-		$defaults = apply_filters( 'socialsnap_social_share_gutenberg_atts', $defaults );
+		$defaults = apply_filters( 'socialsnap_social_share_block_editor_atts', $defaults );
 
 		$attributes['networks'] = isset( $attributes['networks'] ) ? $attributes['networks'] : '';
 		$attributes['networks'] = preg_replace( '/ |\t/', '', $attributes['networks'] );

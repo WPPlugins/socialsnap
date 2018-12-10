@@ -135,6 +135,8 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 		$args['title'] = socialsnap_get_shared_title( array( 'title' => get_bloginfo( 'name' ), 'network' => $network ) );
 	} elseif ( '' === $args['title'] ) {
 		$args['title'] = socialsnap_get_shared_title( array( 'post_id' => $args['post_id'], 'network' => $network ) );
+	} else {
+		$args['title'] = apply_filters( 'socialsnap_social_share_title', $args['title'], $network, $args['post_id'] );
 	}
 	
 	$encoded_title 		= rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
@@ -188,6 +190,12 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 				'body' 		=> $encoded_permalink,
 				'subject'	=> $encoded_title,
 			), 'mailto:' );
+			break;
+
+		case 'mix' :
+			$url = add_query_arg( array(
+				'url' => $encoded_permalink,
+			), 'https://mix.com/add' );
 			break;
 
 		default :
@@ -261,7 +269,7 @@ function socialsnap_get_shared_title( $args = array() ) {
 		}
 	}
 
-	return apply_filters( 'socialsnap_social_share_title', $args['title'], $args['network'] );
+	return apply_filters( 'socialsnap_social_share_title', $args['title'], $args['network'], $args['post_id'] );
 }
 
 /**
@@ -414,6 +422,7 @@ function socialsnap_get_social_share_networks() {
 		'twitter'		=> 'Twitter',
 		'googleplus'	=> 'Google+',
 		'linkedin'		=> 'LinkedIn',
+		'mix'			=> 'Mix',
 		'envelope'		=> 'Email',
 		'print'			=> __( 'Print', 'socialsnap' ),
 		'copy'			=> __( 'Copy Link', 'socialsnap' ),
@@ -436,6 +445,7 @@ function socialsnap_get_social_follow_networks() {
 		'pinterest'		=> 'Pinterest',
 		'instagram'		=> 'Instagram',
 		'tumblr'		=> 'Tumblr',
+		'mix'			=> 'Mix',
 	);
 
 	return apply_filters( 'socialsnap_social_follow_networks', $networks );
@@ -462,6 +472,7 @@ function socialsnap_get_network_color( $network ) {
 		'copy' 			=> '#323b43',
 		'other' 		=> '#323b43',
 		'instagram' 	=> '#c13584',
+		'mix'			=> '#ff8226',
 	);
 
 	$colors = apply_filters( 'socialsnap_network_colors', $colors );
@@ -892,15 +903,57 @@ function socialsnap_add_to_stats_db( $data ) {
 }
 
 /**
- * Check if we're on Gutenberg Editor.
+ * Check if we're on Block Editor.
  *
  * @since 1.0.0
  * @return string
  */
-function socialsnap_is_gutenberg() {
+function socialsnap_is_block_editor( $post_id = null ) {
 	global $pagenow;
 
-	return ( defined( 'GUTENBERG_VERSION' ) || defined( 'GUTENBERG_DEVELOPMENT_MODE' ) ) && in_array( $pagenow, array( 'post.php', 'post-new.php' ), true ) && ! isset( $_REQUEST['classic-editor'] );
+	// Check if we're on WP 5.0+.
+	if ( version_compare( $GLOBALS['wp_version'], '5.0-beta', '>' ) ) {
+
+		// Return if post type is not compatible with the block editor.
+		if ( ! use_block_editor_for_post_type( get_post_type( $post_id ) ) ) {
+			return false;
+		}
+
+		// Check if Classic Editor plugin is installed.
+		if ( class_exists( 'Classic_Editor' ) ) {
+
+			if ( 'post-new.php' === $pagenow ) {
+				return 'block' === get_option( 'classic-editor-replace' );
+			}
+
+			// Check post editor.
+			if ( $post_id ) {
+
+				if ( isset( $_GET['classic-editor__forget'] ) ) {
+					return ! isset( $_GET['classic-editor'] );
+				} else {
+					return 'block-editor' === get_post_meta( $post_id, 'classic-editor-remember', true );
+				}
+			}
+		}
+
+	} else {
+
+		// Check if Gutenberg plugin is installed & activated.
+		return ( defined( 'GUTENBERG_VERSION' ) || defined( 'GUTENBERG_DEVELOPMENT_MODE' ) ) && in_array( $pagenow, array( 'post.php', 'post-new.php' ), true ) && ! isset( $_REQUEST['classic-editor'] );
+	}
+
+	return true;
+}
+
+/**
+ * Check if we're on Block Editor (Gutenberg). Compatibility function.
+ *
+ * @since 1.0.0
+ * @return string
+ */
+function socialsnap_is_gutenberg( $post_id = null ) {
+	return socialsnap_is_block_editor( $post_id );
 }
 
 /**

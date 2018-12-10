@@ -560,8 +560,6 @@ $config = array(
 						),
 					),
 
-					
-
 					'ss_ss_inline_content_hover_animation' => array(
 						'id'			=> 'ss_ss_inline_content_hover_animation',
 						'name'			=> esc_html__( 'Button Hover Animation', 'socialsnap' ),
@@ -574,6 +572,19 @@ $config = array(
 							'ss-reveal-label'			=> __( 'Reveal Label', 'socialsnap' )
 						),
 						'default'		=> 'ss-hover-animation-fade',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_inline_content_enabled',
+							'value'		=> 'true',
+						),
+					),
+
+					'ss_ss_inline_content_light_counter' => array(
+						'id'			=> 'ss_ss_inline_content_light_counter',
+						'name'			=> esc_html__( 'Text Color Scheme: Light Text', 'socialsnap' ),
+						'type'			=> 'toggle',
+						'pro'			=> true,
+						'desc'			=> __( 'Use this option if your website has a dark background.', 'socialsnap' ),
+						'default'		=> false,
 						'dependency'	=> array(
 							'element'	=> 'ss_ss_inline_content_enabled',
 							'value'		=> 'true',
@@ -1002,18 +1013,18 @@ $config = array(
 			),
 			'ss_ctt_preview_style' => array(
 				'id'			=> 'ss_ctt_preview_style',
-				'name'			=> esc_html__( 'Preview Styles', 'socialsnap' ),
-				'desc'			=> __( 'This option is just a preview of available Click to Tweet styles. Choose styles in shortcode generator / Gutenberg.', 'socialsnap' ),
+				'name'			=> esc_html__( 'Default Style', 'socialsnap' ),
+				'desc'			=> __( 'Set default style for Click to Tweet. You can also choose individual style per shortcode / block.', 'socialsnap' ),
 				'type'			=> 'radio',
 				'options'		=> array(
-					'default'	=> __( 'Default', 'socialsnap'),
+					'1'			=> __( 'Style 1', 'socialsnap'),
 					'2'			=> __( 'Style 2', 'socialsnap'),
 					'3'			=> __( 'Style 3', 'socialsnap'),
 					'4'			=> __( 'Style 4', 'socialsnap'),
 					'5'			=> __( 'Style 5', 'socialsnap'),
 					'6'			=> __( 'Style 6', 'socialsnap'),
 				),
-				'default'		=> 'default',
+				'default'		=> '1',
 			),
 		),
 	),
