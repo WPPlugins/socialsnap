@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.2 =
+- Added: Compatibility with AMP plugins.
+- Improved: SEO optimization.
+
 = 1.1.1 =
 - Added: Mix Share & Follow network.
 - Added: Compatibility with WordPress 5.0.

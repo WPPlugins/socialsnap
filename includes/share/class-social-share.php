@@ -82,6 +82,11 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
+		// Check AMP pages.
+		if ( socialsnap_is_amp_page() ) {
+			return;
+		}
+
 		add_filter( 'socialsnap_ss_button_data', 			array( $this, 'add_share_button_api_data' ), 10, 6 );
 		add_filter( 'socialsnap_display_position_classes', 	array( $this, 'get_display_position_classes' ), 10, 3 );	
 
@@ -239,7 +244,7 @@ class SocialSnap_Social_Share {
 				
 				<div class="ss-popup-heading">
 					<span><?php _e( 'Share via', 'socialsnap' ); ?></span>
-					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal"><i class="ss ss-close"></i></a>
+					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow"><i class="ss ss-close"></i></a>
 				</div><!-- END .ss-popup-heading -->
 
 				<div class="ss-popup-content">
@@ -259,7 +264,7 @@ class SocialSnap_Social_Share {
 							?>
 							
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="<?php echo $share_url; ?>" data-id="<?php echo $id; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?>>
+								<a href="<?php echo $share_url; ?>" data-id="<?php echo $id; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?> rel="nofollow">
 									<i class="ss ss-<?php echo $id; ?>"></i>
 									<span><?php echo $name; ?></span>
 									<?php /*<span class="ss-popup-network-counter"><?php echo socialsnap_get_share_count( $id, array( 'url' => $permalink, 'post_id' => $post_id ) ); */ ?>
@@ -276,7 +281,7 @@ class SocialSnap_Social_Share {
 						$permalink = apply_filters( 'socialsnap_complete_shared_permalink', $permalink, 'copy' );
 						?>
 						<input type="text" readonly="readonly" value="<?php echo esc_url( $permalink ); ?>" class="ss-copy-action-field" />
-						<a href="#" class="ss-button"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
+						<a href="#" class="ss-button" rel="nofollow"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
 						<i class="ss ss-copy"></i>
 					</div><!-- END .ss-copy-action -->
 
@@ -708,7 +713,7 @@ class SocialSnap_Social_Share {
 						}
 						?>
 
-						<a href="<?php echo $share_url; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?>>
+						<a href="<?php echo $share_url; ?>" class="<?php echo $icon_class; ?>" rel="nofollow" <?php echo $additional_data; ?>>
 					<?php } ?>
 
 						<span class="ss-share-network-content">
@@ -766,7 +771,7 @@ class SocialSnap_Social_Share {
 				?>
 
 				<li>
-					<a href="#" class="<?php echo $no_label_class; ?>ss-share-all ss-shareall-color">
+					<a href="#" class="<?php echo $no_label_class; ?>ss-share-all ss-shareall-color" rel="nofollow">
 						<span class="ss-share-network-content">
 							<i class="ss ss-plus"></i>
 					
@@ -884,6 +889,16 @@ class SocialSnap_Social_Share {
 	 */
 	public function share_count_cache_expired() {
 
+		// Check AMP pages.
+		if ( socialsnap_is_amp_page() ) {
+			return;
+		}
+
+		// Skip WooCommerce account page.
+		if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+			return;
+		}
+
 		$expired = socialsnap_share_count_expired( socialsnap_get_current_url(), socialsnap_get_current_post_id() );
 
 		$url 		= socialsnap_get_current_url();
@@ -896,11 +911,6 @@ class SocialSnap_Social_Share {
 
 		// Only do for published pages
 		if ( 'publish' !== get_post_status( $post_id ) ) {
-			return;
-		}
-
-		// Skip WooCommerce account page.
-		if ( function_exists( 'is_account_page' ) && is_account_page() ) {
 			return;
 		}
 

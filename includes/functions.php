@@ -46,6 +46,11 @@ function update_socialsnap_settings( $key, $value, $option = SOCIALSNAP_SETTINGS
  */
 function socialsnap_enqueue_assets() {
 
+	// Don't enqueue on AMP pages.
+	if ( socialsnap_is_amp_page() ) {
+		return;
+	}
+
 	// Enqueue frontend styles
 	wp_enqueue_style(
 		'socialsnap-styles',
@@ -1252,4 +1257,25 @@ if ( ! function_exists( 'socialsnap_get_allowed_html_tags' ) ) {
 
 		return apply_filters( 'socialsnap_get_allowed_html_tags', $tags, $type );
 	}
+}
+
+/**
+ * Check if we're on AMP page and if buttons should appear.
+ *
+ * @since 1.1.2
+ * @return boolean
+ */
+function socialsnap_is_amp_page() {
+
+	// Check the AMP plugin.
+	if ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() ) {
+		return true;
+	}
+
+	// Check the AMP for WP plugin.
+	if ( function_exists( 'ampforwp_is_amp_endpoint' ) && ampforwp_is_amp_endpoint() ) {
+		return true;
+	}
+
+	return false;
 }

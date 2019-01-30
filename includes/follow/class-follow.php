@@ -599,6 +599,10 @@ class SocialSnap_Social_Follow {
 			return;
 		}
 
+		if ( socialsnap_is_amp_page() ) {
+			return;
+		}
+
 		$networks = array(
 			'networks'				=> $this->expired_counts,
 			'authorized'			=> $this->authorized_networks,
