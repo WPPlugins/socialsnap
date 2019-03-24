@@ -40,6 +40,9 @@ class SocialSnap_SW_Compatibility {
 
 		// AJAX callback to import settings.
 		add_action( 'wp_ajax_socialsnap_sw_migrate', array( $this, 'migrate_settings' ) );
+
+		// AJAX callback to import shares.
+		add_action( 'wp_ajax_socialsnap_sw_migrate_shares', array( $this, 'migrate_shares' ) );
 	}
 
 	/**
@@ -59,6 +62,14 @@ class SocialSnap_SW_Compatibility {
 			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
+		$fields['ss_sw_migrate_shares'] = array(	
+			'id'      => 'ss_sw_migrate_shares',
+			'text'    => __( 'Import Share Counts', 'socialsnap' ),
+			'type'    => 'button',
+			'action'  => 'socialsnap_sw_migrate_shares' ,
+			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process.', 'socialsnap' ),
+		);
+
 		return $fields;
 	}
 
@@ -71,6 +82,12 @@ class SocialSnap_SW_Compatibility {
 
 		check_ajax_referer( 'socialsnap-admin' );
 
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
+
 		$this->import_settings();
 
 		$meta_key_map = array(
@@ -81,6 +98,7 @@ class SocialSnap_SW_Compatibility {
 			'swp_custom_tweet'          => 'ss_ss_custom_tweet',
 			'swp_recovery_url'          => 'ss_share_recovery_url',
 			'swp_pinterest_description' => 'ss_pinterest_description',
+			'swp_pin_button_opt_out'    => 'ss_no_pin',
 			// 'swp_pin_browser_extension',
 			// 'swp_pin_browser_extension_location',
 			// 'swp_pin_browser_extension_url',
@@ -296,6 +314,15 @@ class SocialSnap_SW_Compatibility {
 			}
 		}
 
+		// Pinterest image & description source.
+		if ( isset( $sw_settings['pinit_image_source' ] ) ) {
+			$ss_settings['ss_ss_pinterest_image_src'] = $sw_settings['pinit_image_source'];
+		}
+
+		if ( isset( $sw_settings['pinit_image_description'] ) ) {
+			$ss_settings['ss_ss_pinterest_description_src'] = $sw_settings['pinit_image_description'];	
+		}
+
 		// Social Meta tags.
 		if ( ( isset( $sw_settings['og_tags'] ) && $sw_settings['og_tags'] ) || ( isset( $sw_settings['twitter_cards'] ) && $sw_settings['twitter_cards'] ) ) {
 
@@ -420,6 +447,97 @@ class SocialSnap_SW_Compatibility {
 				update_post_meta( $row->post_id, $new_key, $row->meta_value );
 			}
 		}
+	}
+
+	/**
+	 * Migrate SWF shares.
+	 *
+	 * @since 1.1.3
+	 */
+	public function migrate_shares() {
+
+		// Security check.
+		check_ajax_referer( 'socialsnap-admin' );
+
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
+
+		// Map SWF meta keys with SS meta keys.
+		$meta_key_map = array(
+			'_total_shares' => 'ss_total_share_count',
+		);
+
+		// SWF registered social networks.
+		global $swp_social_networks;
+
+		$swp_networks = array();
+
+		if ( ! empty( $swp_social_networks ) ) {
+			$swp_networks = array_keys( $swp_social_networks );
+		} else {
+			$swp_networks = array(
+				'google_plus',
+				'facebook',
+				'twitter',
+				'linkedin',
+				'pinterest',
+				'mix',
+				'buffer',
+				'reddit',
+				'flipboard',
+				'email',
+				'hacker_news',
+				'pocket',
+				'tumblr',
+				'whatsapp',
+				'yummly',
+			);
+		}
+
+		if ( ! empty( $swp_networks ) ) {			
+			foreach ( $swp_networks as $network ) {
+
+				if ( 'google_plus' === $network ) {
+					$network = 'googleplus';
+				} elseif ( 'email' === $network ) {
+					$network = 'envelope';
+				}
+
+				$meta_key_map[ '_' . $network . '_shares' ] = 'ss_ss_share_count_' . $network;
+			}
+		}
+
+		// Get posts with meta key.
+		global $wpdb;
+
+		foreach ( $meta_key_map as $old_key => $new_key ) {
+
+			set_time_limit( 300 );
+
+			$query = "
+				SELECT postmeta.post_id, postmeta.meta_value
+				FROM   $wpdb->postmeta postmeta
+				WHERE  postmeta.meta_key = %s
+			";
+
+			$results = $wpdb->get_results( $wpdb->prepare( $query, $old_key ) );
+
+			if ( ! empty( $results ) ) {
+				foreach ( $results as $row ) {
+
+					// Update only if swf value is greater than socialsnap value.
+					if ( intval( get_post_meta( $row->post_id, $old_key, true ) ) > intval( get_post_meta( $row->post_id, $new_key, true ) ) ) {
+						update_post_meta( $row->post_id, $new_key, $row->meta_value );
+					}
+				}
+			}
+		}
+
+		// Send success message.
+		wp_send_json_success( array( 'message' => esc_html__( 'Social Warfare shares imported successfully.', 'sinatra' ) ) );
 	}
 
 }

@@ -17,8 +17,8 @@ class SocialSnap_Field_button {
 	 */
 	function __construct( $value ) {
 		$this->field       = $value['type'];
-		$this->description = $value['desc'];
-		$this->name        = $value['name'];
+		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
+		$this->name        = isset( $value['name'] ) ? $value['name'] : '';
 		$this->id          = $value['id'];
 		$this->action      = isset( $value['action'] ) ? $value['action'] : '';
 		$this->href        = isset( $value['href'] ) ? $value['href'] : '#';
@@ -37,13 +37,15 @@ class SocialSnap_Field_button {
 		?>
 		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-button-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>">
 
-			<div class="ss-field-title">
-				<?php echo $this->name; ?>
+			<?php if ( ! empty( $this->name ) || ! empty( $this->description ) ) { ?>
+				<div class="ss-field-title">
+					<?php echo $this->name; ?>
 
-				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
-				<?php } ?>	
-			</div>
+					<?php if ( $this->description ) { ?>
+						<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<?php } ?>	
+				</div>
+			<?php } ?>
 			
 			<div class="ss-field-element ss-clearfix">
 				<a 

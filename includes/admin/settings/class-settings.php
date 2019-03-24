@@ -197,6 +197,12 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 
 		// Run a security check
 		check_ajax_referer( 'socialsnap-settings', 'nonce' );
+
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
 		
 		// Get form data
 		$data = isset( $_POST['data'] ) ? $_POST['data'] : null;
@@ -244,6 +250,12 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 		// Run a security check
 		check_ajax_referer( 'socialsnap-settings', 'nonce' );
 
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
+
 		// Delete option
 		delete_option( SOCIALSNAP_SETTINGS );
 
@@ -265,6 +277,12 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 		
 		// Run a security check
 		check_ajax_referer( 'socialsnap-settings', 'nonce' );
+
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
 
 		if ( empty( $_FILES['file']['tmp_name'] ) ) {
 			wp_send_json_error( array(

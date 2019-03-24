@@ -115,10 +115,11 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 
 	// Default Args
 	$defaults = array(
-		'post_id'		=> '',
-		'image'			=> '',
-		'permalink'		=> '',
-		'title'			=> '',
+		'post_id'       => '',
+		'image'         => '',
+		'permalink'     => '',
+		'title'         => '',
+		'location'      => '',
 	);
 
 	$args = wp_parse_args( $args, $defaults );
@@ -137,11 +138,11 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 
 	// Title
 	if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
-		$args['title'] = socialsnap_get_shared_title( array( 'title' => get_bloginfo( 'name' ), 'network' => $network ) );
+		$args['title'] = socialsnap_get_shared_title( array( 'title' => get_bloginfo( 'name' ), 'network' => $network, 'location' => $args['location'] ) );
 	} elseif ( '' === $args['title'] ) {
-		$args['title'] = socialsnap_get_shared_title( array( 'post_id' => $args['post_id'], 'network' => $network ) );
+		$args['title'] = socialsnap_get_shared_title( array( 'post_id' => $args['post_id'], 'network' => $network, 'location' => $args['location'] ) );
 	} else {
-		$args['title'] = apply_filters( 'socialsnap_social_share_title', $args['title'], $network, $args['post_id'] );
+		$args['title'] = apply_filters( 'socialsnap_social_share_title', $args['title'], $network, $args['post_id'], $args['location'] );
 	}
 	
 	$encoded_title 		= rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
@@ -203,6 +204,21 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 			), 'https://mix.com/add' );
 			break;
 
+		case 'pinterest' :
+
+			$pinterest_image = apply_filters( 'socialsnap_share_pinterest_image', $args['image'], $args['post_id'], $args['location'] );
+
+			if ( $pinterest_image ) {
+
+				$url = add_query_arg( array(
+					'url' 		  => $encoded_permalink,
+					'media'		  => $pinterest_image,
+					'description' => $encoded_title,
+				), 'https://pinterest.com/pin/create/button/' );
+			}
+			
+			break;
+
 		default :
 			break;
 	}
@@ -212,6 +228,7 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 		'post_id'	=> $args['post_id'],
 		'permalink'	=> $args['permalink'],
 		'title'		=> $args['title'],
+		'location'  => $args['location'],
 	);
 
 	$url = apply_filters( 'socialsnap_social_share_url', $url, $network, $args );
@@ -261,6 +278,7 @@ function socialsnap_get_shared_title( $args = array() ) {
 		'post_id'	=> '',
 		'title'		=> '',
 		'network'	=> '',
+		'location'  => '',
 	);
 
 	$args = wp_parse_args( $args, $defaults );
@@ -274,7 +292,7 @@ function socialsnap_get_shared_title( $args = array() ) {
 		}
 	}
 
-	return apply_filters( 'socialsnap_social_share_title', $args['title'], $args['network'], $args['post_id'] );
+	return apply_filters( 'socialsnap_social_share_title', $args['title'], $args['network'], $args['post_id'], $args['location'] );
 }
 
 /**
@@ -917,7 +935,7 @@ function socialsnap_is_block_editor( $post_id = null ) {
 	global $pagenow;
 
 	// Check if we're on WP 5.0+.
-	if ( version_compare( $GLOBALS['wp_version'], '5.0-beta', '>' ) ) {
+	if ( function_exists( 'use_block_editor_for_post_type' ) ) {
 
 		// Return if post type is not compatible with the block editor.
 		if ( ! use_block_editor_for_post_type( get_post_type( $post_id ) ) ) {
@@ -1278,4 +1296,32 @@ function socialsnap_is_amp_page() {
 	}
 
 	return false;
+}
+
+/**
+ * Get attachment id from URL.
+ *
+ * @since 1.1.3
+ * @return int $post_id 
+ */
+function socialsnap_get_attachment_id_by_url( $url ) {
+
+    $post_id = attachment_url_to_postid( $url );
+
+    if ( ! $post_id ) {
+
+        $dir  = wp_upload_dir();
+        $path = $url;
+
+        if ( 0 === strpos( $path, $dir['baseurl'] . '/' ) ) {
+            $path = substr( $path, strlen( $dir['baseurl'] . '/' ) );
+        }
+
+        if ( preg_match( '/^(.*)(\-\d*x\d*)(\.\w{1,})/i', $path, $matches ) ) {
+            $url = $dir['baseurl'] . '/' . $matches[1] . $matches[3];
+            $post_id = attachment_url_to_postid( $url );
+        }
+    }
+
+    return (int) $post_id;
 }

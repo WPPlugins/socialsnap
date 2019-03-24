@@ -395,18 +395,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 
 		if ( socialsnap()->pro ) {
 
-			$message = '<p><strong>' . __( 'Social Snap News', 'socialsnap' ) . '</strong>: ' . __( 'NewShareCounts platform closed down and is no longer available. Please use OpenShareCount for your Twitter share counts.', 'socialsnap' ) . '</p>';
-			$message .= '<p><a href="#" class="socialsnap-notice-dismiss-button">' . __( 'Alright, I understand.', 'socialsnap' ) . '</a></p>';
-
-			socialsnap_print_notice( array(
-				'type'				=> 'warning',
-				'message'			=> $message,
-				'message_id'		=> 'newsharecounts-removal',
-				'expires'			=> 0,
-				'is_dismissible'	=> false,
-				'display_on'		=> '',
-			) );
-
+			// Notices.
 		}
 	}	
 }

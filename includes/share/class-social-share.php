@@ -46,6 +46,9 @@ class SocialSnap_Social_Share {
 
 		// Add support for Block Editor.
 		add_action( 'plugins_loaded', array( $this, 'block_editor_support' ) );
+
+		// Refresh share count cache.
+		add_action( 'wp_ajax_socialsnap_ss_cache_refresh', array( $this, 'socialsnap_refresh_share_count_cache' ) );
 	}
 
 	/**
@@ -252,7 +255,7 @@ class SocialSnap_Social_Share {
 						<?php foreach ( $all_networks as $id => $name ) { 
 
 							$permalink 			= socialsnap_get_shared_permalink( array( 'permalink' => $current_link, 'network' => $id ) );
-							$share_url 			= socialsnap_get_share_url( $id, array( 'permalink' => $permalink, 'title' => $post_title ) );
+							$share_url 			= socialsnap_get_share_url( $id, array( 'permalink' => $permalink, 'title' => $post_title, 'location' => 'share_all_popup' ) );
 
 							$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class 		= apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
@@ -503,18 +506,21 @@ class SocialSnap_Social_Share {
 			<?php 
 			if ( 'pin_it' === $button_type || is_admin() ) { 
 
-				$share_url = is_admin() ? '#' : socialsnap_get_share_url( 'pinterest', array( 'image' => $image_src ) );
-				?>
-				<ul class="ss-social-icons-container ss-on-media-pinit">
-					<li>
-						<div data-ss-ss-link="<?php echo $share_url; ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button">
-							<span class="ss-on-media-content">
-								<i class="ss ss-pinterest"></i><?php apply_filters( 'socialsnap_pinit_text', _e( 'Save', 'socialsnap' ) ); ?>
-							</span>
-						</div>
-					</li>
-				</ul>
-				<?php 
+				$share_url = is_admin() ? '#' : socialsnap_get_share_url( 'pinterest', array( 'image' => $image_src, 'location' => 'on_media' ) );
+
+				if ( $share_url ) {
+					?>
+					<ul class="ss-social-icons-container ss-on-media-pinit">
+						<li>
+							<div data-ss-ss-link="<?php echo $share_url; ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button">
+								<span class="ss-on-media-content">
+									<i class="ss ss-pinterest"></i><?php apply_filters( 'socialsnap_pinit_text', _e( 'Save', 'socialsnap' ) ); ?>
+								</span>
+							</div>
+						</li>
+					</ul>
+					<?php 
+				}
 			}
 
 			if ( 'share_buttons' === $button_type || is_admin() ) {
@@ -636,7 +642,7 @@ class SocialSnap_Social_Share {
 			$data['post_id'] = socialsnap_get_current_post_id( $data['permalink'] );
 		}
 
-		$data['title'] = socialsnap_get_shared_title( array( 'post_id' => $data['post_id'] ) );
+		$data['title'] = socialsnap_get_shared_title( array( 'post_id' => $data['post_id'], 'location' => $location ) );
 
 		// No networks specified, take from settings
 		if ( ! is_array( $data['options']['networks'] ) || empty( $data['options']['networks'] ) ) {
@@ -692,8 +698,13 @@ class SocialSnap_Social_Share {
 				}
 
 				$hide_class 		= implode( ' ', $hide_class );
-				$share_url 			= is_admin() ? '#' : socialsnap_get_share_url( $network, array( 'image' => $data['image'], 'post_id' => $data['post_id'], 'permalink' => $permalink, 'title' => $data['title'] ) );
+				$share_url 			= is_admin() ? '#' : socialsnap_get_share_url( $network, array( 'image' => $data['image'], 'post_id' => $data['post_id'], 'permalink' => $permalink, 'title' => $data['title'], 'location' => $location ) );
 				$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $network, $data['post_id'], $location );
+
+				// Share URL not valid, go to next network.
+				if ( ! $share_url ) {
+					continue;
+				}
 				?>
 				<li class="<?php echo $hide_class; ?>">
 
@@ -1050,7 +1061,7 @@ class SocialSnap_Social_Share {
 		ob_start();
 
 		$defaults = array(
-			'networks'			=> 'twitter;facebook;googleplus',
+			'networks'			=> 'twitter;facebook;linkedin',
 			'align'				=> 'left',
 			'total'				=> false,
 			'shape'				=> 'rounded',
@@ -1080,6 +1091,45 @@ class SocialSnap_Social_Share {
 		echo do_shortcode( $shortcode );
 
 		return ob_get_clean();
+	}
+
+	/**
+	 * Reset flags for share count cache.
+	 *
+	 * @since 1.0.0
+	 */
+	public function socialsnap_refresh_share_count_cache() {
+		
+		check_ajax_referer( 'socialsnap-admin' );
+
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
+
+		// Reset homepage flag.
+		update_option( 'socialsnap_homepage_share_count_timestamp', false );
+
+		// Reset individual post/page flag.
+		global $wpdb;
+
+		set_time_limit( 300 );
+
+		$query = "
+			SELECT postmeta.post_id, postmeta.meta_value
+			FROM   $wpdb->postmeta postmeta
+			WHERE  postmeta.meta_key = %s
+		";
+
+		$results = $wpdb->get_results( $wpdb->prepare( $query, 'socialsnap_share_count_timestamp' ) );
+
+		if ( ! empty( $results ) ) {
+			foreach ( $results as $row ) {
+				update_post_meta( $row->post_id, 'socialsnap_share_count_timestamp', false );
+			}
+		}
+
 	}
 }
 new SocialSnap_Social_Share;

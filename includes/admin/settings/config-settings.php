@@ -18,7 +18,7 @@ $config = array(
 						'name'			=> esc_html__( 'Networks', 'socialsnap' ),
 						'type'			=> 'social_share_networks',
 						'default'		=> array(
-							'order'			=> 'facebook;twitter;googleplus',
+							'order'			=> 'facebook;twitter;linkedin',
 							'facebook' 		=> array( 
 									'text' 					=> __( 'Facebook', 'socialsnap' ),
 									'desktop_visibility' 	=> 'on',
@@ -29,8 +29,8 @@ $config = array(
 									'desktop_visibility' 	=> 'on',
 									'mobile_visibility' 	=> 'on',
 								),
-							'googleplus' 		=> array( 
-									'text' 					=> __( 'Google+', 'socialsnap' ),
+							'linkedin' 		=> array( 
+									'text' 					=> __( 'LinkedIn', 'socialsnap' ),
 									'desktop_visibility' 	=> 'on',
 									'mobile_visibility' 	=> 'on',
 								),
@@ -44,6 +44,12 @@ $config = array(
 						'min'			=> '1',
 						'desc'			=> __( 'Set how often to update share counts from networks that support APIs (in hours). 0 = 15min', 'socialsnap' ),
 						'default'		=> '1',
+					),
+					'ss_ss_force_refresh_cache' => array(	
+						'id'      => 'ss_ss_force_refresh_cache',
+						'text'    => __( 'Force Refresh Now', 'socialsnap' ),
+						'type'    => 'button',
+						'action'  => 'socialsnap_ss_cache_refresh',
 					),
 					'ss_ss_share_click_tracking' => array(
 						'id'			=> 'ss_ss_share_click_tracking',
@@ -783,7 +789,38 @@ $config = array(
 							'value'		=> 'true',
 						),
 					),
-
+					'ss_ss_pinterest_image_src' => array(
+						'id'			=> 'ss_ss_pinterest_image_src',
+						'name'			=> esc_html__( 'Pinterest Image Source', 'socialsnap' ),
+						'desc'			=> esc_html__( 'Choose image source to use for Pinterest sharing.', 'socialsnap' ),
+						'pro'			=> true,
+						'type'			=> 'dropdown',
+						'options'		=> array(
+							'image'	 => __( 'Image under the button', 'socialsnap' ),
+							'custom' => __( 'Custom from post/page settings', 'socialsnap' ),
+						),
+						'default'		=> 'image',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_on_media_enabled',
+							'value'		=> 'true',
+						),
+					),
+					'ss_ss_pinterest_description_src' => array(
+						'id'			=> 'ss_ss_pinterest_description_src',
+						'name'			=> esc_html__( 'Pinterest Description Source', 'socialsnap' ),
+						'desc'			=> esc_html__( 'Choose description source to use for Pinterest sharing.', 'socialsnap' ),
+						'pro'			=> true,
+						'type'			=> 'dropdown',
+						'options'		=> array(
+							'image'	 => __( 'Image description set in Media Library', 'socialsnap' ),
+							'custom' => __( 'Custom from post/page settings', 'socialsnap' ),
+						),
+						'default'		=> 'image',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_on_media_enabled',
+							'value'		=> 'true',
+						),
+					),
 					'ss_ss_on_media_custom_colors' => array(
 						'id'			=> 'ss_ss_on_media_custom_colors',
 						'name'			=> esc_html__( 'Custom Colors', 'socialsnap' ),
@@ -1097,9 +1134,7 @@ $config = array(
 				'name' 			=> __( 'Plugin Migration', 'socialsnap' ),
 				'desc'			=> __( 'Import settings from other social plugins. ', 'socialsnap' ),
 				'parent_name'	=> __( 'Advanced', 'socialsnap' ),
-				'fields'		=> apply_filters( 'socialsnap_plugin_migration', array(
-					
-				) ),
+				'fields'		=> apply_filters( 'socialsnap_plugin_migration', array() ),
 			),
 			'ss_plugin_data' => array(
 				'id' 			=> 'ss_plugin_data',

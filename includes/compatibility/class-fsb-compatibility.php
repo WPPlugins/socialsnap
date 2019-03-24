@@ -71,6 +71,12 @@ class SocialSnap_FSB_Compatibility {
 
 		check_ajax_referer( 'socialsnap-admin' );
 
+		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+			wp_send_json_error( array(
+				'message' => __( 'Error. Access denied.', 'socialsnap' )
+			) );
+		}
+		
 		$fsb_options = $this->options;
 		$ss_settings = get_option( SOCIALSNAP_SETTINGS );
 

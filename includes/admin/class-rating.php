@@ -18,12 +18,11 @@ class SocialSnap_Rating {
 	public function __construct() {
 
 		// Admin notice requesting review.
-		add_action( 'admin_notices', 						array( $this, 'review_request' ) );
-		add_action( 'wp_ajax_socialsnap_review_dismiss',	array( $this, 'rating_notice_dismiss' ) );
+		add_action( 'admin_notices',     array( $this, 'review_request' ) );
 
 		// Admin footer text.
-		add_filter( 'update_footer', 		 				array( $this, 'filter_update_footer' ), 	 999 );
-		add_filter( 'admin_footer_text', 	 				array( $this, 'filter_admin_footer_text' ), 999 );
+		add_filter( 'update_footer',     array( $this, 'filter_update_footer' ), 	 999 );
+		add_filter( 'admin_footer_text', array( $this, 'filter_admin_footer_text' ), 999 );
 	}
 
 	/**
