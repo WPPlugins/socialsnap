@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.1.4 =
+- Improved: Share counts caching.
+
 = 1.1.3 =
 - Added: Button to force refresh share counts in Social Settings » Social Sharing.
 - Added: Migration support: Social Warfare - migrate share counts.

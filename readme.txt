@@ -259,6 +259,9 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.4 =
+- Improved: Share counts caching.
+
 = 1.1.3 =
 - Added: Button to force refresh share counts in Social Settings » Social Sharing.
 - Added: Migration support: Social Warfare - migrate share counts.
@@ -273,68 +276,41 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 = 1.1.1 =
 - Added: Mix Share & Follow network.
-- Added: Custom Pinterest Description.
-- Added: Share Hub and Sticky bar options to display on posts page.
-- Added: Share Hub colors.
-- Added: Inline Buttons light color scheme for Label & Total Counter.
 - Added: Compatibility with WordPress 5.0.
 - Fixed: Compatibility with Gutenberg 4.4.0+.
-- Fixed: Conflict with Pinterest pinit.js script.
-- Fixed: Minor CSS issues.
 - Fixed: Click to Tweet default styles.
+- Fixed: Minor CSS issues.
 - Fixed: On Media settings live preview.
-- Removed: Notice about Stumbleupon.
 
 = 1.1.0 =
-- Added: Automatic follower count: YouTube.
-- Added: Automatic follower count: LinkedIn.
 - Improved: Migration support: Social Warfare - migrate post meta.
-- Improved: SEO optimization.
 - Fixed: Share count not accurate on WooCommerce shop page.
-- Fixed: Social Meta Tags not accurate on shop page and static homepage.
-- Fixed: Compatibility with Yoast SEO plugin.
 
 = 1.0.9 =
 - Added: Social Sharing buttons for WooCommerce Shop page.
 - Added: Migration support: Social Warfare.
-- Added: Automatic follower count: Twitch.
 - Fixed: Minor PHP bugs.
 
 = 1.0.8 =
-- Fixed: Bitly URL shortening bug.
-- Fixed: Pinterest Pinit button bug.
+- Improved: Sharing buttons.
 
 = 1.0.7 =
 - Improved: Plugin performance, faster loading time.
 
 = 1.0.6 =
-- Added: Flipboard Share & Follow network.
 - Improved: Translation/Localization files.
 - Improved: Metabox fields reorganization.
 - Improved: Notices system.
-- Improved: Addons page.
-- Fixed: Social Share Recovery bug.
-- Fixed: SMS Share for iOS.
 
 = 1.0.5 =
-- Added: Pinterest via @username.
-- Added: Custom Tweet option.
-- Added: Min share count for Sticky bar.
-- Added: Social Meta Tag supports videos.
-- Fixed: Pinterest and Tumblr share count bug.
 - Fixed: Conflict with Visual Composer Custom CSS.
 - Fixed: On Media style bug.
-- Fixed: Meta tags for homepage.
-- Fixed: Snapchat style.
-- Removed: Activation notice on License page.
 - Removed: StumbleUpon network.
-- Removed: NewShareCount Twitter share count provider.
 
 = 1.0.4 =
 - Fixed: CSS display issue with On Media Share buttons.
 
 = 1.0.3 =
-- Added: Custom Share Target URL option for share buttons.
 - Fixed: PHP 7 Compatibility.
 
 = 1.0.2 =
@@ -342,7 +318,6 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 = 1.0.1 =
 - Added: GDPR Compliance options.
-- Added: Placement option for total share count on inline share buttons.
 - Fixed: Compatibility issues with cache plugins.
 - Fixed: Minor CSS issues with Click to Tweet boxes.
 - Fixed: On Media styling issues.

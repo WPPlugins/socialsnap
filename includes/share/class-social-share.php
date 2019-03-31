@@ -37,11 +37,11 @@ class SocialSnap_Social_Share {
 			add_action( 'init', array( $this, 'init'), 20 );
 			add_action( 'init', array( $this, 'display_positions' ), 20 );			
 		} else {
-			add_action( 'wp', 	array( $this, 'init'), 20 );
-			add_action( 'wp', 	array( $this, 'display_positions' ), 20 );
+			add_action( 'wp', array( $this, 'init'), 20 );
+			add_action( 'wp', array( $this, 'display_positions' ), 20 );
 		}
 
-		// Register a shortcode for Social Share
+		// Register a shortcode for Social Share.
 		add_shortcode( 'ss_social_share', array( $this, 'register_shortcodes' ) );
 
 		// Add support for Block Editor.
@@ -58,16 +58,16 @@ class SocialSnap_Social_Share {
 	 */
 	public function init() {
 
-		// Social networks
-		$this->networks  = apply_filters( 
+		// Social networks.
+		$this->networks = apply_filters( 
 			'socialsnap_filter_social_share_networks', 
 			socialsnap_settings( 'ss_social_share_networks' ) 
 		);
 
-		// Share buttons positions
+		// Share buttons positions.
 		$this->positions = socialsnap_get_social_share_positions();
 
-		// Crate marker that shares have expired and to fetch new
+		// Crate marker that shares have expired and to fetch new.
 		if ( ! is_admin() ) {
 			add_action( 'wp_footer', array( $this, 'share_count_cache_expired' ), 99 );
 		}
@@ -80,7 +80,7 @@ class SocialSnap_Social_Share {
 	 */
 	public function display_positions() {
 
-		// No positions are enabled
+		// No positions are enabled.
 		if ( ! is_array( $this->positions ) || empty( $this->positions ) ) {
 			return;
 		}
@@ -90,20 +90,20 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
-		add_filter( 'socialsnap_ss_button_data', 			array( $this, 'add_share_button_api_data' ), 10, 6 );
-		add_filter( 'socialsnap_display_position_classes', 	array( $this, 'get_display_position_classes' ), 10, 3 );	
+		add_filter( 'socialsnap_ss_button_data', array( $this, 'add_share_button_api_data' ), 10, 6 );
+		add_filter( 'socialsnap_display_position_classes', array( $this, 'get_display_position_classes' ), 10, 3 );	
 
-		// All networks popup
+		// All networks popup.
 		add_action( 'wp_footer', array( $this, 'render_share_all_popup' ) );
 
 		foreach ( $this->positions as $position ) {
 
-			// Check if render method exists
+			// Check if render method exists.
 			if ( ! method_exists( $this, 'render_position_' . $position ) ) {
 				continue;
 			}
 
-			// Hook into Admin Live Preview
+			// Hook into Admin Live Preview.
 			add_action( 'preview_social_share_' . $position, array( $this, 'render_position_' . $position ) );
 			
 			// Move on if this position is not enabled.
@@ -238,6 +238,10 @@ class SocialSnap_Social_Share {
 		$post_id 		= socialsnap_get_current_post_id();
 		$post_title 	= socialsnap_get_current_page_title();
 		$current_link 	= socialsnap_get_current_url();
+
+		if ( 0 === $post_id ) {
+			return;
+		}
 		
 		ob_start();
 		?>
@@ -324,9 +328,18 @@ class SocialSnap_Social_Share {
 		$class  = apply_filters( 'socialsnap_display_position_classes', $class, 'sidebar' );
 		$class  = implode( ' ', $class );
 
+		$atts = apply_filters( 'socialsnap_floating_sidebar_atts', array() );
+		$attributes = '';
+
+		if ( ! empty( $atts ) ) {
+			foreach ( $atts as $key => $value ) {
+				$attributes .= ' ' . esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
+			}
+		}
+
 		ob_start();
 		?>
-		<div id="ss-floating-bar" class="<?php echo $class; ?>">
+		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>"<?php echo $attributes; ?>>
 
 			<?php 
 			$this->render_share_count( 'sidebar' );
@@ -911,16 +924,9 @@ class SocialSnap_Social_Share {
 		}
 
 		$expired = socialsnap_share_count_expired( socialsnap_get_current_url(), socialsnap_get_current_post_id() );
+		$post_id = socialsnap_get_current_post_id();
 
-		$url 		= socialsnap_get_current_url();
-		$post_id 	= socialsnap_get_current_post_id();
-
-		$urls 		= array( $url );
-		$urls 		= apply_filters( 'socialsnap_alternative_urls', $urls, $post_id );
-		$urls 		= apply_filters( 'socialsnap_share_url_slashes_sanitize', $urls, 'facebook' );
-		$urls 		= array_unique( $urls );
-
-		// Only do for published pages
+		// Only do for published pages.
 		if ( 'publish' !== get_post_status( $post_id ) ) {
 			return;
 		}
@@ -931,8 +937,6 @@ class SocialSnap_Social_Share {
 
 			var SocialSnapURL 				= window.location.href;
 			var SocialSnapShareCacheExpired = <?php echo intval( $expired ); ?>;
-			var SocialSnapSSFacebookURLs 	= <?php echo wp_json_encode( $urls ); ?>;
-			var SocialSnapPermalink 		= "<?php echo $url; ?>";
 				
 			if ( -1 !== SocialSnapURL.indexOf('?ss_cache_refresh') ) {
 

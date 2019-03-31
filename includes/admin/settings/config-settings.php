@@ -247,6 +247,14 @@ $config = array(
 							'value'		=> 'true',
 						),
 					),
+					'ss_ss_sidebar_position_offset' => array(
+						'id'			=> 'ss_ss_sidebar_position_offset',
+						'name'			=> esc_html__( 'Vertical Offset', 'socialsnap' ),
+						'type'			=> 'text',
+						'pro'			=> true,
+						'desc'			=> __( 'Enter negative value to move up and positive value to move down. Values are treated as “px”.', 'socialsnap' ),
+						'default'		=> '0',
+					),
 					'ss_ss_sidebar_entrance_animation' => array(
 						'id'			=> 'ss_ss_sidebar_entrance_animation',
 						'name'			=> esc_html__( 'Entrance Animation', 'socialsnap' ),
