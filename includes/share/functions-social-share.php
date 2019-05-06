@@ -155,19 +155,50 @@ function socialsnap_share_count_expired( $url = null, $post_id = null ) {
 		$post_id = socialsnap_get_current_post_id( $url );
 	}
 
-	// Get current counts.
-	if ( -1 == $post_id ) {
-		$old_time = get_option( 'socialsnap_homepage_share_count_timestamp' );
-	} else {
-		$old_time = get_post_meta( $post_id, 'socialsnap_share_count_timestamp', true );
+	if ( ! $post_id ) {
+		return false;
 	}
 
-	$current_time = date( 'Y-m-d H:i:s' );
+	// Last updated timestamp.
+	if ( -1 == $post_id ) {
+		$old_time  = strtotime( get_option( 'socialsnap_homepage_share_count_timestamp' ) );
+		$post_date = strtotime( 'now' );
+	} else {
+		$old_time  = strtotime( get_post_meta( $post_id, 'socialsnap_share_count_timestamp', true ) );
+		$post_date = get_the_date( 'U', $post_id );
+	}
 
-	$api_expiration = intval( socialsnap_settings( 'ss_ss_cache_expiration' ) );
-	$api_expiration = ! $api_expiration || $api_expiration <= 0 ? 60 * 15 : $api_expiration * 60 * 60;
+	if ( false === $old_time ) {
+		return true;
+	}
 
-	return false === $old_time || ( ( strtotime( $current_time ) - strtotime( $old_time ) ) > $api_expiration );
+	$intervals = array(
+		array(
+			'post_date' => strtotime( '-1 day' ),
+			'interval'  => strtotime( '-1 hour' ),
+		),
+		array(
+			'post_date' => strtotime( '-5 days' ),
+			'interval'  => strtotime( '-6 hours' ),
+		),
+		array(
+			'post_date' => 0,
+			'interval'  => strtotime( '-5 days' ),
+		),
+	);
+
+	$intervals = apply_filters( 'socialsnap_expiry_intervals', $intervals );
+
+	$expired_time = false;
+
+	foreach ( $intervals as $i ) {
+		if ( $post_date > $i['post_date'] ) {
+			$expired_time = $i['interval'];
+			break;
+		}
+	}
+
+	return $old_time < $expired_time;
 }
 
 /**
@@ -183,7 +214,31 @@ function socialsnap_generate_share_request_url( $network, $url ) {
 
 	switch ( $network ) {
 		case 'facebook':
-			$request_url = 'https://graph.facebook.com/?fields=og_object{likes.summary(true).limit(0)},share&id=';
+
+			$provider = socialsnap_settings( 'ss_ss_facebook_count_provider' );
+
+			if ( 'sharedcount' === $provider ) {
+				$request_url = 'https://api.sharedcount.com/v1.0/?apikey=' . rawurlencode( socialsnap_settings( 'ss_ss_facebook_shared_count_api' ) ) . '&url=';
+			} else {
+
+				$token = '';
+
+				if ( 'token' === $provider ) {
+					$token = socialsnap_settings( 'ss_ss_facebook_access_token' );
+				} else {
+
+					$_token = get_transient( 'ss_facebook_token' );
+
+					if ( false !== $_token && isset( $_token['access_token'] ) ) {
+						$token = $_token['access_token'];
+					}
+				}
+
+				if ( ! empty( $token ) ) {
+					$request_url = 'https://graph.facebook.com/?fields=engagement&access_token=' . rawurlencode( $token ) . '&id=';
+				}
+			}
+
 			break;
 	}
 	
@@ -222,8 +277,10 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
 				case 'facebook':
 					$response = json_decode( $response );
 
-					if ( isset( $response ) && isset( $response->share ) && isset( $response->share->share_count ) ) {
-						$result = intval( $response->share->share_count );
+					if ( isset( $response ) && isset( $response->engagement ) && isset( $response->engagement->share_count ) ) {
+						$result = intval( $response->engagement->share_count );
+					} elseif ( isset( $response ) && isset( $response->Facebook ) && isset( $response->Facebook->share_count ) ) {
+						$result = intval( $response->Facebook->share_count );
 					}
 
 					break;
@@ -419,7 +476,7 @@ function socialsnap_refresh_share_counts() {
 			$count = $saved;
 		}
 
-		$result[ $network ] = $count;
+		$result[ $network ] = socialsnap_format_number( $count );
 	}
 
 	// Set expiration timestamp.

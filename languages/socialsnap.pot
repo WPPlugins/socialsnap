@@ -113,7 +113,7 @@ msgstr ""
 msgid "Enter Tweet Content here..."
 msgstr ""
 
-#: includes/class-click-to-tweet.php:154, includes/class-click-to-tweet.php:156, includes/class-click-to-tweet.php:157, includes/functions.php:532, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1028
+#: includes/class-click-to-tweet.php:154, includes/class-click-to-tweet.php:156, includes/class-click-to-tweet.php:157, includes/functions.php:517, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1089
 msgid "Click to Tweet"
 msgstr ""
 
@@ -121,55 +121,55 @@ msgstr ""
 msgid "Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome"
 msgstr ""
 
-#: includes/functions.php:450, pro/includes/share/class-social-share-pro.php:209
+#: includes/functions.php:442, pro/includes/share/class-social-share-pro.php:213
 msgid "Print"
 msgstr ""
 
-#: includes/functions.php:451, pro/includes/share/class-social-share-pro.php:210
+#: includes/functions.php:443, pro/includes/share/class-social-share-pro.php:214
 msgid "Copy Link"
 msgstr ""
 
-#: includes/functions.php:531
+#: includes/functions.php:516
 msgid "Other"
 msgstr ""
 
-#: includes/functions.php:990
+#: includes/functions.php:982
 msgid "Upgrade"
 msgstr ""
 
-#: pro/socialsnap-pro.php:172
+#: pro/socialsnap-pro.php:173
 msgid "Remove “Powered by Social Snap” link"
 msgstr ""
 
-#: pro/socialsnap-pro.php:180, includes/admin/settings/config-settings.php:90
+#: pro/socialsnap-pro.php:181, includes/admin/settings/config-settings.php:147
 msgid "Sidebar Position"
 msgstr ""
 
-#: pro/socialsnap-pro.php:183, includes/admin/settings/config-settings.php:708
+#: pro/socialsnap-pro.php:184, includes/admin/settings/config-settings.php:769
 msgid "Top Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:184
+#: pro/socialsnap-pro.php:185
 msgid "Center Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:185, includes/admin/settings/config-settings.php:711
+#: pro/socialsnap-pro.php:186, includes/admin/settings/config-settings.php:772
 msgid "Bottom Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:186, includes/admin/settings/config-settings.php:709
+#: pro/socialsnap-pro.php:187, includes/admin/settings/config-settings.php:770
 msgid "Top Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:187
+#: pro/socialsnap-pro.php:188
 msgid "Center Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:188, includes/admin/settings/config-settings.php:712
+#: pro/socialsnap-pro.php:189, includes/admin/settings/config-settings.php:773
 msgid "Bottom Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:234
+#: pro/socialsnap-pro.php:235
 msgid "Browse plugin documentation, reference materials and tutorials."
 msgstr ""
 
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Not Installed"
 msgstr ""
 
-#: includes/admin/class-addons.php:142, includes/admin/class-addons.php:155, includes/admin/class-addons.php:300, includes/admin/class-welcome.php:279, includes/admin/settings/class-settings.php:704, pro/includes/admin/class-addons.php:219, includes/admin/settings/fields/field_info.php:40
+#: includes/admin/class-addons.php:142, includes/admin/class-addons.php:155, includes/admin/class-addons.php:300, includes/admin/class-welcome.php:279, includes/admin/settings/class-settings.php:724, pro/includes/admin/class-addons.php:219, includes/admin/settings/fields/field_info.php:40
 msgid "Upgrade Now"
 msgstr ""
 
@@ -253,27 +253,27 @@ msgstr ""
 msgid "License Activation"
 msgstr ""
 
-#: includes/admin/class-rating.php:76
+#: includes/admin/class-rating.php:81
 msgid "Hey, you just crossed 50 shares via Social Snap - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation."
 msgstr ""
 
-#: includes/admin/class-rating.php:78
+#: includes/admin/class-rating.php:83
 msgid "Co-Founder of Social Snap"
 msgstr ""
 
-#: includes/admin/class-rating.php:81
+#: includes/admin/class-rating.php:86
 msgid "Ok, you deserve it"
 msgstr ""
 
-#: includes/admin/class-rating.php:82
+#: includes/admin/class-rating.php:87
 msgid "Nope, maybe later"
 msgstr ""
 
-#: includes/admin/class-rating.php:83
+#: includes/admin/class-rating.php:88
 msgid "I already did"
 msgstr ""
 
-#: includes/admin/class-rating.php:120
+#: includes/admin/class-rating.php:125
 msgid "If you like <strong>Social Snap</strong> please leave us a <a href=\"%s\" target=\"_blank\" rel=\"noopener\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating to help us spread the word. Thank you!"
 msgstr ""
 
@@ -449,7 +449,7 @@ msgstr ""
 msgid "See Premium Features"
 msgstr ""
 
-#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1279
+#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1341
 msgid "Go Premium"
 msgstr ""
 
@@ -473,11 +473,11 @@ msgstr ""
 msgid "Top Posts Widget"
 msgstr ""
 
-#: includes/admin/class-welcome.php:260, includes/admin/settings/config-settings.php:1230
+#: includes/admin/class-welcome.php:260, includes/admin/settings/config-settings.php:1292
 msgid "Social Login"
 msgstr ""
 
-#: includes/admin/class-welcome.php:261, includes/admin/settings/config-settings.php:1246
+#: includes/admin/class-welcome.php:261, includes/admin/settings/config-settings.php:1308
 msgid "Boost Old Posts"
 msgstr ""
 
@@ -521,7 +521,7 @@ msgstr ""
 msgid "Import Floating Social Bar settings"
 msgstr ""
 
-#: includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-sw-compatibility.php:59, includes/admin/settings/config-settings.php:1210, includes/admin/settings/fields/field_import.php:47
+#: includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-sw-compatibility.php:59, includes/admin/settings/config-settings.php:1272, includes/admin/settings/fields/field_import.php:47
 msgid "Import Settings"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 msgid "Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process."
 msgstr ""
 
-#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:464, includes/share/class-social-share.php:1111, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
+#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:462, includes/share/class-social-share.php:1191, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
 msgid "Error. Access denied."
 msgstr ""
 
@@ -693,34 +693,50 @@ msgstr[1] ""
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:249
+#: includes/share/class-social-share.php:308
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:249, includes/share/class-social-share.php:253
+#: includes/share/class-social-share.php:308, includes/share/class-social-share.php:312
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:291
+#: includes/share/class-social-share.php:351
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:291
+#: includes/share/class-social-share.php:351
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:530
+#: includes/share/class-social-share.php:590
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:601
+#: includes/share/class-social-share.php:663
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:815
+#: includes/share/class-social-share.php:885
 msgid "More Networks"
+msgstr ""
+
+#: includes/share/class-social-share.php:1234
+msgid "Authorization expired. "
+msgstr ""
+
+#: includes/share/class-social-share.php:1235
+msgid "Please authorize again."
+msgstr ""
+
+#: includes/share/class-social-share.php:1246
+msgid "Authorized. "
+msgstr ""
+
+#: includes/share/class-social-share.php:1247
+msgid "Expires on "
 msgstr ""
 
 #: pro/includes/class-analytics-tracking.php:43
@@ -835,7 +851,7 @@ msgstr ""
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:551, includes/admin/settings/config-settings.php:928, includes/admin/settings/config-settings.php:1222, includes/admin/settings/config-settings.php:1238, includes/admin/settings/config-settings.php:1253, includes/admin/settings/config-settings.php:1268, pro/includes/share/class-social-share-pro.php:1476
+#: pro/includes/class-meta-tags.php:551, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:989, includes/admin/settings/config-settings.php:1284, includes/admin/settings/config-settings.php:1300, includes/admin/settings/config-settings.php:1315, includes/admin/settings/config-settings.php:1330, pro/includes/share/class-social-share-pro.php:1536, pro/includes/share/class-social-share-pro.php:2255
 msgid "Note:"
 msgstr ""
 
@@ -887,7 +903,7 @@ msgstr ""
 msgid "Recommended video extension is mp4."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:614, includes/admin/settings/config-settings.php:1078
+#: pro/includes/class-meta-tags.php:614, includes/admin/settings/config-settings.php:1139
 msgid "Social Meta"
 msgstr ""
 
@@ -915,7 +931,7 @@ msgstr ""
 msgid "Views"
 msgstr ""
 
-#: pro/includes/class-statistics.php:736, includes/admin/settings/config-editor.php:85, includes/admin/settings/config-settings.php:517
+#: pro/includes/class-statistics.php:736, includes/admin/settings/config-editor.php:85, includes/admin/settings/config-settings.php:578
 msgid "Total Shares"
 msgstr ""
 
@@ -967,7 +983,7 @@ msgstr ""
 msgid "All locations"
 msgstr ""
 
-#: pro/includes/class-statistics.php:813, includes/admin/settings/config-settings.php:77
+#: pro/includes/class-statistics.php:813, includes/admin/settings/config-settings.php:134
 msgid "Floating Sidebar"
 msgstr ""
 
@@ -983,7 +999,7 @@ msgstr ""
 msgid "On Media"
 msgstr ""
 
-#: pro/includes/class-statistics.php:817, includes/admin/settings/config-settings.php:857, pro/includes/share/class-social-share-pro.php:1894
+#: pro/includes/class-statistics.php:817, includes/admin/settings/config-settings.php:918, pro/includes/share/class-social-share-pro.php:1966
 msgid "Sticky Bar"
 msgstr ""
 
@@ -995,7 +1011,7 @@ msgstr ""
 msgid "Individual Networks"
 msgstr ""
 
-#: pro/includes/class-statistics.php:825, includes/admin/settings/config-editor.php:71, includes/admin/settings/config-settings.php:173, includes/admin/settings/config-settings.php:483
+#: pro/includes/class-statistics.php:825, includes/admin/settings/config-editor.php:71, includes/admin/settings/config-settings.php:230, includes/admin/settings/config-settings.php:544
 msgid "All Networks"
 msgstr ""
 
@@ -1067,7 +1083,7 @@ msgstr ""
 msgid "Social Snap Settings"
 msgstr ""
 
-#: includes/admin/settings/class-settings.php:70, includes/admin/settings/class-settings.php:418, includes/admin/settings/class-settings.php:634
+#: includes/admin/settings/class-settings.php:70, includes/admin/settings/class-settings.php:418, includes/admin/settings/class-settings.php:644
 msgid "Settings"
 msgstr ""
 
@@ -1135,15 +1151,15 @@ msgstr ""
 msgid "Unlock 30+ share providers, share counters for all providers, URL shortening and more awesome features!"
 msgstr ""
 
-#: includes/admin/settings/class-settings.php:684
+#: includes/admin/settings/class-settings.php:704
 msgid "Live Preview"
 msgstr ""
 
-#: includes/admin/settings/class-settings.php:706
+#: includes/admin/settings/class-settings.php:726
 msgid "Visit Help Center"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:3, includes/admin/settings/config-settings.php:13, includes/admin/settings/config-settings.php:78, includes/admin/settings/config-settings.php:322, includes/admin/settings/config-settings.php:626, includes/admin/settings/config-settings.php:849, includes/admin/settings/config-settings.php:858, pro/includes/share/class-social-share-pro.php:1620, pro/includes/share/class-social-share-pro.php:1895
+#: includes/admin/settings/config-editor.php:3, includes/admin/settings/config-settings.php:13, includes/admin/settings/config-settings.php:135, includes/admin/settings/config-settings.php:383, includes/admin/settings/config-settings.php:687, includes/admin/settings/config-settings.php:910, includes/admin/settings/config-settings.php:919, pro/includes/share/class-social-share-pro.php:1684, pro/includes/share/class-social-share-pro.php:1967
 msgid "Social Share"
 msgstr ""
 
@@ -1152,82 +1168,82 @@ msgid "Social Networks"
 msgstr ""
 
 #: includes/admin/settings/config-editor.php:10
-msgid "Semicolon separated list of networks. Leave empty to use selected networks from settings panel. Find the list of all networks <a href=\"https://socialsnap.com/help/features/available-social-networks/\" target=\"_blank\">here</a>.<br/><br/><em>Example: facebook;twitter;googleplus</em>."
+msgid "Semicolon separated list of networks. Leave empty to use selected networks from settings panel. Find the list of all networks <a href=\"https://socialsnap.com/help/features/available-social-networks/\" target=\"_blank\">here</a>.<br/><br/><em>Example: facebook;twitter;linkedin</em>."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:16, includes/admin/settings/config-settings.php:350
+#: includes/admin/settings/config-editor.php:16, includes/admin/settings/config-settings.php:411
 msgid "Alignment"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:19, includes/admin/settings/config-settings.php:354, includes/admin/settings/config-settings.php:553, pro/includes/share/class-social-share-pro.php:1634, pro/includes/share/class-social-share-pro.php:2207
+#: includes/admin/settings/config-editor.php:19, includes/admin/settings/config-settings.php:415, includes/admin/settings/config-settings.php:614, pro/includes/share/class-social-share-pro.php:1698, pro/includes/share/class-social-share-pro.php:2301
 msgid "Left"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:20, includes/admin/settings/config-settings.php:355, includes/admin/settings/config-settings.php:710
+#: includes/admin/settings/config-editor.php:20, includes/admin/settings/config-settings.php:416, includes/admin/settings/config-settings.php:771
 msgid "Center"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:21, includes/admin/settings/config-settings.php:356, includes/admin/settings/config-settings.php:554, pro/includes/share/class-social-share-pro.php:1635, pro/includes/share/class-social-share-pro.php:2208
+#: includes/admin/settings/config-editor.php:21, includes/admin/settings/config-settings.php:417, includes/admin/settings/config-settings.php:615, pro/includes/share/class-social-share-pro.php:1699, pro/includes/share/class-social-share-pro.php:2302
 msgid "Right"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:22, includes/admin/settings/config-settings.php:357, pro/includes/share/class-social-share-pro.php:1986
+#: includes/admin/settings/config-editor.php:22, includes/admin/settings/config-settings.php:418, pro/includes/share/class-social-share-pro.php:2058
 msgid "Stretched"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:28, includes/admin/settings/config-settings.php:104, includes/admin/settings/config-settings.php:380, includes/admin/settings/config-settings.php:654, pro/includes/share/class-social-share-pro.php:1645
+#: includes/admin/settings/config-editor.php:28, includes/admin/settings/config-settings.php:161, includes/admin/settings/config-settings.php:441, includes/admin/settings/config-settings.php:715, pro/includes/share/class-social-share-pro.php:1709
 msgid "Button Shape"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:31, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:383, includes/admin/settings/config-settings.php:658, pro/includes/share/class-social-share-pro.php:1648
+#: includes/admin/settings/config-editor.php:31, includes/admin/settings/config-settings.php:164, includes/admin/settings/config-settings.php:444, includes/admin/settings/config-settings.php:719, pro/includes/share/class-social-share-pro.php:1712
 msgid "Rounded"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:32, includes/admin/settings/config-settings.php:108, includes/admin/settings/config-settings.php:384, includes/admin/settings/config-settings.php:659, pro/includes/share/class-social-share-pro.php:1649
+#: includes/admin/settings/config-editor.php:32, includes/admin/settings/config-settings.php:165, includes/admin/settings/config-settings.php:445, includes/admin/settings/config-settings.php:720, pro/includes/share/class-social-share-pro.php:1713
 msgid "Circle"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:33, includes/admin/settings/config-settings.php:109, includes/admin/settings/config-settings.php:385, includes/admin/settings/config-settings.php:660, pro/includes/share/class-social-share-pro.php:1650
+#: includes/admin/settings/config-editor.php:33, includes/admin/settings/config-settings.php:166, includes/admin/settings/config-settings.php:446, includes/admin/settings/config-settings.php:721, pro/includes/share/class-social-share-pro.php:1714
 msgid "Rectangle"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:34, includes/admin/settings/config-settings.php:386
+#: includes/admin/settings/config-editor.php:34, includes/admin/settings/config-settings.php:447
 msgid "Slanted"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:40, includes/admin/settings/config-editor.php:170, includes/admin/settings/config-settings.php:119, includes/admin/settings/config-settings.php:397, includes/admin/settings/config-settings.php:671, includes/admin/settings/config-settings.php:944, pro/includes/share/class-social-share-pro.php:1660, pro/includes/share/class-social-share-pro.php:1998
+#: includes/admin/settings/config-editor.php:40, includes/admin/settings/config-editor.php:170, includes/admin/settings/config-settings.php:176, includes/admin/settings/config-settings.php:458, includes/admin/settings/config-settings.php:732, includes/admin/settings/config-settings.php:1005, pro/includes/share/class-social-share-pro.php:1724, pro/includes/share/class-social-share-pro.php:2070
 msgid "Button Size"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:43, includes/admin/settings/config-editor.php:175, includes/admin/settings/config-settings.php:124, includes/admin/settings/config-settings.php:400, includes/admin/settings/config-settings.php:677, includes/admin/settings/config-settings.php:950, pro/includes/share/class-social-share-pro.php:1665, pro/includes/share/class-social-share-pro.php:2003
+#: includes/admin/settings/config-editor.php:43, includes/admin/settings/config-editor.php:175, includes/admin/settings/config-settings.php:181, includes/admin/settings/config-settings.php:461, includes/admin/settings/config-settings.php:738, includes/admin/settings/config-settings.php:1011, pro/includes/share/class-social-share-pro.php:1729, pro/includes/share/class-social-share-pro.php:2075
 msgid "Small"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:44, includes/admin/settings/config-editor.php:176, includes/admin/settings/config-settings.php:123, includes/admin/settings/config-settings.php:401, includes/admin/settings/config-settings.php:676, includes/admin/settings/config-settings.php:949, pro/includes/share/class-social-share-pro.php:1664, pro/includes/share/class-social-share-pro.php:2002
+#: includes/admin/settings/config-editor.php:44, includes/admin/settings/config-editor.php:176, includes/admin/settings/config-settings.php:180, includes/admin/settings/config-settings.php:462, includes/admin/settings/config-settings.php:737, includes/admin/settings/config-settings.php:1010, pro/includes/share/class-social-share-pro.php:1728, pro/includes/share/class-social-share-pro.php:2074
 msgid "Regular"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:45, includes/admin/settings/config-editor.php:177, includes/admin/settings/config-settings.php:122, includes/admin/settings/config-settings.php:402, includes/admin/settings/config-settings.php:675, includes/admin/settings/config-settings.php:948, pro/includes/share/class-social-share-pro.php:1663, pro/includes/share/class-social-share-pro.php:2001
+#: includes/admin/settings/config-editor.php:45, includes/admin/settings/config-editor.php:177, includes/admin/settings/config-settings.php:179, includes/admin/settings/config-settings.php:463, includes/admin/settings/config-settings.php:736, includes/admin/settings/config-settings.php:1009, pro/includes/share/class-social-share-pro.php:1727, pro/includes/share/class-social-share-pro.php:2073
 msgid "Large"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:51, includes/admin/settings/config-settings.php:413
+#: includes/admin/settings/config-editor.php:51, includes/admin/settings/config-settings.php:474
 msgid "Button Labels"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:54, includes/admin/settings/config-settings.php:264, includes/admin/settings/config-settings.php:416, pro/includes/share/class-social-share-pro.php:1776, pro/includes/share/class-social-share-pro.php:1968
+#: includes/admin/settings/config-editor.php:54, includes/admin/settings/config-settings.php:325, includes/admin/settings/config-settings.php:477, pro/includes/share/class-social-share-pro.php:1840, pro/includes/share/class-social-share-pro.php:2040
 msgid "None"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:55, includes/admin/settings/config-settings.php:417
+#: includes/admin/settings/config-editor.php:55, includes/admin/settings/config-settings.php:478
 msgid "Network Label"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:56, includes/admin/settings/config-settings.php:418
+#: includes/admin/settings/config-editor.php:56, includes/admin/settings/config-settings.php:479
 msgid "Share Count"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:57, includes/admin/settings/config-settings.php:419
+#: includes/admin/settings/config-editor.php:57, includes/admin/settings/config-settings.php:480
 msgid "Both"
 msgstr ""
 
@@ -1235,7 +1251,7 @@ msgstr ""
 msgid "Additional spacing between buttons."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:64, includes/admin/settings/config-editor.php:198, includes/admin/settings/config-settings.php:162, includes/admin/settings/config-settings.php:471, includes/admin/settings/config-settings.php:780, includes/admin/settings/config-settings.php:970
+#: includes/admin/settings/config-editor.php:64, includes/admin/settings/config-editor.php:198, includes/admin/settings/config-settings.php:219, includes/admin/settings/config-settings.php:532, includes/admin/settings/config-settings.php:841, includes/admin/settings/config-settings.php:1031
 msgid "Button Spacing"
 msgstr ""
 
@@ -1247,7 +1263,7 @@ msgstr ""
 msgid "Hide buttons on mobile devices."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:78, includes/admin/settings/config-settings.php:217, includes/admin/settings/config-settings.php:506, includes/admin/settings/config-settings.php:792, pro/includes/share/class-social-share-pro.php:1806
+#: includes/admin/settings/config-editor.php:78, includes/admin/settings/config-settings.php:274, includes/admin/settings/config-settings.php:567, includes/admin/settings/config-settings.php:853, pro/includes/share/class-social-share-pro.php:1870
 msgid "Hide on Mobile"
 msgstr ""
 
@@ -1279,7 +1295,7 @@ msgstr ""
 msgid "Link to this post will be appended to the Tweet."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:119, includes/admin/settings/config-editor.php:131, includes/admin/settings/config-editor.php:143, includes/admin/settings/config-editor.php:174, includes/admin/settings/config-editor.php:187, includes/admin/settings/config-editor.php:202, includes/admin/settings/config-editor.php:214, includes/admin/settings/config-editor.php:226, includes/admin/settings/config-editor.php:238, includes/admin/settings/config-editor.php:250, includes/admin/settings/config-editor.php:262, includes/admin/settings/config-settings.php:534, pro/includes/share/class-social-share-pro.php:2188
+#: includes/admin/settings/config-editor.php:119, includes/admin/settings/config-editor.php:131, includes/admin/settings/config-editor.php:143, includes/admin/settings/config-editor.php:174, includes/admin/settings/config-editor.php:187, includes/admin/settings/config-editor.php:202, includes/admin/settings/config-editor.php:214, includes/admin/settings/config-editor.php:226, includes/admin/settings/config-editor.php:238, includes/admin/settings/config-editor.php:250, includes/admin/settings/config-editor.php:262, includes/admin/settings/config-settings.php:595, pro/includes/share/class-social-share-pro.php:2282
 msgid "Default"
 msgstr ""
 
@@ -1291,7 +1307,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:127, includes/admin/settings/config-settings.php:1034
+#: includes/admin/settings/config-editor.php:127, includes/admin/settings/config-settings.php:1095
 msgid "Include via @username"
 msgstr ""
 
@@ -1299,7 +1315,7 @@ msgstr ""
 msgid "Twitter username from Social Identity tab will be appended to the end of the Tweet with the text “via @username”"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:139, pro/includes/share/class-social-share-pro.php:1983
+#: includes/admin/settings/config-editor.php:139, pro/includes/share/class-social-share-pro.php:2055
 msgid "Style"
 msgstr ""
 
@@ -1307,31 +1323,31 @@ msgstr ""
 msgid "Choose Click to Tweet style."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:144, includes/admin/settings/config-settings.php:1065
+#: includes/admin/settings/config-editor.php:144, includes/admin/settings/config-settings.php:1126
 msgid "Style 1"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:145, includes/admin/settings/config-settings.php:1066
+#: includes/admin/settings/config-editor.php:145, includes/admin/settings/config-settings.php:1127
 msgid "Style 2"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:146, includes/admin/settings/config-settings.php:1067
+#: includes/admin/settings/config-editor.php:146, includes/admin/settings/config-settings.php:1128
 msgid "Style 3"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:147, includes/admin/settings/config-settings.php:1068
+#: includes/admin/settings/config-editor.php:147, includes/admin/settings/config-settings.php:1129
 msgid "Style 4"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:148, includes/admin/settings/config-settings.php:1069
+#: includes/admin/settings/config-editor.php:148, includes/admin/settings/config-settings.php:1130
 msgid "Style 5"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:149, includes/admin/settings/config-settings.php:1070
+#: includes/admin/settings/config-editor.php:149, includes/admin/settings/config-settings.php:1131
 msgid "Style 6"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:157, includes/admin/settings/config-settings.php:876, includes/admin/settings/config-settings.php:939
+#: includes/admin/settings/config-editor.php:157, includes/admin/settings/config-settings.php:937, includes/admin/settings/config-settings.php:1000
 msgid "Social Follow"
 msgstr ""
 
@@ -1339,31 +1355,31 @@ msgstr ""
 msgid "Semicolon separated list of networks. Leave empty to use all configured networks. Find the list of all networks <a href=\"https://socialsnap.com/help/features/available-social-networks/\" target=\"_blank\">here</a>.<br/><br/><em>Example: facebook;twitter;instagram</em>"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:183, includes/admin/settings/config-settings.php:956
+#: includes/admin/settings/config-editor.php:183, includes/admin/settings/config-settings.php:1017
 msgid "Button Columns"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:188, includes/admin/settings/config-settings.php:960
+#: includes/admin/settings/config-editor.php:188, includes/admin/settings/config-settings.php:1021
 msgid "1 Column"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:189, includes/admin/settings/config-settings.php:961
+#: includes/admin/settings/config-editor.php:189, includes/admin/settings/config-settings.php:1022
 msgid "2 Columns"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:190, includes/admin/settings/config-settings.php:962
+#: includes/admin/settings/config-editor.php:190, includes/admin/settings/config-settings.php:1023
 msgid "3 Columns"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:191, includes/admin/settings/config-settings.php:963
+#: includes/admin/settings/config-editor.php:191, includes/admin/settings/config-settings.php:1024
 msgid "4 Columns"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:192, includes/admin/settings/config-settings.php:964
+#: includes/admin/settings/config-editor.php:192, includes/admin/settings/config-settings.php:1025
 msgid "5 Columns"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:199, includes/admin/settings/config-settings.php:971
+#: includes/admin/settings/config-editor.php:199, includes/admin/settings/config-settings.php:1032
 msgid "Show additional spacing between follow buttons."
 msgstr ""
 
@@ -1375,31 +1391,31 @@ msgstr ""
 msgid "Without Spacing"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:210, includes/admin/settings/config-settings.php:977
+#: includes/admin/settings/config-editor.php:210, includes/admin/settings/config-settings.php:1038
 msgid "Vertical Layout"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:211, includes/admin/settings/config-settings.php:978
+#: includes/admin/settings/config-editor.php:211, includes/admin/settings/config-settings.php:1039
 msgid "Use vertical button style."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:222, includes/admin/settings/config-settings.php:984
+#: includes/admin/settings/config-editor.php:222, includes/admin/settings/config-settings.php:1045
 msgid "Total Followers"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:223, includes/admin/settings/config-settings.php:985
+#: includes/admin/settings/config-editor.php:223, includes/admin/settings/config-settings.php:1046
 msgid "Display Total Follower count from all follow networks."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:234, includes/admin/settings/config-settings.php:991
+#: includes/admin/settings/config-editor.php:234, includes/admin/settings/config-settings.php:1052
 msgid "Network Followers"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:235, includes/admin/settings/config-settings.php:992
+#: includes/admin/settings/config-editor.php:235, includes/admin/settings/config-settings.php:1053
 msgid "Display follow count on each network if possible."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:246, includes/admin/settings/config-settings.php:998
+#: includes/admin/settings/config-editor.php:246, includes/admin/settings/config-settings.php:1059
 msgid "Network Labels"
 msgstr ""
 
@@ -1407,19 +1423,19 @@ msgstr ""
 msgid "Display the network label."
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:258, includes/admin/settings/config-settings.php:1004
+#: includes/admin/settings/config-editor.php:258, includes/admin/settings/config-settings.php:1065
 msgid "Color Scheme"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:263, includes/admin/settings/config-settings.php:1008
+#: includes/admin/settings/config-editor.php:263, includes/admin/settings/config-settings.php:1069
 msgid "Network Colors"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:264, includes/admin/settings/config-settings.php:1009
+#: includes/admin/settings/config-editor.php:264, includes/admin/settings/config-settings.php:1070
 msgid "Light"
 msgstr ""
 
-#: includes/admin/settings/config-editor.php:265, includes/admin/settings/config-settings.php:1010
+#: includes/admin/settings/config-editor.php:265, includes/admin/settings/config-settings.php:1071
 msgid "Dark"
 msgstr ""
 
@@ -1439,7 +1455,7 @@ msgstr ""
 msgid "Hide share buttons on this page. This will not hide the Social Share shortcode."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:12, includes/admin/settings/config-settings.php:875
+#: includes/admin/settings/config-settings.php:12, includes/admin/settings/config-settings.php:936
 msgid "Manage Networks"
 msgstr ""
 
@@ -1447,15 +1463,15 @@ msgstr ""
 msgid "Add and reorder social share providers. You can define network label and device visibility for each network. Drag networks to change their order."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:18, includes/admin/settings/config-settings.php:881
+#: includes/admin/settings/config-settings.php:18, includes/admin/settings/config-settings.php:942
 msgid "Networks"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:23
+#: includes/admin/settings/config-settings.php:23, pro/includes/share/class-social-share-pro.php:2242
 msgid "Facebook"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:28, includes/admin/settings/config-settings.php:1093
+#: includes/admin/settings/config-settings.php:28, includes/admin/settings/config-settings.php:1155
 msgid "Twitter"
 msgstr ""
 
@@ -1463,599 +1479,647 @@ msgstr ""
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:41
-msgid "Share count update frequency:"
-msgstr ""
-
-#: includes/admin/settings/config-settings.php:45
-msgid "Set how often to update share counts from networks that support APIs (in hours). 0 = 15min"
-msgstr ""
-
 #: includes/admin/settings/config-settings.php:50
+msgid "Share Count Cache"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:51
 msgid "Force Refresh Now"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:56
-msgid "Track share clicks to get share counts for networks without APIs?"
+#: includes/admin/settings/config-settings.php:57
+msgid "Facebook Share Count Provider:"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:58
+msgid "Choose a method to retrieve Facebook share counts."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:61
+msgid "Social Snap App"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:62
+msgid "Facebook Graph API"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:63
+msgid "SharedCount.com"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:70
+msgid "Authorize Social Snap"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:85
+msgid "SharedCount.com API Key"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:87
+msgid "API Key goes here..."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:96
+msgid "Facebook Access Token"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:98
+msgid "Access Token goes here..."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:108
+msgid "Follow our %1$sstep-by-step tutorial%2$s on how to set up Facebook Share Provider."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:113
 msgid "Twitter Share Count Provider:"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:64
+#: includes/admin/settings/config-settings.php:114
 msgid "Choose if you want to connect with a third party service to track your Twitter share counts or use our button click tracking method."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:68
+#: includes/admin/settings/config-settings.php:118
 msgid "Click Tracking"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:69
+#: includes/admin/settings/config-settings.php:119
 msgid "OpenShareCounts.com"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:84
+#: includes/admin/settings/config-settings.php:125
+msgid "Track share clicks to get share counts for networks without APIs?"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:141
 msgid "Enable Sidebar"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:93
+#: includes/admin/settings/config-settings.php:150
 msgid "Left Sidebar"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:94
+#: includes/admin/settings/config-settings.php:151
 msgid "Right Sidebar"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:134, includes/admin/settings/config-settings.php:430, includes/admin/settings/config-settings.php:751, pro/includes/share/class-social-share-pro.php:1675, pro/includes/share/class-social-share-pro.php:1935
+#: includes/admin/settings/config-settings.php:191, includes/admin/settings/config-settings.php:491, includes/admin/settings/config-settings.php:812, pro/includes/share/class-social-share-pro.php:1739, pro/includes/share/class-social-share-pro.php:2007
 msgid "Display on"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:139, includes/admin/settings/config-settings.php:436, includes/admin/settings/config-settings.php:756, pro/includes/share/class-social-share-pro.php:1680, pro/includes/share/class-social-share-pro.php:1940
+#: includes/admin/settings/config-settings.php:196, includes/admin/settings/config-settings.php:497, includes/admin/settings/config-settings.php:817, pro/includes/share/class-social-share-pro.php:1744, pro/includes/share/class-social-share-pro.php:2012
 msgid "Home"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:142, includes/admin/settings/config-settings.php:439, includes/admin/settings/config-settings.php:759, pro/includes/share/class-social-share-pro.php:1683, pro/includes/share/class-social-share-pro.php:1943
+#: includes/admin/settings/config-settings.php:199, includes/admin/settings/config-settings.php:500, includes/admin/settings/config-settings.php:820, pro/includes/share/class-social-share-pro.php:1747, pro/includes/share/class-social-share-pro.php:2015
 msgid "Posts Page"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:145, includes/admin/settings/config-settings.php:442, includes/admin/settings/config-settings.php:762, pro/includes/share/class-social-share-pro.php:1686, pro/includes/share/class-social-share-pro.php:1946
+#: includes/admin/settings/config-settings.php:202, includes/admin/settings/config-settings.php:503, includes/admin/settings/config-settings.php:823, pro/includes/share/class-social-share-pro.php:1750, pro/includes/share/class-social-share-pro.php:2018
 msgid "Post"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:148, includes/admin/settings/config-settings.php:445, includes/admin/settings/config-settings.php:765, pro/includes/share/class-social-share-pro.php:1689, pro/includes/share/class-social-share-pro.php:1949
+#: includes/admin/settings/config-settings.php:205, includes/admin/settings/config-settings.php:506, includes/admin/settings/config-settings.php:826, pro/includes/share/class-social-share-pro.php:1753, pro/includes/share/class-social-share-pro.php:2021
 msgid "Page"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:164, includes/admin/settings/config-settings.php:473
+#: includes/admin/settings/config-settings.php:221, includes/admin/settings/config-settings.php:534
 msgid "Show additional spacing between share buttons."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:175, pro/includes/share/class-social-share-pro.php:1708, pro/includes/share/class-social-share-pro.php:2015
+#: includes/admin/settings/config-settings.php:232, pro/includes/share/class-social-share-pro.php:1772, pro/includes/share/class-social-share-pro.php:2087
 msgid "Enable button that allows users to choose from all available networks."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:184, pro/includes/share/class-social-share-pro.php:1717
+#: includes/admin/settings/config-settings.php:241, pro/includes/share/class-social-share-pro.php:1781
 msgid "Network Label Tooltips"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:186, pro/includes/share/class-social-share-pro.php:1719
+#: includes/admin/settings/config-settings.php:243, pro/includes/share/class-social-share-pro.php:1783
 msgid "Show network labels when hovering social buttons."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:195, pro/includes/share/class-social-share-pro.php:1739, pro/includes/share/class-social-share-pro.php:2046
+#: includes/admin/settings/config-settings.php:252, pro/includes/share/class-social-share-pro.php:1803, pro/includes/share/class-social-share-pro.php:2118
 msgid "Total Share Count"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:197, pro/includes/share/class-social-share-pro.php:1741, pro/includes/share/class-social-share-pro.php:2048
+#: includes/admin/settings/config-settings.php:254, pro/includes/share/class-social-share-pro.php:1805, pro/includes/share/class-social-share-pro.php:2120
 msgid "Display total share count from all social networks."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:206, pro/includes/share/class-social-share-pro.php:1750, pro/includes/share/class-social-share-pro.php:2035
+#: includes/admin/settings/config-settings.php:263, pro/includes/share/class-social-share-pro.php:1814, pro/includes/share/class-social-share-pro.php:2107
 msgid "Share Counts"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:208, pro/includes/share/class-social-share-pro.php:1752, pro/includes/share/class-social-share-pro.php:2037
+#: includes/admin/settings/config-settings.php:265, pro/includes/share/class-social-share-pro.php:1816, pro/includes/share/class-social-share-pro.php:2109
 msgid "Display share counts on share buttons."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:227, pro/includes/share/class-social-share-pro.php:1728, pro/includes/share/class-social-share-pro.php:2024
+#: includes/admin/settings/config-settings.php:284, pro/includes/share/class-social-share-pro.php:1792, pro/includes/share/class-social-share-pro.php:2096
 msgid "View Count"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:230, pro/includes/share/class-social-share-pro.php:1730
+#: includes/admin/settings/config-settings.php:287, pro/includes/share/class-social-share-pro.php:1794
 msgid "Display unique view count of the current post/page."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:239, includes/admin/settings/config-settings.php:565, pro/includes/share/class-social-share-pro.php:1761, pro/includes/share/class-social-share-pro.php:2057
+#: includes/admin/settings/config-settings.php:296, includes/admin/settings/config-settings.php:626, pro/includes/share/class-social-share-pro.php:1825, pro/includes/share/class-social-share-pro.php:2129
 msgid "Min Share Count"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:243, pro/includes/share/class-social-share-pro.php:1764, pro/includes/share/class-social-share-pro.php:2060
+#: includes/admin/settings/config-settings.php:300, pro/includes/share/class-social-share-pro.php:1828, pro/includes/share/class-social-share-pro.php:2132
 msgid "Hide share counts if lower than this value."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:252
+#: includes/admin/settings/config-settings.php:309
 msgid "Vertical Offset"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:255
+#: includes/admin/settings/config-settings.php:312
 msgid "Enter negative value to move up and positive value to move down. Values are treated as “px”."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:260, pro/includes/share/class-social-share-pro.php:1773, pro/includes/share/class-social-share-pro.php:1965
+#: includes/admin/settings/config-settings.php:321, pro/includes/share/class-social-share-pro.php:1837, pro/includes/share/class-social-share-pro.php:2037
 msgid "Entrance Animation"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:265, pro/includes/share/class-social-share-pro.php:1777, pro/includes/share/class-social-share-pro.php:1969
+#: includes/admin/settings/config-settings.php:326, pro/includes/share/class-social-share-pro.php:1841, pro/includes/share/class-social-share-pro.php:2041
 msgid "Fade In"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:266, pro/includes/share/class-social-share-pro.php:1778, pro/includes/share/class-social-share-pro.php:1970
+#: includes/admin/settings/config-settings.php:327, pro/includes/share/class-social-share-pro.php:1842, pro/includes/share/class-social-share-pro.php:2042
 msgid "Slide In"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:267, pro/includes/share/class-social-share-pro.php:1779, pro/includes/share/class-social-share-pro.php:1971
+#: includes/admin/settings/config-settings.php:328, pro/includes/share/class-social-share-pro.php:1843, pro/includes/share/class-social-share-pro.php:2043
 msgid "Bounce In"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:268, pro/includes/share/class-social-share-pro.php:1780, pro/includes/share/class-social-share-pro.php:1972
+#: includes/admin/settings/config-settings.php:329, pro/includes/share/class-social-share-pro.php:1844, pro/includes/share/class-social-share-pro.php:2044
 msgid "Flip In"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:278, includes/admin/settings/config-settings.php:579, pro/includes/share/class-social-share-pro.php:1790, pro/includes/share/class-social-share-pro.php:2220
+#: includes/admin/settings/config-settings.php:339, includes/admin/settings/config-settings.php:640, pro/includes/share/class-social-share-pro.php:1854, pro/includes/share/class-social-share-pro.php:2314
 msgid "Button Hover Animation"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:282, includes/admin/settings/config-settings.php:584, pro/includes/share/class-social-share-pro.php:1793, pro/includes/share/class-social-share-pro.php:2224
+#: includes/admin/settings/config-settings.php:343, includes/admin/settings/config-settings.php:645, pro/includes/share/class-social-share-pro.php:1857, pro/includes/share/class-social-share-pro.php:2318
 msgid "Fade"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:283, includes/admin/settings/config-settings.php:585, pro/includes/share/class-social-share-pro.php:1794, pro/includes/share/class-social-share-pro.php:2225
+#: includes/admin/settings/config-settings.php:344, includes/admin/settings/config-settings.php:646, pro/includes/share/class-social-share-pro.php:1858, pro/includes/share/class-social-share-pro.php:2319
 msgid "Slide Background"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:284, pro/includes/share/class-social-share-pro.php:1795
+#: includes/admin/settings/config-settings.php:345, pro/includes/share/class-social-share-pro.php:1859
 msgid "Slide Icon"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:285, pro/includes/share/class-social-share-pro.php:1796
+#: includes/admin/settings/config-settings.php:346, pro/includes/share/class-social-share-pro.php:1860
 msgid "Slide Icon & Background"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:295, pro/includes/share/class-social-share-pro.php:1817
+#: includes/admin/settings/config-settings.php:356, pro/includes/share/class-social-share-pro.php:1881
 msgid "Total Share Count: Light Text"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:298, includes/admin/settings/config-settings.php:600
+#: includes/admin/settings/config-settings.php:359, includes/admin/settings/config-settings.php:661
 msgid "Use this option if your website has a dark background."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:307, includes/admin/settings/config-settings.php:610, includes/admin/settings/config-settings.php:834, pro/includes/share/class-social-share-pro.php:1840, pro/includes/share/class-social-share-pro.php:2084
+#: includes/admin/settings/config-settings.php:368, includes/admin/settings/config-settings.php:671, includes/admin/settings/config-settings.php:895, pro/includes/share/class-social-share-pro.php:1912, pro/includes/share/class-social-share-pro.php:2156
 msgid "Custom Colors"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:321
+#: includes/admin/settings/config-settings.php:382
 msgid "Inline Buttons"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:328
+#: includes/admin/settings/config-settings.php:389
 msgid "Enable Inline Buttons"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:334, pro/includes/share/class-social-share-pro.php:1631, pro/includes/share/class-social-share-pro.php:1907
+#: includes/admin/settings/config-settings.php:395, pro/includes/share/class-social-share-pro.php:1695, pro/includes/share/class-social-share-pro.php:1979
 msgid "Position"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:337
+#: includes/admin/settings/config-settings.php:398
 msgid "Above Content"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:338
+#: includes/admin/settings/config-settings.php:399
 msgid "Below Content"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:339
+#: includes/admin/settings/config-settings.php:400
 msgid "Above + Below"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:352
+#: includes/admin/settings/config-settings.php:413
 msgid "Choose share buttons alignment."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:368
+#: includes/admin/settings/config-settings.php:429
 msgid "Share label"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:370
+#: includes/admin/settings/config-settings.php:431
 msgid "Text shown above inline share buttons. Leave empty to ignore."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:371
+#: includes/admin/settings/config-settings.php:432
 msgid "Share via:"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:431
+#: includes/admin/settings/config-settings.php:492
 msgid "Select where to display inline share buttons."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:459
+#: includes/admin/settings/config-settings.php:520
 msgid "Blog displays full post instead of post excerpt?"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:461
+#: includes/admin/settings/config-settings.php:522
 msgid "Enable this option if you are seeing share buttons code in post summaries."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:485
+#: includes/admin/settings/config-settings.php:546
 msgid "Enable button that allows users to share on all available networks."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:495
+#: includes/admin/settings/config-settings.php:556
 msgid "All Networks label"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:497
+#: includes/admin/settings/config-settings.php:558
 msgid "More"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:519
+#: includes/admin/settings/config-settings.php:580
 msgid "Enable Total Shares counter."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:529, pro/includes/share/class-social-share-pro.php:2183
+#: includes/admin/settings/config-settings.php:590, pro/includes/share/class-social-share-pro.php:2277
 msgid "Total Shares Style"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:532
+#: includes/admin/settings/config-settings.php:593
 msgid "Choose Total Shares style."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:535, pro/includes/share/class-social-share-pro.php:2189
+#: includes/admin/settings/config-settings.php:596, pro/includes/share/class-social-share-pro.php:2283
 msgid "With Icon"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:536, pro/includes/share/class-social-share-pro.php:2190
+#: includes/admin/settings/config-settings.php:597, pro/includes/share/class-social-share-pro.php:2284
 msgid "With Separator"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:537, pro/includes/share/class-social-share-pro.php:2191
+#: includes/admin/settings/config-settings.php:598, pro/includes/share/class-social-share-pro.php:2285
 msgid "With Icon + Separator"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:548, pro/includes/share/class-social-share-pro.php:2202
+#: includes/admin/settings/config-settings.php:609, pro/includes/share/class-social-share-pro.php:2296
 msgid "Total Shares Placement"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:551, pro/includes/share/class-social-share-pro.php:2205
+#: includes/admin/settings/config-settings.php:612, pro/includes/share/class-social-share-pro.php:2299
 msgid "Choose between left and right placement for Total Shares counter."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:569
+#: includes/admin/settings/config-settings.php:630
 msgid "This is the minimum number of shares a page needs to have before share counter is shown."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:582
+#: includes/admin/settings/config-settings.php:643
 msgid "Choose share buttons hover animation."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:586, pro/includes/share/class-social-share-pro.php:2226
+#: includes/admin/settings/config-settings.php:647, pro/includes/share/class-social-share-pro.php:2320
 msgid "Reveal Label"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:597
+#: includes/admin/settings/config-settings.php:658
 msgid "Text Color Scheme: Light Text"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:612, pro/includes/share/class-social-share-pro.php:2086
+#: includes/admin/settings/config-settings.php:673, pro/includes/share/class-social-share-pro.php:2158
 msgid "Customize share buttons colors."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:631
+#: includes/admin/settings/config-settings.php:692
 msgid "Enable On Media"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:638
+#: includes/admin/settings/config-settings.php:699
 msgid "Choose Type"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:640
+#: includes/admin/settings/config-settings.php:701
 msgid "Choose between Pinterest Save button or share buttons set in Networks section."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:642
+#: includes/admin/settings/config-settings.php:703
 msgid "Pinterest Button"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:643
+#: includes/admin/settings/config-settings.php:704
 msgid "Share Buttons"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:688, pro/includes/share/class-social-share-pro.php:2069
+#: includes/admin/settings/config-settings.php:749, pro/includes/share/class-social-share-pro.php:2141
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:692, pro/includes/share/class-social-share-pro.php:2074
+#: includes/admin/settings/config-settings.php:753, pro/includes/share/class-social-share-pro.php:2146
 msgid "Always Visible"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:693
+#: includes/admin/settings/config-settings.php:754
 msgid "On Hover"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:704
+#: includes/admin/settings/config-settings.php:765
 msgid "Choose Position"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:723
+#: includes/admin/settings/config-settings.php:784
 msgid "Min Image Width:"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:727, includes/admin/settings/config-settings.php:741
+#: includes/admin/settings/config-settings.php:788, includes/admin/settings/config-settings.php:802
 msgid "Hide the buttons on images that are smaller than specified."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:737
+#: includes/admin/settings/config-settings.php:798
 msgid "Min Image Height:"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:782
+#: includes/admin/settings/config-settings.php:843
 msgid "Show additional spacing around share buttons."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:802
+#: includes/admin/settings/config-settings.php:863
 msgid "Pinterest Image Source"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:803
+#: includes/admin/settings/config-settings.php:864
 msgid "Choose image source to use for Pinterest sharing."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:807
+#: includes/admin/settings/config-settings.php:868
 msgid "Image under the button"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:808, includes/admin/settings/config-settings.php:824
+#: includes/admin/settings/config-settings.php:869, includes/admin/settings/config-settings.php:885
 msgid "Custom from post/page settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:818
+#: includes/admin/settings/config-settings.php:879
 msgid "Pinterest Description Source"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:819
+#: includes/admin/settings/config-settings.php:880
 msgid "Choose description source to use for Pinterest sharing."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:823
+#: includes/admin/settings/config-settings.php:884
 msgid "Image description set in Media Library"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:868
+#: includes/admin/settings/config-settings.php:929
 msgid "Social Followers"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:877
+#: includes/admin/settings/config-settings.php:938
 msgid "Setup and reorder social networks that you want to use in shortcodes and widgets. Drag networks to change their order."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:889
+#: includes/admin/settings/config-settings.php:950
 msgid "Follow us on Facebook"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:897
+#: includes/admin/settings/config-settings.php:958
 msgid "Follow us on Twitter"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:905
+#: includes/admin/settings/config-settings.php:966
 msgid "Follow us on Pinterest"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:913
+#: includes/admin/settings/config-settings.php:974
 msgid "Follow us on Instagram"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:921
+#: includes/admin/settings/config-settings.php:982
 msgid "Follow us on Tumblr"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:929
+#: includes/admin/settings/config-settings.php:990
 msgid "Followers count is updated once daily."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:938
+#: includes/admin/settings/config-settings.php:999
 msgid "Default Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:940
+#: includes/admin/settings/config-settings.php:1001
 msgid "Default settings for the Social Follow element."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1021
+#: includes/admin/settings/config-settings.php:1082
 msgid "Widget"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1029
+#: includes/admin/settings/config-settings.php:1090
 msgid "Default settings for the Click To Tweet element."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1035
+#: includes/admin/settings/config-settings.php:1096
 msgid "Twitter username from Social Identity tab will be appended to the end of the Tweet with the text “via @username”."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1041
+#: includes/admin/settings/config-settings.php:1102
 msgid "Include page link"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1042
+#: includes/admin/settings/config-settings.php:1103
 msgid "Page link where the Click to Tweet is located will be appended to the Tweet."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1048
+#: includes/admin/settings/config-settings.php:1109
 msgid "Related Accounts"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1049
+#: includes/admin/settings/config-settings.php:1110
 msgid "Suggest up to two Twitter @usernames related to the Tweet. Twitter may suggest these accounts to follow after the user posts their Tweet."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1055
+#: includes/admin/settings/config-settings.php:1116
 msgid "Hide On Mobile"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1061
+#: includes/admin/settings/config-settings.php:1122
 msgid "Default Style"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1062
+#: includes/admin/settings/config-settings.php:1123
 msgid "Set default style for Click to Tweet. You can also choose individual style per shortcode / block."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1079
+#: includes/admin/settings/config-settings.php:1140
 msgid "If enabled, adds Twitter Cards and Open Graph meta tags for more effective and efficient social sharing, search results and better SEO."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1087, includes/admin/settings/config-settings.php:1094, pro/includes/share/class-social-share-pro.php:2155
+#: includes/admin/settings/config-settings.php:1142
+msgid "Control how your posts look when shared on social media. Specify custom images, titles and descriptions."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:1149, includes/admin/settings/config-settings.php:1156, pro/includes/share/class-social-share-pro.php:2227, pro/includes/share/class-social-share-pro.php:2243
 msgid "Social Identity"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1095
+#: includes/admin/settings/config-settings.php:1157
 msgid "Enter your Twitter info here."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1099, pro/includes/admin/class-user-profile.php:38
+#: includes/admin/settings/config-settings.php:1161, pro/includes/admin/class-user-profile.php:38
 msgid "Twitter Username"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1100
+#: includes/admin/settings/config-settings.php:1162
 msgid "Enter your Twitter @username. This is used for Twitter share functionality (via @username)."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1110, includes/admin/settings/config-settings.php:1144, includes/admin/settings/config-settings.php:1150, includes/admin/settings/config-settings.php:1176
+#: includes/admin/settings/config-settings.php:1172, includes/admin/settings/config-settings.php:1206, includes/admin/settings/config-settings.php:1212, includes/admin/settings/config-settings.php:1238
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1116
+#: includes/admin/settings/config-settings.php:1178
 msgid "Analytics Tracking"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1117
+#: includes/admin/settings/config-settings.php:1179
 msgid "Connect social share buttons with Google Analytics to obtain additional insights on how users interact with your website."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1119, includes/admin/settings/config-settings.php:1126, includes/admin/settings/config-settings.php:1136
+#: includes/admin/settings/config-settings.php:1181, includes/admin/settings/config-settings.php:1188, includes/admin/settings/config-settings.php:1198
 msgid "Advanced Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1124
+#: includes/admin/settings/config-settings.php:1186
 msgid "Share Count Recovery"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1125
+#: includes/admin/settings/config-settings.php:1187
 msgid "Recover your social share count after changing link structure or switching to SSL."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1133
+#: includes/admin/settings/config-settings.php:1195
 msgid "Link Shortening"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1134
+#: includes/admin/settings/config-settings.php:1196
 msgid "Automatically shorten all links on share buttons. "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1142
+#: includes/admin/settings/config-settings.php:1204
 msgid "Plugin Migration"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1143
+#: includes/admin/settings/config-settings.php:1205
 msgid "Import settings from other social plugins. "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1149
+#: includes/admin/settings/config-settings.php:1211
 msgid "Plugin Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1154
+#: includes/admin/settings/config-settings.php:1216
 msgid "Hide plugin announcements and update details."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1160
+#: includes/admin/settings/config-settings.php:1222
 msgid "Remove Social Snap related data on plugin deletion"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1166
+#: includes/admin/settings/config-settings.php:1228
 msgid "Warning: "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1167
+#: includes/admin/settings/config-settings.php:1229
 msgid "This will remove all stored data."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1175
+#: includes/admin/settings/config-settings.php:1237
 msgid "GDPR Compliance"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1180
+#: includes/admin/settings/config-settings.php:1242
 msgid "Disable User Cookies"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1181
+#: includes/admin/settings/config-settings.php:1243
 msgid "Check this to disable user cookies. This will cause innacurate view counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1187
+#: includes/admin/settings/config-settings.php:1249
 msgid "Disable User Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1188
+#: includes/admin/settings/config-settings.php:1250
 msgid "Check this to disable storing the user IP address. This will cause innacurate click share counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1199
+#: includes/admin/settings/config-settings.php:1261
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1204, includes/admin/settings/fields/field_export.php:46
+#: includes/admin/settings/config-settings.php:1266, includes/admin/settings/fields/field_export.php:46
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1216
+#: includes/admin/settings/config-settings.php:1278
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1217
+#: includes/admin/settings/config-settings.php:1279
 msgid "Reset Social Snap settings to default values."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1223
+#: includes/admin/settings/config-settings.php:1285
 msgid "The export contains plugin settings only."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1232
-msgid "Enable visitors to log in via Social Networks. "
+#: includes/admin/settings/config-settings.php:1294
+msgid "Allow your visitors to log in using their favorite social accounts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1239
+#: includes/admin/settings/config-settings.php:1301
 msgid "Install Social Login from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1247, includes/admin/settings/config-settings.php:1262
-msgid "Bring more traffic to your old posts by sharing on your social networks automatically."
+#: includes/admin/settings/config-settings.php:1309
+msgid "Revive your old posts by automatically sharing them on Twitter and LinkedIn."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1254
+#: includes/admin/settings/config-settings.php:1316
 msgid "Install Boost Old Posts from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1261
+#: includes/admin/settings/config-settings.php:1323
 msgid "Social Auto-Poster"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1269
+#: includes/admin/settings/config-settings.php:1324
+msgid "Automatically share your new posts to Twitter and LinkedIn."
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:1331
 msgid "Install Social Auto-Poster from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1280
+#: includes/admin/settings/config-settings.php:1342
 msgid "Get access to 40+ networks, automatic counters and more awesome features."
 msgstr ""
 
@@ -2344,189 +2408,205 @@ msgstr ""
 msgid "Add specific URL for this post to use in the Share Count Recovery process. If left empty, options from Social Snap Settings will be used."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:207
+#: pro/includes/share/class-social-share-pro.php:211
 msgid "Like"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1004
+#: pro/includes/share/class-social-share-pro.php:1027
 msgid "view"
 msgid_plural "views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pro/includes/share/class-social-share-pro.php:1432
+#: pro/includes/share/class-social-share-pro.php:1488
 msgid "[Social Snap] Pin Description"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1439
+#: pro/includes/share/class-social-share-pro.php:1495
 msgid "[Social Snap] Hide Pin Button"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1477
+#: pro/includes/share/class-social-share-pro.php:1537
 msgid "Follow our %1$sstep-by-step tutorial%2$s on how to set up Twitter Share Provider."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1484, pro/includes/share/class-social-share-pro.php:1529, pro/includes/share/class-social-share-pro.php:1574, pro/includes/share/class-social-share-pro.php:2095
+#: pro/includes/share/class-social-share-pro.php:1548, pro/includes/share/class-social-share-pro.php:1593, pro/includes/share/class-social-share-pro.php:1638, pro/includes/share/class-social-share-pro.php:2167
 msgid "Background Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1495, pro/includes/share/class-social-share-pro.php:1540, pro/includes/share/class-social-share-pro.php:1585, pro/includes/share/class-social-share-pro.php:1860, pro/includes/share/class-social-share-pro.php:2106
+#: pro/includes/share/class-social-share-pro.php:1559, pro/includes/share/class-social-share-pro.php:1604, pro/includes/share/class-social-share-pro.php:1649, pro/includes/share/class-social-share-pro.php:1932, pro/includes/share/class-social-share-pro.php:2178
 msgid "Icon Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1506, pro/includes/share/class-social-share-pro.php:1551, pro/includes/share/class-social-share-pro.php:1596, pro/includes/share/class-social-share-pro.php:2117
+#: pro/includes/share/class-social-share-pro.php:1570, pro/includes/share/class-social-share-pro.php:1615, pro/includes/share/class-social-share-pro.php:1660, pro/includes/share/class-social-share-pro.php:2189
 msgid "Background Hover Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1517, pro/includes/share/class-social-share-pro.php:1562, pro/includes/share/class-social-share-pro.php:1607, pro/includes/share/class-social-share-pro.php:1880, pro/includes/share/class-social-share-pro.php:2128
+#: pro/includes/share/class-social-share-pro.php:1581, pro/includes/share/class-social-share-pro.php:1626, pro/includes/share/class-social-share-pro.php:1671, pro/includes/share/class-social-share-pro.php:1952, pro/includes/share/class-social-share-pro.php:2200
 msgid "Icon Hover Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1625
+#: pro/includes/share/class-social-share-pro.php:1689
 msgid "Enable Hub"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1706, pro/includes/share/class-social-share-pro.php:2013
+#: pro/includes/share/class-social-share-pro.php:1770, pro/includes/share/class-social-share-pro.php:2085
 msgid "All Networks Buttons"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1808
+#: pro/includes/share/class-social-share-pro.php:1872
 msgid "Do not show Share Hub on mobile devices."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1819
+#: pro/includes/share/class-social-share-pro.php:1883
 msgid "Set text color of total counters to light. Use this option if your website has a dark background."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1828
+#: pro/includes/share/class-social-share-pro.php:1892
 msgid "Hub Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1834
+#: pro/includes/share/class-social-share-pro.php:1902
 msgid "Hub Icon Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1850
+#: pro/includes/share/class-social-share-pro.php:1922
 msgid "Icon Background Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1870
+#: pro/includes/share/class-social-share-pro.php:1942
 msgid "Icon Background Hover Color"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1900
+#: pro/includes/share/class-social-share-pro.php:1972
 msgid "Enable Sticky Bar"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1910
+#: pro/includes/share/class-social-share-pro.php:1982
 msgid "Top"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1911
+#: pro/includes/share/class-social-share-pro.php:1983
 msgid "Bottom"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1922
+#: pro/includes/share/class-social-share-pro.php:1994
 msgid "Show After Scrolling (in px)"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1925
+#: pro/includes/share/class-social-share-pro.php:1997
 msgid "Show sticky bar after scrolling. Leave 0 to show always."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:1987
+#: pro/includes/share/class-social-share-pro.php:2059
 msgid "Same as Inline Buttons"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2026
+#: pro/includes/share/class-social-share-pro.php:2098
 msgid "Display view count of the current post/page."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2072
+#: pro/includes/share/class-social-share-pro.php:2144
 msgid "Visible on Mobile Only"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2073
+#: pro/includes/share/class-social-share-pro.php:2145
 msgid "Visible on Desktop Only"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2097
+#: pro/includes/share/class-social-share-pro.php:2169
 msgid "Choose share button background color."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2108
+#: pro/includes/share/class-social-share-pro.php:2180
 msgid "Choose share button icon color."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2119
+#: pro/includes/share/class-social-share-pro.php:2191
 msgid "Choose share button hover background color."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2130
+#: pro/includes/share/class-social-share-pro.php:2202
 msgid "Choose share button icon hover color."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2139
+#: pro/includes/share/class-social-share-pro.php:2211
 msgid "Sync with Inline Buttons?"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2141
+#: pro/includes/share/class-social-share-pro.php:2213
 msgid "If enabled, the bottom bar will be aligned to the inline buttons in your content. It will also be hidden if inline buttons are visible."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2154
+#: pro/includes/share/class-social-share-pro.php:2226
 msgid "Pinterest"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2156
+#: pro/includes/share/class-social-share-pro.php:2228
 msgid "Enter your Pinterest info here."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2160
+#: pro/includes/share/class-social-share-pro.php:2232
 msgid "Pinterest Username"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2161
+#: pro/includes/share/class-social-share-pro.php:2233
 msgid "Enter your Pinterest @username. This adds “via @username” to share description when someone pins one of your posts/pages."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2186
+#: pro/includes/share/class-social-share-pro.php:2244
+msgid "Enter your Facebook info here."
+msgstr ""
+
+#: pro/includes/share/class-social-share-pro.php:2248
+msgid "Facebook App ID"
+msgstr ""
+
+#: pro/includes/share/class-social-share-pro.php:2249
+msgid "This is required for Facebook Messenger share URL to work on desktop devices."
+msgstr ""
+
+#: pro/includes/share/class-social-share-pro.php:2256
+msgid "Add the following link to your OAuth redirect URIs in your Facebook app's settings in the Products > Facebook Login config: %s"
+msgstr ""
+
+#: pro/includes/share/class-social-share-pro.php:2280
 msgid "Choose total shares style."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2244, pro/includes/share/class-social-share-pro.php:2310
+#: pro/includes/share/class-social-share-pro.php:2338, pro/includes/share/class-social-share-pro.php:2404
 msgid "Custom Share Target URL"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2248, pro/includes/share/class-social-share-pro.php:2313
+#: pro/includes/share/class-social-share-pro.php:2342, pro/includes/share/class-social-share-pro.php:2407
 msgid "Enter URL of the page to be shared. This must be a valid page URL on this site. Leave empty to use current page."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2273
+#: pro/includes/share/class-social-share-pro.php:2367
 msgid "Custom Tweet"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2276
+#: pro/includes/share/class-social-share-pro.php:2370
 msgid "Tweet to be shared when user clicks the Twitter share button. Leave empty to auto-generate the content based on your settings."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2287
+#: pro/includes/share/class-social-share-pro.php:2381
 msgid "Pinterest Image"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2289
+#: pro/includes/share/class-social-share-pro.php:2383
 msgid "Upload an image which will be displayed when this post is shared on Pinterest."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2290
+#: pro/includes/share/class-social-share-pro.php:2384
 msgid "Recommended image dimension is 800px by 1200px."
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2299
+#: pro/includes/share/class-social-share-pro.php:2393
 msgid "Pinterest Description"
 msgstr ""
 
-#: pro/includes/share/class-social-share-pro.php:2301
+#: pro/includes/share/class-social-share-pro.php:2395
 msgid "Content to be shared when user clicks the Pinterest share button. Leave empty to use the title of the post."
 msgstr ""
 
@@ -2672,7 +2752,7 @@ msgstr ""
 msgid "Select color"
 msgstr ""
 
-#: includes/admin/settings/fields/field_dropdown.php:81
+#: includes/admin/settings/fields/field_dropdown.php:82
 msgid "Select Option"
 msgstr ""
 
@@ -2765,7 +2845,7 @@ msgid "Add Networks"
 msgstr ""
 
 #: includes/admin/settings/fields/field_social_share_networks.php:67
-msgid "Unlock 30+ share networks, share counters for all networks, URL shortening and more awesome features!"
+msgid "Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!"
 msgstr ""
 
 #: includes/admin/settings/fields/field_social_share_networks.php:68

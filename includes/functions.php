@@ -74,6 +74,7 @@ function socialsnap_enqueue_assets() {
 		'on_media_width'	=> socialsnap_settings( 'ss_ss_on_media_minwidth' ),
 		'on_media_height'	=> socialsnap_settings( 'ss_ss_on_media_minheight' ),
 		'nonce'				=> wp_create_nonce( 'socialsnap-nonce' ),
+		'post_id'           => socialsnap_get_current_post_id(),
 	);
 
 	$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
@@ -145,7 +146,7 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 		$args['title'] = apply_filters( 'socialsnap_social_share_title', $args['title'], $network, $args['post_id'], $args['location'] );
 	}
 	
-	$encoded_title 		= rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
+	$encoded_title = rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
 
 	$url = '#';
 
@@ -173,14 +174,6 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 				't' 	=> $encoded_title,
 				'u' 	=> $encoded_permalink,
 			), 'https://www.facebook.com/sharer.php' );
-			break;
-
-		case 'googleplus' : 
-		case 'google' : 
-			$url = add_query_arg( array(
-				't' 	=> $encoded_title,
-				'url' 	=> $encoded_permalink,
-			), 'https://plus.google.com/share' );
 			break;
 
 		case 'linkedin' :
@@ -443,7 +436,6 @@ function socialsnap_get_social_share_networks() {
 	$networks = array(
 		'facebook'		=> 'Facebook',
 		'twitter'		=> 'Twitter',
-		'googleplus'	=> 'Google+',
 		'linkedin'		=> 'LinkedIn',
 		'mix'			=> 'Mix',
 		'envelope'		=> 'Email',
@@ -486,7 +478,6 @@ function socialsnap_get_network_color( $network ) {
 		'facebook'		=> '#3b5998',
 		'twitter'		=> '#1da1f2',
 		'ctt'			=> '#1da1f2',
-		'googleplus'	=> '#ea4335',
 		'google' 		=> '#ea4335',
 		'envelope'		=> '#323b43',
 		'pinterest' 	=> '#bd081c',
@@ -517,19 +508,13 @@ function socialsnap_get_network_name( $network ) {
 		socialsnap_get_social_share_networks(),
 		socialsnap_get_social_follow_networks()
 	);
-	
-	$networks = array_merge( 
-		$networks, 
-		array( 
-			'google'	=> 'Google',
-		) 
-	);
 
 	$networks = array_merge( 
 		$networks, 
-		array( 
-			'other' => __( 'Other', 'socialsnap' ),
-			'ctt'	=> __( 'Click to Tweet', 'socialsnap' )
+		array(
+			'google' => 'Google',
+			'other'  => __( 'Other', 'socialsnap' ),
+			'ctt'	 => __( 'Click to Tweet', 'socialsnap' )
 		) 
 	);
 
@@ -561,9 +546,7 @@ function socialsnap_get_mobile_only_social_share_networks() {
  */
 function socialsnap_get_social_share_networks_with_api() {
 
-	$networks = array(
-		'facebook',
-	);
+	$networks = array();
 
 	return apply_filters( 'socialsnap_social_share_networks_with_api', $networks );
 }
@@ -757,7 +740,7 @@ function socialsnap_get_excerpt( $post_id = '' ) {
 
 	$words	 = preg_split( "/[\n\r\t ]+/", $excerpt, $excerpt_length + 1, PREG_SPLIT_NO_EMPTY );
 
-	if ( count( $words ) > $excerpt_length ) {
+	if ( is_array( $words ) && count( $words ) > $excerpt_length ) {
 		array_pop( $words );
 		$excerpt = implode( ' ', $words );
 	}
@@ -984,9 +967,18 @@ function socialsnap_is_gutenberg( $post_id = null ) {
  *
  * @since 1.0.0
  */
-function socialsnap_settings_upgrade_button() { ?>
+function socialsnap_settings_upgrade_button( $title = '' ) {
 
-	<a href="<?php echo socialsnap_upgrade_link(); ?>" class="ss-settings-upgrade-feature" target="_blank">
+	$class = 'ss-settings-upgrade-feature';
+	$atts  = '';
+
+	if ( ! empty( $title ) ) {
+		echo '<i class="ss-tooltip ss-question-mark" data-title="' . esc_attr( $title ) . '"></i>';
+	}
+
+	?>
+
+	<a href="<?php echo socialsnap_upgrade_link(); ?>" class="<?php echo esc_attr( $class ); ?>" target="_blank"<?php echo $atts; ?>>
 		<?php _e( 'Upgrade', 'socialsnap' ); ?>	
 	</a>
 
@@ -1021,7 +1013,7 @@ function socialsnap_settings_require_upgrade( $settings ) {
  */
 function socialsnap_signature() { 
 
-	$output = '<div class="ss-powered-by">Powered by <a href="https://socialsnap.com/?utm_source=WordPress&utm_medium=link&utm_campaign=inthewild" target="_blank" rel="nofollow"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
+	$output = '<div class="ss-powered-by">Powered by <a href="https://socialsnap.com/?utm_source=WordPress&utm_medium=link&utm_campaign=inthewild" target="_blank" rel="nofollow noopener"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
 
 	echo apply_filters( 'socialsnap_signature', $output );
 }
@@ -1306,22 +1298,31 @@ function socialsnap_is_amp_page() {
  */
 function socialsnap_get_attachment_id_by_url( $url ) {
 
-    $post_id = attachment_url_to_postid( $url );
+	$cache_key = 'socialsnap_attachment_id_' . md5( $url );
 
-    if ( ! $post_id ) {
+	$post_id = get_transient( $cache_key, 'socialsnap_attachment_id_by_url' );
 
-        $dir  = wp_upload_dir();
-        $path = $url;
+	if ( false === $post_id ) {
 
-        if ( 0 === strpos( $path, $dir['baseurl'] . '/' ) ) {
-            $path = substr( $path, strlen( $dir['baseurl'] . '/' ) );
-        }
+	    $post_id = attachment_url_to_postid( $url );
 
-        if ( preg_match( '/^(.*)(\-\d*x\d*)(\.\w{1,})/i', $path, $matches ) ) {
-            $url = $dir['baseurl'] . '/' . $matches[1] . $matches[3];
-            $post_id = attachment_url_to_postid( $url );
-        }
-    }
+	    if ( ! $post_id ) {
+
+	        $dir  = wp_upload_dir();
+	        $path = $url;
+
+	        if ( 0 === strpos( $path, $dir['baseurl'] . '/' ) ) {
+	            $path = substr( $path, strlen( $dir['baseurl'] . '/' ) );
+	        }
+
+	        if ( preg_match( '/^(.*)(\-\d*x\d*)(\.\w{1,})/i', $path, $matches ) ) {
+	            $url = $dir['baseurl'] . '/' . $matches[1] . $matches[3];
+	            $post_id = attachment_url_to_postid( $url );
+	        }
+	    }
+
+	    set_transient( $cache_key, intval( $post_id ), 'socialsnap_attachment_id_by_url', 12 * HOUR_IN_SECONDS );
+	}
 
     return (int) $post_id;
 }

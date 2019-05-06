@@ -37,6 +37,11 @@ class SocialSnap_Rating {
 			return;
 		}
 
+		// User disabled these notices.
+		if ( socialsnap_settings( 'ss_remove_notices' ) ) {
+			return;
+		}
+
 		// Verify that we can do a check for reviews.
 		$rating = get_option( 'socialsnap_rating' );
 		$time   = time();

@@ -89,10 +89,6 @@ class SocialSnap_FSB_Compatibility {
 			foreach ( $fsb_options['services'] as $network => $network_settings ) {
 				if ( $network_settings['on'] ) {
 
-					if ( 'google' == $network ) {
-						$network = 'googleplus';
-					}
-
 					$default[ $network ] = array( 
 						'text' 					=> socialsnap_get_network_name( $network ),
 						'desktop_visibility' 	=> 'on',

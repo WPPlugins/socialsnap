@@ -36,27 +36,77 @@ $config = array(
 								),
 							),
 					),
-					'ss_ss_cache_expiration' => array(
-						'id'			=> 'ss_ss_cache_expiration',
-						'name'			=> esc_html__( 'Share count update frequency:', 'socialsnap' ),
-						'type'			=> 'text',
-						'value_type'	=> 'number',
-						'min'			=> '1',
-						'desc'			=> __( 'Set how often to update share counts from networks that support APIs (in hours). 0 = 15min', 'socialsnap' ),
-						'default'		=> '1',
-					),
+					// 'ss_ss_cache_expiration' => array(
+					// 	'id'			=> 'ss_ss_cache_expiration',
+					// 	'name'			=> esc_html__( 'Share count update frequency:', 'socialsnap' ),
+					// 	'type'			=> 'text',
+					// 	'value_type'	=> 'number',
+					// 	'min'			=> '1',
+					// 	'desc'			=> __( 'Set how often to update share counts from networks that support APIs (in hours). 0 = 15min', 'socialsnap' ),
+					// 	'default'		=> '1',
+					// ),
 					'ss_ss_force_refresh_cache' => array(	
-						'id'      => 'ss_ss_force_refresh_cache',
-						'text'    => __( 'Force Refresh Now', 'socialsnap' ),
-						'type'    => 'button',
-						'action'  => 'socialsnap_ss_cache_refresh',
+						'id'     => 'ss_ss_force_refresh_cache',
+						'name'   => esc_html__( 'Share Count Cache', 'socialsnap' ),
+						'text'   => __( 'Force Refresh Now', 'socialsnap' ),
+						'type'   => 'button',
+						'action' => 'socialsnap_ss_cache_refresh',
 					),
-					'ss_ss_share_click_tracking' => array(
-						'id'			=> 'ss_ss_share_click_tracking',
-						'name'			=> esc_html__( 'Track share clicks to get share counts for networks without APIs?', 'socialsnap' ),
-						'type'			=> 'toggle',
-						'pro'			=> true,
-						'default'		=> true,
+					'ss_ss_facebook_count_provider' => array(
+						'id'			=> 'ss_ss_facebook_count_provider',
+						'name'			=> esc_html__( 'Facebook Share Count Provider:', 'socialsnap' ),
+						'desc'			=> esc_html__( 'Choose a method to retrieve Facebook share counts.', 'socialsnap' ),
+						'type'			=> 'dropdown',
+						'options'		=> array(
+							'authorize'	     => __( 'Social Snap App', 'socialsnap' ),
+							'token'          => __( 'Facebook Graph API', 'socialsnap' ),
+							'sharedcount'    => __( 'SharedCount.com', 'socialsnap' ),
+						),
+						'default'		=> 'authorize',
+					),
+					'ss_ss_facebook_authorize_app' => array(	
+						'id'     => 'ss_ss_facebook_authorize_app',
+						'name'   => '',
+						'text'   => __( 'Authorize Social Snap', 'socialsnap' ),
+						'type'   => 'button',
+						'href'   => add_query_arg( 
+							array(
+								'network'		=> 'facebook_shares',
+								'client_url'	=> rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settingss#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) )
+							), 'https://socialsnap.com/wp-json/api/v1/authorize' 
+						),
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_facebook_count_provider',
+							'value'		=> 'authorize',
+						),
+					),
+					'ss_ss_facebook_shared_count_api' => array(
+						'id'			=> 'ss_ss_facebook_shared_count_api',
+						'name'			=> esc_html__( 'SharedCount.com API Key', 'socialsnap' ),
+						'type'			=> 'text',
+						'placeholder' 	=> esc_html__( 'API Key goes here...', 'socialsnap' ),
+						'default'		=> '',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_facebook_count_provider',
+							'value'		=> 'sharedcount',
+						),
+					), 
+					'ss_ss_facebook_access_token' => array(
+						'id'			=> 'ss_ss_facebook_access_token',
+						'name'			=> esc_html__( 'Facebook Access Token', 'socialsnap' ),
+						'type'			=> 'text',
+						'placeholder' 	=> esc_html__( 'Access Token goes here...', 'socialsnap' ),
+						'default'		=> '',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_facebook_count_provider',
+							'value'		=> 'token',
+						),
+					),
+					'ss_ss_fb_setup_note' => array (
+						'id'			=> 'ss_ss_fb_setup_note',
+						'name'			=> esc_html__( 'Note:', 'socialsnap' ),
+						'desc'			=> sprintf( __( 'Follow our %1$sstep-by-step tutorial%2$s on how to set up Facebook Share Provider.', 'socialsnap' ), '<a href="https://socialsnap.com/help/features/how-to-setup-facebook-share-provider/">', '</a>' ),
+						'type'			=> 'note',
 					),
 					'ss_ss_twitter_count_provider' => array(
 						'id'			=> 'ss_ss_twitter_count_provider',
@@ -69,6 +119,13 @@ $config = array(
 							'opensharecounts'	=> __( 'OpenShareCounts.com', 'socialsnap' ),
 						),
 						'default'		=> 'click_tracking',
+					),
+					'ss_ss_share_click_tracking' => array(
+						'id'			=> 'ss_ss_share_click_tracking',
+						'name'			=> esc_html__( 'Track share clicks to get share counts for networks without APIs?', 'socialsnap' ),
+						'type'			=> 'toggle',
+						'pro'			=> true,
+						'default'		=> true,
 					),
 				),
 			),
@@ -254,6 +311,10 @@ $config = array(
 						'pro'			=> true,
 						'desc'			=> __( 'Enter negative value to move up and positive value to move down. Values are treated as “px”.', 'socialsnap' ),
 						'default'		=> '0',
+						'dependency'	=> array(
+							'element'	=> 'ss_ss_sidebar_enabled',
+							'value'		=> 'true',
+						),
 					),
 					'ss_ss_sidebar_entrance_animation' => array(
 						'id'			=> 'ss_ss_sidebar_entrance_animation',
@@ -1078,6 +1139,7 @@ $config = array(
 		'name'		=> esc_html__( 'Social Meta', 'socialsnap' ),
 		'desc'		=> esc_html__( 'If enabled, adds Twitter Cards and Open Graph meta tags for more effective and efficient social sharing, search results and better SEO.', 'socialsnap' ),
 		'pro'		=> true,
+		'pro_info'  => esc_html__( 'Control how your posts look when shared on social media. Specify custom images, titles and descriptions.', 'socialsnap' ),
 		'icon'		=> 'ss-api',
 		'fields' 	=> array(
 		),
@@ -1229,7 +1291,7 @@ $config = array(
 		'id'		=> 'ss_social_login',
 		'name'		=> esc_html__( 'Social Login', 'socialsnap' ),
 		'type'		=> 'subgroup',
-		'desc'			=> __( 'Enable visitors to log in via Social Networks. ', 'socialsnap' ),
+		'desc'		=> __( 'Allow your visitors to log in using their favorite social accounts.', 'socialsnap' ),
 		'pro'		=> true,
 		'icon'		=> 'ss-login',
 		'fields' 	=> array(
@@ -1244,7 +1306,7 @@ $config = array(
 	'ss_boost_old_posts' => array(
 		'id'		=> 'ss_boost_old_posts',
 		'name'		=> esc_html__( 'Boost Old Posts', 'socialsnap' ),
-		'desc'		=> __( 'Bring more traffic to your old posts by sharing on your social networks automatically.', 'socialsnap' ),
+		'desc'		=> __( 'Revive your old posts by automatically sharing them on Twitter and LinkedIn.', 'socialsnap' ),
 		'icon'		=> 'ss-analytics',
 		'pro'		=> true,
 		'fields' 	=> array(
@@ -1259,7 +1321,7 @@ $config = array(
 	'ss_social_auto_poster' => array(
 		'id'		=> 'ss_social_auto_poster',
 		'name'		=> esc_html__( 'Social Auto-Poster', 'socialsnap' ),
-		'desc'		=> __( 'Bring more traffic to your old posts by sharing on your social networks automatically.', 'socialsnap' ),
+		'desc'		=> __( 'Automatically share your new posts to Twitter and LinkedIn.', 'socialsnap' ),
 		'icon'		=> 'ss-plus',
 		'pro'		=> true,
 		'fields' 	=> array(

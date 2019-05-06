@@ -7,7 +7,7 @@ $ss_social_share = array(
 		'ss_ss_networks' => array(
 			'id'			=> 'ss_ss_networks',
 			'name'			=> esc_html__( 'Social Networks', 'socialsnap' ),
-			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use selected networks from settings panel. Find the list of all networks <a href="https://socialsnap.com/help/features/available-social-networks/" target="_blank">here</a>.<br/><br/><em>Example: facebook;twitter;googleplus</em>.', 'socialsnap' ),
+			'desc'			=> __( 'Semicolon separated list of networks. Leave empty to use selected networks from settings panel. Find the list of all networks <a href="https://socialsnap.com/help/features/available-social-networks/" target="_blank">here</a>.<br/><br/><em>Example: facebook;twitter;linkedin</em>.', 'socialsnap' ),
 			'type'			=> 'editor_text',
 			'default'		=> '',
 		),

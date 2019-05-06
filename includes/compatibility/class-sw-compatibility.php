@@ -135,9 +135,7 @@ class SocialSnap_SW_Compatibility {
 
 			foreach ( $sw_settings['order_of_icons'] as $network ) {
 				
-				if ( 'google_plus' === $network ) {
-					$network = 'googleplus';
-				} elseif ( 'email' === $network ) {
+				if ( 'email' === $network ) {
 					$network = 'envelope';
 				}
 
@@ -479,7 +477,6 @@ class SocialSnap_SW_Compatibility {
 			$swp_networks = array_keys( $swp_social_networks );
 		} else {
 			$swp_networks = array(
-				'google_plus',
 				'facebook',
 				'twitter',
 				'linkedin',
@@ -500,9 +497,7 @@ class SocialSnap_SW_Compatibility {
 		if ( ! empty( $swp_networks ) ) {			
 			foreach ( $swp_networks as $network ) {
 
-				if ( 'google_plus' === $network ) {
-					$network = 'googleplus';
-				} elseif ( 'email' === $network ) {
+				if ( 'email' === $network ) {
 					$network = 'envelope';
 				}
 

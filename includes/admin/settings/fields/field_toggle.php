@@ -20,6 +20,7 @@ class SocialSnap_Field_toggle {
 		$this->name 		= $value['name'];
 		$this->id 			= $value['id'];
 		$this->pro 			= isset( $value['pro'] )		? $value['pro']			: false;
+		$this->pro_info		= isset( $value['pro_info'] )	? $value['pro_info']	: false;
 		$this->default 		= isset( $value['default'] ) 	? $value['default'] 	: '';
 		$this->value 		= isset( $value['value'] ) 		? $value['value'] 		: '';
 		$this->description 	= isset( $value['desc'] ) 		? $value['desc'] 		: '';
@@ -52,7 +53,7 @@ class SocialSnap_Field_toggle {
 				<?php } ?>	
 
 				<?php if ( ! $is_pro ) { 
-					socialsnap_settings_upgrade_button();
+					socialsnap_settings_upgrade_button( $this->pro_info );
 				} ?>
 			</div>
 

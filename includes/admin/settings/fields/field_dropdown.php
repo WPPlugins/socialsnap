@@ -25,6 +25,7 @@ class SocialSnap_Field_dropdown {
 		$this->options 	 	= isset( $value['options'] ) 	 ? $value['options'] : '';
 		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] : '';
 		$this->pro 			= isset( $value['pro'] )		 ? $value['pro']		: false;
+		$this->pro_info 	= isset( $value['pro_info'] )	 ? $value['pro_info']	: '';
 		$this->multiselect 	= isset( $value['multiselect'] ) ? $value['multiselect']: false;
 		$this->source 		= isset( $value['source'] )		 ? $value['source']		: '';
 	}
@@ -56,7 +57,7 @@ class SocialSnap_Field_dropdown {
 				<?php } ?>	
 
 				<?php if ( ! $is_pro ) { 
-					socialsnap_settings_upgrade_button();
+					socialsnap_settings_upgrade_button( $this->pro_info );
 				} ?>
 			</div>
 

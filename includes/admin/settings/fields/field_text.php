@@ -27,6 +27,7 @@ class SocialSnap_Field_text {
 		$this->placeholder 	= isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
 		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] : '';
 		$this->pro 			= isset( $value['pro'] )		 ? $value['pro']		: false;
+		$this->pro_info		= isset( $value['pro_info'] )	 ? $value['pro_info']	: '';
 		$this->min 			= isset( $value['min'] )		 ? intval( $value['min'] )	: 0;
 	}
 
@@ -61,7 +62,7 @@ class SocialSnap_Field_text {
 				<?php } ?>	
 
 				<?php if ( ! $is_pro ) { 
-					socialsnap_settings_upgrade_button();
+					socialsnap_settings_upgrade_button( $this->pro_info );
 				} ?>
 			</div>
 						

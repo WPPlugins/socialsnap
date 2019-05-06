@@ -568,7 +568,17 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 										<?php echo $sub_settings['name']; ?>
 									</span>
 									
-									<?php socialsnap_settings_upgrade_button(); ?>
+									<?php
+									$upgrade = '';
+												
+									if ( isset( $field['pro_info'] ) ) {
+										$upgrade = $field['pro_info'];
+									} elseif ( isset( $field['desc'] ) ) {
+										$upgrade = $field['desc'];
+									}
+									
+									socialsnap_settings_upgrade_button( $upgrade );
+									?>
 								</span>
 							<?php } else { ?>
 								<a href="#<?php echo $sub_id; ?>">
@@ -650,8 +660,18 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 												<span>
 													<?php echo $field['name']; ?>
 												</span>
+
+												<?php
+												$upgrade = '';
 												
-												<?php socialsnap_settings_upgrade_button(); ?>
+												if ( isset( $field['pro_info'] ) ) {
+													$upgrade = $field['pro_info'];
+												} elseif ( isset( $field['desc'] ) ) {
+													$upgrade = $field['desc'];
+												}
+
+												socialsnap_settings_upgrade_button( $upgrade );
+												?>
 											</span>
 									<?php } else { ?>
 											<a href="#<?php echo $id; ?>">

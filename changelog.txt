@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 1.1.5 =
+- Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
+- Improved: Caching and performance enhancements.
+- Improved: CSS styling.
+- Fixed: Dismissed notices always visible.
+- Fixed: Share links appearing when disabled.
+- Removed: Google Plus share and follow network.
+
+= 1.1.4.1 =
+- Fixed: Facebook Share counts.
+
 = 1.1.4 =
 - Improved: Share counts caching.
 

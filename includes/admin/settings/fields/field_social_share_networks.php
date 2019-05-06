@@ -64,7 +64,7 @@ class SocialSnap_Field_social_share_networks {
 				<?php if ( ! socialsnap()->pro ) { ?>
 					<div class="ss-pro-notice">
 						<?php
-						_e( 'Unlock 30+ share networks, share counters for all networks, URL shortening and more awesome features!', 'socialsnap' ); ?> 
+						_e( 'Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!', 'socialsnap' ); ?> 
 						<a href="<?php echo socialsnap_upgrade_link(); ?>" target="_blank"><?php _e( 'Upgrade Now.', 'socialsnap' ); ?></a>
 					</div><!-- END .ss-pro-notice -->
 				<?php } ?>

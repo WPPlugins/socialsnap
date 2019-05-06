@@ -1,6 +1,6 @@
 === Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap ===
 Contributors: socialsnap
-Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, google, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
+Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
 Tested up to: 5.1.1
 Stable tag: trunk
@@ -8,7 +8,7 @@ Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The best social sharing plugin. Share buttons for Facebook, Twitter, Google+, LinkedIn and more. Click to Tweet and more.
+The best social sharing plugin. Share buttons for Facebook, Twitter, LinkedIn and more. Click to Tweet and more.
 
 == Description ==
 
@@ -27,7 +27,6 @@ Easily add beautiful and highly customizable **social share buttons**. Choose fr
 
 * Facebook Share Buttons
 * Twitter Share Buttons
-* Google+ Share Buttons
 * LinkedIn Share Buttons
 * Mix Share Buttons
 * Email - Makes it easy to share via Gmail, Yahoo or any other email app
@@ -173,7 +172,6 @@ You can choose from the most popular share buttons, including:
 
 * Facebook Share Buttons
 * Twitter Share Buttons
-* Google+ Share Buttons
 * LinkedIn Share Buttons
 * Email Share
 * Print Button
@@ -185,7 +183,7 @@ Unlock 30+ share buttons, share counters for all networks, URL shortening via Bi
 
 In Lite version share counter is available for Facebook.
 
-Unlock share counters for 30+ networks (including Twitter, LinkedIn and Google+) by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
+Unlock share counters for 30+ networks (including Twitter, LinkedIn) by <a href="https://socialsnap.com/?utm_source=wprepo&utm_medium=link&utm_campaign=liteversion" rel="friend" title="Click here to learn more about Social Snap!">upgrading today</a>.
 
 = What are the PRO features? How can I get them? =
 
@@ -217,7 +215,6 @@ You can get access to additional features, addons and premium support by <a href
 
 * Facebook Share
 * Twitter Share
-* Google+ Share
 * LinkedIn Share
 * Pinterest Share
 * Tumblr Share
@@ -258,6 +255,19 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+== Changelog ==
+
+= 1.1.5 =
+- Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
+- Improved: Caching and performance enhancements.
+- Improved: CSS styling.
+- Fixed: Dismissed notices always visible.
+- Fixed: Share links appearing when disabled.
+- Removed: Google Plus share and follow network.
+
+= 1.1.4.1 =
+- Fixed: Facebook Share counts.
 
 = 1.1.4 =
 - Improved: Share counts caching.

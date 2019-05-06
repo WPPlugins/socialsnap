@@ -28,10 +28,10 @@ class SocialSnap_Admin_Page {
 	public function __construct() {
 
 		// Load plugin assets
-		add_action( 'admin_enqueue_scripts', 	array( $this, 'load_assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
 
 		// Add filters for WordPress header and footer text
-		add_action( 'in_admin_header', 		 	array( $this, 'admin_header' ),  			 100 );
+		add_action( 'in_admin_header', array( $this, 'admin_header' ), 100 );
 	}
 
 	/**

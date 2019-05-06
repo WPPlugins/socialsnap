@@ -24,6 +24,7 @@ class SocialSnap_Field_button {
 		$this->href        = isset( $value['href'] ) ? $value['href'] : '#';
 		$this->text        = isset( $value['text'] ) ? $value['text'] : __( 'Button', 'socialsnap' );
 		$this->confirm     = isset( $value['confirm'] ) ? $value['confirm'] : '';
+		$this->dependency = isset( $value['dependency'] )  ? $value['dependency'] : '';
 	}
 
 	/**
@@ -35,7 +36,7 @@ class SocialSnap_Field_button {
 
 		ob_start(); 
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-button-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>">
+		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-button-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<?php if ( ! empty( $this->name ) || ! empty( $this->description ) ) { ?>
 				<div class="ss-field-title">
@@ -43,7 +44,7 @@ class SocialSnap_Field_button {
 
 					<?php if ( $this->description ) { ?>
 						<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
-					<?php } ?>	
+					<?php } ?>
 				</div>
 			<?php } ?>
 			
