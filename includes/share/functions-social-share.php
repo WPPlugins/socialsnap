@@ -277,10 +277,32 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
 				case 'facebook':
 					$response = json_decode( $response );
 
-					if ( isset( $response ) && isset( $response->engagement ) && isset( $response->engagement->share_count ) ) {
-						$result = intval( $response->engagement->share_count );
-					} elseif ( isset( $response ) && isset( $response->Facebook ) && isset( $response->Facebook->share_count ) ) {
-						$result = intval( $response->Facebook->share_count );
+					if ( isset( $response ) ) {
+						if ( isset( $response->engagement ) ) {
+
+							$engagement = $response->engagement;
+
+							if ( isset( $engagement->reaction_count ) ) {
+								$result += intval( $engagement->reaction_count );
+							}
+
+							if ( isset( $engagement->comment_count ) ) {
+								$result += intval( $engagement->comment_count );
+							}
+
+							if ( isset( $engagement->share_count ) ) {
+								$result += intval( $engagement->share_count );
+							}
+
+							if ( isset( $engagement->comment_plugin_count ) ) {
+								$result += intval( $engagement->comment_plugin_count );
+							}
+							
+						} elseif ( isset( $response->Facebook ) ) {
+							if ( isset( $response->Facebook->total_count ) ) {
+								$result = intval( $response->Facebook->total_count );
+							}
+						}
 					}
 
 					break;

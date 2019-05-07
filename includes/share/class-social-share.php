@@ -103,14 +103,28 @@ class SocialSnap_Social_Share {
 		// Facebook App authorized for share count.
 		if ( isset( $_GET['ss_network_authorized'], $_GET['access_token'], $_GET['expires_in'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) {
 
-			set_transient(
-				'ss_facebook_token',
-				array(
-					'access_token' => sanitize_text_field( $_GET['access_token'] ),
-					'expires_in'   => time() + intval( $_GET['expires_in'] )
-				),
-				intval( $_GET['expires_in'] ) + MONTH_IN_SECONDS
-			);
+			if ( 'never' !== $_GET['expires_in'] ) {
+				
+				set_transient(
+					'ss_facebook_token',
+					array(
+						'access_token' => sanitize_text_field( $_GET['access_token'] ),
+						'expires_in'   => time() + intval( $_GET['expires_in'] )
+					),
+					intval( $_GET['expires_in'] ) + MONTH_IN_SECONDS
+				);
+
+			} else {
+
+				set_transient(
+					'ss_facebook_token',
+					array(
+						'access_token' => sanitize_text_field( $_GET['access_token'] ),
+						'expires_in'   => 'never'
+					)
+				);
+			}
+			
 		}
 	}
 
@@ -1241,11 +1255,15 @@ class SocialSnap_Social_Share {
 				),
 			);
 
-			if ( time() < $facebook_token['expires_in'] ) {
-
+			if ( 'never' !== $facebook_token['expires_in'] && time() < intval( $facebook_token['expires_in'] ) ) {
 				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
 				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Expires on ', 'socialsnap' ) . date( 'F j, Y', $facebook_token['expires_in'] ) . '.';
 
+				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
+			} elseif ( 'never' === $facebook_token['expires_in'] ) {
+				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
+				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Never expires.', 'socialsnap' );
+				
 				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
 			}
 			

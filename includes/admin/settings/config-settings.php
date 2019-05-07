@@ -72,7 +72,7 @@ $config = array(
 						'href'   => add_query_arg( 
 							array(
 								'network'		=> 'facebook_shares',
-								'client_url'	=> rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settingss#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) )
+								'client_url'	=> rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) )
 							), 'https://socialsnap.com/wp-json/api/v1/authorize' 
 						),
 						'dependency'	=> array(

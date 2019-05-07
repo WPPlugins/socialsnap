@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.1.5.1 =
+- Improved: Facebook Share counts.
+
 = 1.1.5 =
 - Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
 - Improved: Caching and performance enhancements.

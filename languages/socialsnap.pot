@@ -133,7 +133,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: includes/functions.php:982
+#: includes/functions.php:984
 msgid "Upgrade"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 msgid "Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process."
 msgstr ""
 
-#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:462, includes/share/class-social-share.php:1191, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
+#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:462, includes/share/class-social-share.php:1205, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
 msgid "Error. Access denied."
 msgstr ""
 
@@ -693,50 +693,54 @@ msgstr[1] ""
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:308
+#: includes/share/class-social-share.php:322
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:308, includes/share/class-social-share.php:312
+#: includes/share/class-social-share.php:322, includes/share/class-social-share.php:326
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:351
+#: includes/share/class-social-share.php:365
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:351
+#: includes/share/class-social-share.php:365
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:590
+#: includes/share/class-social-share.php:604
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:663
+#: includes/share/class-social-share.php:677
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:885
+#: includes/share/class-social-share.php:899
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1234
+#: includes/share/class-social-share.php:1248
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1235
+#: includes/share/class-social-share.php:1249
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1246
+#: includes/share/class-social-share.php:1259, includes/share/class-social-share.php:1264
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1247
+#: includes/share/class-social-share.php:1260
 msgid "Expires on "
+msgstr ""
+
+#: includes/share/class-social-share.php:1265
+msgid "Never expires."
 msgstr ""
 
 #: pro/includes/class-analytics-tracking.php:43

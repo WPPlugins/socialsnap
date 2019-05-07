@@ -256,7 +256,8 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
-== Changelog ==
+= 1.1.5.1 =
+- Improved: Facebook Share counts.
 
 = 1.1.5 =
 - Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.

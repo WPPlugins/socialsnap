@@ -546,7 +546,9 @@ function socialsnap_get_mobile_only_social_share_networks() {
  */
 function socialsnap_get_social_share_networks_with_api() {
 
-	$networks = array();
+	$networks = array(
+		'facebook'
+	);
 
 	return apply_filters( 'socialsnap_social_share_networks_with_api', $networks );
 }
