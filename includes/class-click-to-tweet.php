@@ -127,6 +127,7 @@ class SocialSnap_Click_To_Tweet {
 
 		if ( '' !== $ctt['link'] && '0' !== $ctt['link'] && 'false' !== $ctt['link'] ) {
 			$ctt['link'] = socialsnap_get_shared_permalink( array( 'network' => 'twitter' ) );
+			$ctt['link'] = apply_filters( 'socialsnap_complete_shared_permalink', $ctt['link'], 'twitter' );
 		}
 
 		if ( '' === $ctt['via'] || '0' === $ctt['via'] || 'false' === $ctt['via'] ) {

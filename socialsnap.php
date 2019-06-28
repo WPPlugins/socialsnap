@@ -5,7 +5,7 @@
  * Description: Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap
  * Author:      Social Snap, LLC
  * Author URI:  https://socialsnap.com
- * Version:     1.1.5.1
+ * Version:     1.1.5.2
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.5.1';
+		public $version = '1.1.5.2';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.

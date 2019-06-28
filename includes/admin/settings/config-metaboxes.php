@@ -1,7 +1,7 @@
 <?php
 $config = array(
 	'ss-socialsnap-main' 	=> array(
-		'title' 		=> '<i class="dashicons dashicons-ssbrand"></i>' . esc_html__( 'Social Snap Options', 'socialsnap' ),
+		'title' 		=> esc_html__( 'Social Snap Options', 'socialsnap' ),
 		'id' 			=> 'ss-socialsnap-main',
 		'post_type' 	=> socialsnap_get_post_types_ids(),
 		'context' 		=> 'normal',

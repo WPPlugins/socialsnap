@@ -116,7 +116,7 @@ $config = array(
 						'type'			=> 'dropdown',
 						'options'		=> array(
 							'click_tracking'	=> __( 'Click Tracking', 'socialsnap' ),
-							'opensharecounts'	=> __( 'OpenShareCounts.com', 'socialsnap' ),
+							'opensharecounts'	=> __( 'OpenShareCount.com', 'socialsnap' ),
 						),
 						'default'		=> 'click_tracking',
 					),

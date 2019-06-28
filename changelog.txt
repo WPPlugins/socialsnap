@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.5.2 =
+- Fixed: Total Share count not displaying.
+- Fixed: Settings panel unresponsive.
+- Fixed: Multiple share pop-ups opening.
+
 = 1.1.5.1 =
 - Improved: Facebook Share counts.
 

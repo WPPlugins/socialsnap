@@ -345,7 +345,7 @@ class SocialSnap_Social_Share {
 							?>
 							
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="<?php echo $share_url; ?>" data-id="<?php echo $id; ?>" class="<?php echo $icon_class; ?>" <?php echo $additional_data; ?> rel="nofollow">
+								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?> rel="nofollow">
 									<i class="ss ss-<?php echo $id; ?>"></i>
 									<span><?php echo $name; ?></span>
 									<?php /*<span class="ss-popup-network-counter"><?php echo socialsnap_get_share_count( $id, array( 'url' => $permalink, 'post_id' => $post_id ) ); */ ?>
@@ -653,13 +653,13 @@ class SocialSnap_Social_Share {
 			$count = socialsnap_get_total_share_count( array( 'post_id' => $settings['post_id'] ) );
 		} 
 
+		$this->counts_displayed = $this->counts_displayed || $settings['options']['show_total_count'];
+
 		$settings = apply_filters( 'socialsnap_total_share_count_settings', $settings, $location, $count );
 
 		if ( ! $settings['options']['show_total_count'] && ! is_admin() ) {
 			return;
 		}
-
-		$this->counts_displayed = true;
 
 		$count = socialsnap_format_number( $count );
 
@@ -816,7 +816,7 @@ class SocialSnap_Social_Share {
 						}
 						?>
 
-						<a href="<?php echo $share_url; ?>" class="<?php echo $icon_class; ?>" rel="nofollow" <?php echo $additional_data; ?>>
+						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow" <?php echo $additional_data; ?>>
 					<?php } ?>
 
 						<span class="ss-share-network-content">

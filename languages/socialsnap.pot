@@ -113,11 +113,11 @@ msgstr ""
 msgid "Enter Tweet Content here..."
 msgstr ""
 
-#: includes/class-click-to-tweet.php:154, includes/class-click-to-tweet.php:156, includes/class-click-to-tweet.php:157, includes/functions.php:517, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1089
+#: includes/class-click-to-tweet.php:155, includes/class-click-to-tweet.php:157, includes/class-click-to-tweet.php:158, includes/functions.php:517, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1089
 msgid "Click to Tweet"
 msgstr ""
 
-#: includes/class-click-to-tweet.php:253
+#: includes/class-click-to-tweet.php:254
 msgid "Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome"
 msgstr ""
 
@@ -811,103 +811,103 @@ msgstr ""
 msgid "Bitly authorization and URL shortening will not work on localhost."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:497
+#: pro/includes/class-meta-tags.php:538
 msgid "Enable Social Meta"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:503
+#: pro/includes/class-meta-tags.php:544
 msgid "Default Share Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:504
+#: pro/includes/class-meta-tags.php:545
 msgid "Upload an image that represents your website when shared on social networks. This field is used only if Featured Image or post specific image is not set. Recommended size is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:514
+#: pro/includes/class-meta-tags.php:555
 msgid "Twitter Card Layout"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:515
+#: pro/includes/class-meta-tags.php:556
 msgid "The Summary Card is designed to give the reader a preview of the content before clicking through to your website."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:518
+#: pro/includes/class-meta-tags.php:559
 msgid "Summary"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:519
+#: pro/includes/class-meta-tags.php:560
 msgid "Summary with Large Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:529
+#: pro/includes/class-meta-tags.php:570
 msgid "Website Twitter Username"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:530
+#: pro/includes/class-meta-tags.php:571
 msgid "The Twitter @username the card should be attributed to."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:540
+#: pro/includes/class-meta-tags.php:581
 msgid "Website Facebook Profile URL"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:541
+#: pro/includes/class-meta-tags.php:582
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:551, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:989, includes/admin/settings/config-settings.php:1284, includes/admin/settings/config-settings.php:1300, includes/admin/settings/config-settings.php:1315, includes/admin/settings/config-settings.php:1330, pro/includes/share/class-social-share-pro.php:1536, pro/includes/share/class-social-share-pro.php:2255
+#: pro/includes/class-meta-tags.php:592, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:989, includes/admin/settings/config-settings.php:1284, includes/admin/settings/config-settings.php:1300, includes/admin/settings/config-settings.php:1315, includes/admin/settings/config-settings.php:1330, pro/includes/share/class-social-share-pro.php:1536, pro/includes/share/class-social-share-pro.php:2255
 msgid "Note:"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:552
+#: pro/includes/class-meta-tags.php:593
 msgid "Post authors can specify their Twitter and Facebook info in %s settings."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:552
+#: pro/includes/class-meta-tags.php:593
 msgid "Profile"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:581
+#: pro/includes/class-meta-tags.php:622
 msgid "Social Media Title"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:583
+#: pro/includes/class-meta-tags.php:624
 msgid "A title which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:589
+#: pro/includes/class-meta-tags.php:630
 msgid "Social Media Description"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:591
+#: pro/includes/class-meta-tags.php:632
 msgid "A description which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:597
+#: pro/includes/class-meta-tags.php:638
 msgid "Social Media Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:599
+#: pro/includes/class-meta-tags.php:640
 msgid "Upload an image which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:600
+#: pro/includes/class-meta-tags.php:641
 msgid "Recommended image dimension is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:605
+#: pro/includes/class-meta-tags.php:646
 msgid "Social Media Video"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:607
+#: pro/includes/class-meta-tags.php:648
 msgid "Upload a video which will be displayed when this post is shared on networks. Note that your video is not guaranteed to play in-line based on a variety of factors."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:608
+#: pro/includes/class-meta-tags.php:649
 msgid "Recommended video extension is mp4."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:614, includes/admin/settings/config-settings.php:1139
+#: pro/includes/class-meta-tags.php:655, includes/admin/settings/config-settings.php:1139
 msgid "Social Meta"
 msgstr ""
 
@@ -1548,7 +1548,7 @@ msgid "Click Tracking"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:119
-msgid "OpenShareCounts.com"
+msgid "OpenShareCount.com"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:125

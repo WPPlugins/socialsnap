@@ -137,7 +137,7 @@ class SocialSnap_Admin_Editor {
 			);
 		}
 		
-		if ( ! wp_script_is( 'socialsnap-editor-js', 'enqueued' ) ) {
+		if ( ! wp_script_is( 'socialsnap-settings-js', 'enqueued' ) && ! wp_script_is( 'socialsnap-editor-js', 'enqueued' ) ) {
 			wp_enqueue_script( 
 				'socialsnap-editor-js',
 				SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-editor.js',
