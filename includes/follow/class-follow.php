@@ -12,6 +12,14 @@
 class SocialSnap_Social_Follow {
 
 	/**
+	 * Singleton instance of the class.
+	 *
+	 * @since 1.0.0
+	 * @var object
+	 */
+	private static $instance;
+
+	/**
 	 * Configured Social Networks array.
 	 *
 	 * @since 1.0.0
@@ -51,6 +59,20 @@ class SocialSnap_Social_Follow {
 	private $expired_counts = array();
 
 	/**
+	 * Main Social Snap Social Follow instance.
+	 *
+	 * @since 1.0.0
+	 * @return SocialSnap_Social_Follow
+	 */
+	public static function instance() {
+
+		if ( ! isset( self::$instance ) && ! ( self::$instance instanceof SocialSnap_Social_Follow ) ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
@@ -60,27 +82,28 @@ class SocialSnap_Social_Follow {
 		if ( is_admin() ) {
 			add_action( 'init', array( $this, 'init'), 20 );
 		} else {
-			add_action( 'wp', 	array( $this, 'init'), 20 );
+			add_action( 'wp', array( $this, 'init'), 20 );
 		}
 
-		// Add live preview
-		add_action( 'socialsnap_live_preview', 			array( $this, 'preview_settings' ) );
+		// Add live preview.
+		add_action( 'socialsnap_live_preview', array( $this, 'preview_settings' ) );
 
 		// Add support for Block Editor.
-		add_action( 'plugins_loaded', 					array( $this, 'block_editor_support' ) );
+		add_action( 'plugins_loaded', array( $this, 'block_editor_support' ) );
 
-		// Filter only configured networks
-		add_filter( 'socialsnap_configured_networks', 	array( $this, 'get_configured_networks' ) );
+		// Filter only configured networks.
+		add_filter( 'socialsnap_configured_networks', array( $this, 'get_configured_networks' ) );
 	
-		// Ajax to update automatic follow counts
-		add_action( 'wp_ajax_ss_sf_counts', 			array( $this, 'get_follow_count_ajax' ) );
-		add_action( 'wp_ajax_nopriv_ss_sf_counts', 		array( $this, 'get_follow_count_ajax' ) );
+		// Ajax to update automatic follow counts.
+		add_action( 'wp_ajax_ss_sf_counts', array( $this, 'get_follow_count_ajax' ) );
+		add_action( 'wp_ajax_nopriv_ss_sf_counts', array( $this, 'get_follow_count_ajax' ) );
 
-		add_action( 'wp_footer', 						array( $this, 'expired_counts' ) );
-		add_action( 'admin_footer', 					array( $this, 'expired_counts' ) );
+		// Expired counts flag.
+		add_action( 'wp_footer', array( $this, 'expired_counts' ) );
+		add_action( 'admin_footer', array( $this, 'expired_counts' ) );
 
-		// Register a shortcode
-		add_shortcode( 'ss_social_follow', 				array( $this, 'register_shortcodes' ) );
+		// Register a shortcode.
+		add_shortcode( 'ss_social_follow', array( $this, 'register_shortcodes' ) );
 	}
 
 	/**
@@ -91,7 +114,7 @@ class SocialSnap_Social_Follow {
 	public function init() {
 
 		// Get authorized networks.
-		$this->authorized_networks = apply_filters( 
+		$this->authorized_networks = (array) apply_filters( 
 			'socialsnap_filter_social_follow_authorized_networks', 
 			(array) get_option( 'socialsnap_authorized_networks' ) 
 		);
@@ -353,7 +376,7 @@ class SocialSnap_Social_Follow {
 		elseif ( in_array( $network, socialsnap_social_follow_networks_with_api() ) ) {
 
 			if ( isset( $authorized_networks[ $network ] ) ) {
-				$result = $this->get_api_follow_count( $network, $authorized_networks, $configured_networks );	
+				$result = $this->get_api_follow_count( $network, $authorized_networks, $configured_networks );
 			}
 		}
 
@@ -634,4 +657,20 @@ class SocialSnap_Social_Follow {
 		<?php
 	}
 }
-new SocialSnap_Social_Follow;
+
+/**
+ * The function which returns the one SocialSnap_Social_Follow instance.
+ *
+ * Use this function like you would a global variable, except without needing
+ * to declare the global.
+ *
+ * Example: <?php $socialsnap_social_follow = socialsnap_social_follow(); ?>
+ *
+ * @since 1.0.0
+ * @return object
+ */
+function socialsnap_social_follow() {
+	return SocialSnap_Social_Follow::instance();
+}
+
+socialsnap_social_follow();

@@ -256,90 +256,35 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.5.4 =
+- Fixed: Shared URL has no custom parameters.
+- Fixed: Copy button bug.
+
+= 1.1.5.3 =
+- Fixed: Pinterest shared image not working.
+
 = 1.1.5.2 =
+- Improved: Share count recovery.
+- Improved: Open Graph meta tags.
 - Fixed: Total Share count not displaying.
 - Fixed: Settings panel unresponsive.
+- Fixed: Click to Tweet not using shortened links.
 - Fixed: Multiple share pop-ups opening.
 
 = 1.1.5.1 =
 - Improved: Facebook Share counts.
 
 = 1.1.5 =
-- Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
+- Added: Facebook Share provider option: Social Snap App, Facebook Graph, SharedCount.com.
+- Added: Patreon Follow network.
+- Added: Facebook Messenger for Desktop.
+- Improved: Share count recovery.
 - Improved: Caching and performance enhancements.
 - Improved: CSS styling.
+- Improved: Social Meta Tags.
+- Fixed: Image duplicate appearing on AMP pages.
 - Fixed: Dismissed notices always visible.
 - Fixed: Share links appearing when disabled.
 - Removed: Google Plus share and follow network.
-
-= 1.1.4.1 =
-- Fixed: Facebook Share counts.
-
-= 1.1.4 =
-- Improved: Share counts caching.
-
-= 1.1.3 =
-- Added: Button to force refresh share counts in Social Settings » Social Sharing.
-- Added: Migration support: Social Warfare - migrate share counts.
-- Fixed: Total shares not updating.
-- Fixed: Minor CSS issues.
-- Improved: Security.
-- Removed: Notice about NewShareCounts.
-
-= 1.1.2 =
-- Added: Compatibility with AMP plugins.
-- Improved: SEO optimization.
-
-= 1.1.1 =
-- Added: Mix Share & Follow network.
-- Added: Compatibility with WordPress 5.0.
-- Fixed: Compatibility with Gutenberg 4.4.0+.
-- Fixed: Click to Tweet default styles.
-- Fixed: Minor CSS issues.
-- Fixed: On Media settings live preview.
-
-= 1.1.0 =
-- Improved: Migration support: Social Warfare - migrate post meta.
-- Fixed: Share count not accurate on WooCommerce shop page.
-
-= 1.0.9 =
-- Added: Social Sharing buttons for WooCommerce Shop page.
-- Added: Migration support: Social Warfare.
-- Fixed: Minor PHP bugs.
-
-= 1.0.8 =
-- Improved: Sharing buttons.
-
-= 1.0.7 =
-- Improved: Plugin performance, faster loading time.
-
-= 1.0.6 =
-- Improved: Translation/Localization files.
-- Improved: Metabox fields reorganization.
-- Improved: Notices system.
-
-= 1.0.5 =
-- Fixed: Conflict with Visual Composer Custom CSS.
-- Fixed: On Media style bug.
-- Removed: StumbleUpon network.
-
-= 1.0.4 =
-- Fixed: CSS display issue with On Media Share buttons.
-
-= 1.0.3 =
-- Fixed: PHP 7 Compatibility.
-
-= 1.0.2 =
-- Fixed: Input fields trigger in metaboxes.
-
-= 1.0.1 =
-- Added: GDPR Compliance options.
-- Fixed: Compatibility issues with cache plugins.
-- Fixed: Minor CSS issues with Click to Tweet boxes.
-- Fixed: On Media styling issues.
-- Fixed: Gutenberg compatibility.
-
-= 1.0.0 =
-* Initial release.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

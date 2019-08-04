@@ -113,7 +113,7 @@ msgstr ""
 msgid "Enter Tweet Content here..."
 msgstr ""
 
-#: includes/class-click-to-tweet.php:155, includes/class-click-to-tweet.php:157, includes/class-click-to-tweet.php:158, includes/functions.php:517, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1089
+#: includes/class-click-to-tweet.php:155, includes/class-click-to-tweet.php:157, includes/class-click-to-tweet.php:158, includes/functions.php:520, pro/includes/class-statistics.php:605, pro/includes/class-statistics.php:847, includes/admin/settings/config-editor.php:93, includes/admin/settings/config-settings.php:1089
 msgid "Click to Tweet"
 msgstr ""
 
@@ -121,19 +121,19 @@ msgstr ""
 msgid "Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome"
 msgstr ""
 
-#: includes/functions.php:442, pro/includes/share/class-social-share-pro.php:213
+#: includes/functions.php:445, pro/includes/share/class-social-share-pro.php:213
 msgid "Print"
 msgstr ""
 
-#: includes/functions.php:443, pro/includes/share/class-social-share-pro.php:214
+#: includes/functions.php:446, pro/includes/share/class-social-share-pro.php:214
 msgid "Copy Link"
 msgstr ""
 
-#: includes/functions.php:516
+#: includes/functions.php:519
 msgid "Other"
 msgstr ""
 
-#: includes/functions.php:984
+#: includes/functions.php:987
 msgid "Upgrade"
 msgstr ""
 
@@ -529,7 +529,7 @@ msgstr ""
 msgid "Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process."
 msgstr ""
 
-#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:462, includes/share/class-social-share.php:1205, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
+#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-sw-compatibility.php:87, includes/compatibility/class-sw-compatibility.php:462, includes/share/class-social-share.php:1240, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
 msgid "Error. Access denied."
 msgstr ""
 
@@ -679,67 +679,67 @@ msgctxt "Widget"
 msgid "Network Labels"
 msgstr ""
 
-#: includes/follow/class-follow.php:155, includes/admin/settings/fields/field_social_follow_networks.php:49
+#: includes/follow/class-follow.php:178, includes/admin/settings/fields/field_social_follow_networks.php:49
 msgid "Follow us on %1$s"
 msgstr ""
 
-#: includes/follow/class-follow.php:200, includes/follow/class-follow.php:240
+#: includes/follow/class-follow.php:223, includes/follow/class-follow.php:263
 msgid "Follower"
 msgid_plural "Followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/follow/class-follow.php:447
+#: includes/follow/class-follow.php:470
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:322
-msgid "Copy link"
-msgstr ""
-
-#: includes/share/class-social-share.php:322, includes/share/class-social-share.php:326
+#: includes/share/class-social-share.php:327
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:365
+#: includes/share/class-social-share.php:399
+msgid "Copy link"
+msgstr ""
+
+#: includes/share/class-social-share.php:407
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:365
+#: includes/share/class-social-share.php:407
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:604
+#: includes/share/class-social-share.php:646
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:677
+#: includes/share/class-social-share.php:719
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:899
+#: includes/share/class-social-share.php:934
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1248
+#: includes/share/class-social-share.php:1283
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1249
+#: includes/share/class-social-share.php:1284
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1259, includes/share/class-social-share.php:1264
+#: includes/share/class-social-share.php:1294, includes/share/class-social-share.php:1299
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1260
+#: includes/share/class-social-share.php:1295
 msgid "Expires on "
 msgstr ""
 
-#: includes/share/class-social-share.php:1265
+#: includes/share/class-social-share.php:1300
 msgid "Never expires."
 msgstr ""
 
@@ -799,7 +799,7 @@ msgstr ""
 msgid "Bitly URL Shortener"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:331, includes/admin/settings/fields/field_social_follow_networks.php:165, pro/includes/admin/settings/fields/field_bitly_authorize.php:58
+#: pro/includes/class-bitly-shortening.php:331, includes/admin/settings/fields/field_social_follow_networks.php:163, pro/includes/admin/settings/fields/field_bitly_authorize.php:58
 msgid "Authorize"
 msgstr ""
 
@@ -2784,7 +2784,7 @@ msgstr ""
 msgid "Reset to Default"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:78, includes/admin/settings/fields/field_social_follow_networks.php:293
+#: includes/admin/settings/fields/field_social_follow_networks.php:78, includes/admin/settings/fields/field_social_follow_networks.php:288
 msgid "Setup"
 msgstr ""
 
@@ -2796,51 +2796,51 @@ msgstr ""
 msgid "Connect %1$s Account"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:125
+#: includes/admin/settings/fields/field_social_follow_networks.php:123
 msgid "Connected as %1$s."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:135
+#: includes/admin/settings/fields/field_social_follow_networks.php:133
 msgid "Connect as:"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:151, pro/includes/admin/settings/fields/field_bitly_authorize.php:55
+#: includes/admin/settings/fields/field_social_follow_networks.php:149, pro/includes/admin/settings/fields/field_bitly_authorize.php:55
 msgid "Disconnect?"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:179
+#: includes/admin/settings/fields/field_social_follow_networks.php:174
 msgid "Username"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:180
+#: includes/admin/settings/fields/field_social_follow_networks.php:175
 msgid "Enter your profile ID/username (without @ prefix)."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:195
+#: includes/admin/settings/fields/field_social_follow_networks.php:190
 msgid "Profile URL"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:196
+#: includes/admin/settings/fields/field_social_follow_networks.php:191
 msgid "Enter your profile URL (including http://)."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:208
+#: includes/admin/settings/fields/field_social_follow_networks.php:203
 msgid "Button Label"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:209
+#: includes/admin/settings/fields/field_social_follow_networks.php:204
 msgid "Specify the label that will be displayed on follow buttons."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:218
+#: includes/admin/settings/fields/field_social_follow_networks.php:213
 msgid "Number of Followers"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:219
+#: includes/admin/settings/fields/field_social_follow_networks.php:214
 msgid "Manually enter your number of followers as a backup method for followers count."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:289
+#: includes/admin/settings/fields/field_social_follow_networks.php:284
 msgid "Followers obtained automatically"
 msgstr ""
 

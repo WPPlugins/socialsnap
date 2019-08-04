@@ -80,7 +80,7 @@ function socialsnap_get_share_count( $network, $args = array() ) {
 
 	// Get post ID based on URL.
 	if ( empty( $args['post_id'] ) && ! empty( $args['url'] ) ) {
-		$args['post_id'] = socialsnap_get_current_post_id( $url );
+		$args['post_id'] = socialsnap_get_current_post_id( $args['url'] );
 	}
 
 	// Get URL based on post ID.

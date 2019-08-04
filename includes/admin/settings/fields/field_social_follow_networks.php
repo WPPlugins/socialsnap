@@ -113,62 +113,57 @@ class SocialSnap_Field_social_follow_networks {
 								?>
 							</label><br/>
 
-							<?php if ( in_array( $network_id, $this->follow_networks_api ) ) { ?>
+							<?php if ( $network_settings['access_token'] && $network_settings[ 'access_token_secret'] ) { ?>
 
-								<?php if ( $network_settings['access_token'] && $network_settings[ 'access_token_secret'] ) { ?>
+								<span class="ss-authenticated-user">
+									<i class="dashicons dashicons-yes ss-authenticated-badge"></i> 
 
-									<span class="ss-authenticated-user">
-										<i class="dashicons dashicons-yes ss-authenticated-badge"></i> 
+									<?php if ( isset( $network_settings['profile']['username'], $network_settings['profile']['url'] ) && $network_id !== 'facebook' && $network_id !== 'linkedin' ) { 
 
-										<?php if ( isset( $network_settings['profile']['username'], $network_settings['profile']['url'] ) && $network_id !== 'facebook' && $network_id !== 'linkedin' ) { 
+										printf( __( 'Connected as %1$s.', 'socialsnap' ), $network_settings['profile']['username'] ); 
+										$readonly_field = ' readonly'; ?>
 
-											printf( __( 'Connected as %1$s.', 'socialsnap' ), $network_settings['profile']['username'] ); 
-											$readonly_field = ' readonly'; ?>
+									<?php } elseif ( $network_id == 'linkedin' || $network_id == 'facebook' ) {
 
-										<?php } elseif ( $network_id == 'linkedin' || $network_id == 'facebook' ) {
+										$readonly_field = ' readonly';
 
-											$readonly_field = ' readonly';
+										$this->value[ $network_id ]['accounts'] = isset( $this->value[ $network_id ]['accounts'] ) ? $this->value[ $network_id ]['accounts'] : '';
 
-											$this->value[ $network_id ]['accounts'] = isset( $this->value[ $network_id ]['accounts'] ) ? $this->value[ $network_id ]['accounts'] : '';
+										if ( is_array( $network_settings['accounts'] ) && ! empty( $network_settings['accounts'] ) ) { 
+											_e( 'Connect as:', 'socialsnap' );
 
-											if ( is_array( $network_settings['accounts'] ) && ! empty( $network_settings['accounts'] ) ) { 
-												_e( 'Connect as:', 'socialsnap' );
+											?>
 
-												?>
+											<select name="<?php echo $this->id; ?>[<?php echo $network_id; ?>][accounts]" id="<?php echo $this->id; ?>_<?php echo $network_id; ?>_accounts">
+												<?php foreach ( $network_settings['accounts'] as $account ) { ?>
+													
+													<option value="<?php echo $account['id']; ?>" <?php selected( $account['id'], $this->value[ $network_id ]['accounts'], true ); ?> data-slug="<?php echo $account['slug']; ?>"><?php echo $account['name']; ?></option>
 
-												<select name="<?php echo $this->id; ?>[<?php echo $network_id; ?>][accounts]" id="<?php echo $this->id; ?>_<?php echo $network_id; ?>_accounts">
-													<?php foreach ( $network_settings['accounts'] as $account ) { ?>
-														
-														<option value="<?php echo $account['id']; ?>" <?php selected( $account['id'], $this->value[ $network_id ]['accounts'], true ); ?> data-slug="<?php echo $account['slug']; ?>"><?php echo $account['name']; ?></option>
-
-													<?php } ?>
-												</select>
-
-											<?php } ?>
+												<?php } ?>
+											</select>
 
 										<?php } ?>
 
-										<a href="<?php echo $disconnect_url; ?>" data-network="<?php echo $network_id; ?>" class="ss-disconnect-authenticated-user"><?php _e( 'Disconnect?', 'socialsnap' ); ?></a>
-										<span class="spinner ss-ntm"></span>
-										
-									</span><!-- END .ss-authenticated-user -->
+									<?php } ?>
 
-								<?php } else {
+									<a href="<?php echo $disconnect_url; ?>" data-network="<?php echo $network_id; ?>" class="ss-disconnect-authenticated-user"><?php _e( 'Disconnect?', 'socialsnap' ); ?></a>
+									<span class="spinner ss-ntm"></span>
+									
+								</span><!-- END .ss-authenticated-user -->
 
-									$url = add_query_arg(
-										array(
-											'network'		=> $network_id,
-											'client_url'	=> rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_follow_networks_display-ss' ), admin_url( 'admin.php' ) ) )
-										), 'https://socialsnap.com/wp-json/api/v1/authorize' );
-									?>
+							<?php } else {
 
-									<a href="<?php echo $url; ?>" data-network="<?php echo $network_id; ?>" class="ss-follow-authorize ss-button"><?php _e( 'Authorize', 'socialsnap' ); ?></a>
-									<span class="spinner"></span>
+								$url = add_query_arg(
+									array(
+										'network'		=> $network_id,
+										'client_url'	=> rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_follow_networks_display-ss' ), admin_url( 'admin.php' ) ) )
+									), 'https://socialsnap.com/wp-json/api/v1/authorize' );
+								?>
 
-								<?php } ?>
+								<a href="<?php echo $url; ?>" data-network="<?php echo $network_id; ?>" class="ss-follow-authorize ss-button"><?php _e( 'Authorize', 'socialsnap' ); ?></a>
+								<span class="spinner"></span>
 
 							<?php } ?>
-
 						</p>
 						<?php } ?>
 

@@ -318,14 +318,17 @@ function socialsnap_get_current_page_title( $post_id = 0 ) {
 function socialsnap_get_current_url( $post_id = '' ) {
 
 	if ( ! $post_id ) {
-		$post_id = socialsnap_get_current_post_id();
-	}
-
-	$permalink = get_permalink( $post_id );
-
-	if ( ! is_singular() ) {
-		global $wp;
-		$permalink 	= add_query_arg( $wp->query_string, '', esc_url( home_url( '/' ) ) );
+		if ( isset( $_SERVER['HTTP_HOST'] ) ) {
+			// build the URL in the address bar.
+			$permalink  = is_ssl() ? 'https://' : 'http://';
+			$permalink .= $_SERVER['HTTP_HOST'];
+			$permalink .= $_SERVER['REQUEST_URI'];
+		} else {
+			global $wp;
+			$permalink 	= add_query_arg( $wp->query_string, '', esc_url( home_url( '/' ) ) );
+		}
+	} else {
+		$permalink = get_permalink( $post_id );
 	}
 
 	return apply_filters( 'socialsnap_permalink', $permalink );
@@ -1279,17 +1282,19 @@ if ( ! function_exists( 'socialsnap_get_allowed_html_tags' ) ) {
  */
 function socialsnap_is_amp_page() {
 
+	$is_amp = false;
+
 	// Check the AMP plugin.
 	if ( function_exists( 'is_amp_endpoint' ) && is_amp_endpoint() ) {
-		return true;
+		$is_amp = true;
 	}
 
 	// Check the AMP for WP plugin.
 	if ( function_exists( 'ampforwp_is_amp_endpoint' ) && ampforwp_is_amp_endpoint() ) {
-		return true;
+		$is_amp = true;
 	}
 
-	return false;
+	return apply_filters( 'socialsnap_is_amp_page', $is_amp );
 }
 
 /**

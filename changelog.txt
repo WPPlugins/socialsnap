@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.5.4 =
+- Fixed: Shared URL has no custom parameters.
+- Fixed: Copy button bug.
+
 = 1.1.5.2 =
 - Fixed: Total Share count not displaying.
 - Fixed: Settings panel unresponsive.
