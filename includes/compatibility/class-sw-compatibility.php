@@ -43,6 +43,11 @@ class SocialSnap_SW_Compatibility {
 
 		// AJAX callback to import shares.
 		add_action( 'wp_ajax_socialsnap_sw_migrate_shares', array( $this, 'migrate_shares' ) );
+
+		// Shortcode compatibility.
+		if ( ! shortcode_exists( 'click_to_tweet' ) ) {
+			add_shortcode( 'click_to_tweet', array( $this, 'click_to_tweet_shortcode' ) );
+		}
 	}
 
 	/**
@@ -419,6 +424,36 @@ class SocialSnap_SW_Compatibility {
 		}
 
 		update_option( SOCIALSNAP_SETTINGS, $ss_settings );
+	}
+
+	/**
+	 * Click to Tweet shortcode.
+	 *
+	 * @since 1.1.6
+	 */
+	function click_to_tweet_shortcode( $atts ) {
+
+		$shortcode = '[ss_click_to_tweet';
+
+		if ( isset( $atts['theme'] ) && '' !== $atts['theme'] ) {
+			$shortcode .= ' style="' . str_replace( 'style', '', $atts['theme'] ) . '"';
+		}
+
+		if ( isset( $atts['tweet'] ) && '' !== $atts['tweet'] ) {
+			$shortcode .= ' tweet="' . $atts['tweet'] . '"';
+		}
+
+		if ( isset( $atts['quote'] ) && '' !== $atts['quote'] ) {
+			$shortcode .= ' content="' . $atts['quote'] . '"';
+		}
+
+		$shortcode .= ']';
+
+		ob_start();
+
+		echo do_shortcode( $shortcode );
+
+		return ob_get_clean();
 	}
 
 	/**

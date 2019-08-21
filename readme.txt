@@ -256,6 +256,10 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.5.5 =
+- Added: Social Warfare Click to Tweet migration.
+- Fixed: On Media buttons bug with duplicate images.
+
 = 1.1.5.4 =
 - Fixed: Shared URL has no custom parameters.
 - Fixed: Copy button bug.

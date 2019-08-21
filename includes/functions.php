@@ -996,7 +996,10 @@ function socialsnap_settings_upgrade_button( $title = '' ) {
  * @since 1.0.0
  */
 function socialsnap_upgrade_link() {
-	return 'https://socialsnap.com/features/?utm_source=WordPress&utm_medium=link&utm_campaign=liteplugin';
+
+	$link = 'https://socialsnap.com/?utm_source=WordPress&utm_medium=link&utm_campaign=liteplugin';
+
+	return apply_filters( 'socialsnap_upgrade_link', $link );
 }
 
 /**

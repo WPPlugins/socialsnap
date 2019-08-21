@@ -572,7 +572,9 @@ class SocialSnap_Social_Share {
 			return $content;
 		}
 
-		foreach ( $images_array[0] as $image ) {
+		$images_array = array_unique( $images_array[0] );
+
+		foreach ( $images_array as $image ) {
 
 			if ( false !== strpos( $image, 'class="ngg_' ) ) {
 				continue;
