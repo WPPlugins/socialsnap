@@ -8,7 +8,7 @@
  * @author     SocialSnap
  * @since      1.0.0
  * @license    GPL-3.0+
- * @copyright  Copyright (c) 2018, Social Snap LLC
+ * @copyright  Copyright (c) 2019, Social Snap LLC
 */
 class SocialSnap_Statistics extends SocialSnap_Admin_Page {
 

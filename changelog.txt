@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 1.1.6 =
+- Added: Migration support: MashShare - migrate settings and share counts.
+- Fixed: Incorrect share counts on posts page.
+- Fixed: Email share button opens a blank window.
+- Fixed: Minor CSS issues.
+
 = 1.1.5.5 =
 - Added: Social Warfare Click to Tweet migration.
 - Fixed: On Media buttons bug with duplicate images.

@@ -6,9 +6,17 @@
  * @author     Social Snap
  * @since      1.0.0
  * @license    GPL-3.0+
- * @copyright  Copyright (c) 2018, Social Snap LLC
+ * @copyright  Copyright (c) 2019, Social Snap LLC
 */
 class SocialSnap_Social_Share {
+
+	/**
+	 * Singleton instance of the class.
+	 *
+	 * @since 1.0.0
+	 * @var object
+	 */
+	private static $instance;
 
 	/**
 	 * Social Networks array.
@@ -49,6 +57,20 @@ class SocialSnap_Social_Share {
 	 * @var array
 	 */
 	protected $share_all_popup_displayed = false;
+
+	/**
+	 * Main SocialSnap_Social_Share Instance.
+	 *
+	 * @since 1.1.6
+	 * @return SocialSnap_Social_Share
+	 */
+	public static function instance() {
+
+		if ( ! isset( self::$instance ) && ! ( self::$instance instanceof SocialSnap_Social_Share ) ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
 
 	/**
 	 * Primary class constructor.
@@ -338,11 +360,6 @@ class SocialSnap_Social_Share {
 
 							$additional_data 	= apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class 		= apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
-
-							if ( 'pinterest' === $id ) {
-								$additional_data = $additional_data . ' data-ss-ss-link="' . esc_url( $share_url ) . '"';
-								$share_url       = '#';
-							}
 							?>
 							
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
@@ -676,15 +693,15 @@ class SocialSnap_Social_Share {
 		}
 
 		$defaults = array(
-			'post_id'	=> '',
-			'options'	=> array(
-				'show_total_count' 		=> socialsnap_settings( 'ss_ss_' . $location . '_total_count' ),
-				'inline_total_style'	=> socialsnap_settings( 'ss_ss_inline_content_total_share_style' )
+			'post_id'   => socialsnap_get_current_post_id(),
+			'permalink' => socialsnap_get_current_url(),
+			'options'   => array(
+				'show_total_count'   => socialsnap_settings( 'ss_ss_' . $location . '_total_count' ),
+				'inline_total_style' => socialsnap_settings( 'ss_ss_inline_content_total_share_style' )
 			),
 		);
 
 		$settings = array_replace_recursive( $defaults, $settings );
-
 		$settings = apply_filters( 'socialsnap_social_share_display_args', $settings );
 		
 		if ( ! $settings['post_id'] ) {
@@ -718,7 +735,7 @@ class SocialSnap_Social_Share {
 
 		<span class="ss-total-counter ss-total-shares ss-share-<?php echo $location; ?>-total-shares" data-ss-ss-post-id="<?php echo $settings['post_id']; ?>">
 			<span><?php echo $count ?></span>
-			<span><?php echo _n( 'Share', 'Shares', $count, 'socialsnap' ); ?></span>
+			<span><?php echo apply_filters( 'socialsnap_total_share_label', _n( 'Share', 'Shares', $count, 'socialsnap' ), $count ); ?></span>
 		</span>
 
 		<?php if ( 'inline_content' === $location ) { ?>
@@ -1100,15 +1117,15 @@ class SocialSnap_Social_Share {
 	public function register_shortcodes( $atts ) {
 
 		$defaults = array(
-			'networks'			=> '',
-			'align'				=> socialsnap_settings( 'ss_ss_inline_content_position' ),
-			'total'				=> socialsnap_settings( 'ss_ss_inline_content_total_count' ),
-			'shape'				=> socialsnap_settings( 'ss_ss_inline_content_button_shape' ),
-			'size'				=> socialsnap_settings( 'ss_ss_inline_content_button_size' ),
-			'labels'			=> socialsnap_settings( 'ss_ss_inline_content_button_label' ),
-			'spacing'			=> socialsnap_settings( 'ss_ss_inline_content_button_spacing' ),
-			'hide_on_mobile'	=> socialsnap_settings( 'ss_ss_inline_content_hide_on_mobile' ),
-			'all_networks'		=> socialsnap_settings( 'ss_ss_inline_content_all_networks' )
+			'networks'       => '',
+			'align'          => socialsnap_settings( 'ss_ss_inline_content_position' ),
+			'total'          => socialsnap_settings( 'ss_ss_inline_content_total_count' ),
+			'shape'          => socialsnap_settings( 'ss_ss_inline_content_button_shape' ),
+			'size'           => socialsnap_settings( 'ss_ss_inline_content_button_size' ),
+			'labels'         => socialsnap_settings( 'ss_ss_inline_content_button_label' ),
+			'spacing'        => socialsnap_settings( 'ss_ss_inline_content_button_spacing' ),
+			'hide_on_mobile' => socialsnap_settings( 'ss_ss_inline_content_hide_on_mobile' ),
+			'all_networks'   => socialsnap_settings( 'ss_ss_inline_content_all_networks' )
 		);
 
 		$defaults = apply_filters( 'socialsnap_social_share_shortcode_atts', $defaults );
@@ -1316,4 +1333,20 @@ class SocialSnap_Social_Share {
 		return $settings;
 	}
 }
-new SocialSnap_Social_Share;
+
+/**
+ * The function which returns the one SocialSnap_Social_Share instance.
+ *
+ * Use this function like you would a global variable, except without needing
+ * to declare the global.
+ *
+ * Example: <?php $socialsnap_social_share = socialsnap_social_share(); ?>
+ *
+ * @since  1.1.6
+ * @return object
+ */
+function socialsnap_social_share() {
+	return SocialSnap_Social_Share::instance();
+}
+
+socialsnap_social_share();

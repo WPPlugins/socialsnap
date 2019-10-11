@@ -7,7 +7,7 @@
  * @author     Social Snap
  * @since      1.0.0
  * @license    GPL-3.0+
- * @copyright  Copyright (c) 2018, Social Snap LLC
+ * @copyright  Copyright (c) 2019, Social Snap LLC
  */
 
 /**
@@ -1111,13 +1111,15 @@ function socialsnap_perform_remote_request( $action, $body = array(), $headers =
 	);
 
 	// Perform the query and retrieve the response.
-	$response      = wp_remote_post( $remote_url, $post );
+	$response      = wp_safe_remote_post( $remote_url, $post );
 	$response_code = wp_remote_retrieve_response_code( $response );
 	$response_body = wp_remote_retrieve_body( $response );
 
 	// Bail out early if there are any errors.
-	if ( 200 != $response_code || is_wp_error( $response_body ) ) {
-		return false;
+	if ( 200 !== $response_code ) {
+		return new WP_Error( $response_code, json_decode( $response_body ) );
+	} elseif ( is_wp_error( $response_body ) ) {
+		return $response_body;
 	}
 
 	// Return the json decoded content.
@@ -1128,7 +1130,7 @@ function socialsnap_perform_remote_request( $action, $body = array(), $headers =
  * Print admin notice.
  *
  * @since 1.0.5
- * @param array $args           Notice configuration array.
+ * @param array $args Notice configuration array.
  */
 if ( ! function_exists( 'socialsnap_print_notice' ) ) {
 	function socialsnap_print_notice( $args ) {

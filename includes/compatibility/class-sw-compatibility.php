@@ -6,7 +6,7 @@
  * @author     Social Snap
  * @since      1.0.9
  * @license    GPL-3.0+
- * @copyright  Copyright (c) 2018, Social Snap LLC
+ * @copyright  Copyright (c) 2019, Social Snap LLC
 */
 
 // Check if Social Warfare was installed & settings exist in database.
@@ -47,6 +47,11 @@ class SocialSnap_SW_Compatibility {
 		// Shortcode compatibility.
 		if ( ! shortcode_exists( 'click_to_tweet' ) ) {
 			add_shortcode( 'click_to_tweet', array( $this, 'click_to_tweet_shortcode' ) );
+		}
+
+		// Shortcode compatibility.
+		if ( ! shortcode_exists( 'clickToTweet' ) ) {
+			add_shortcode( 'clickToTweet', array( $this, 'click_to_tweet_shortcode' ) );
 		}
 	}
 
@@ -343,8 +348,12 @@ class SocialSnap_SW_Compatibility {
 		}
 
 		// Twitter count source.
-		if ( isset( $sw_settings['tweet_count_source'] ) && 'opensharecount' === $sw_settings['tweet_count_source'] ) {
-			$ss_settings['ss_ss_twitter_count_provider'] = 'opensharecounts';
+		if ( isset( $sw_settings['tweet_count_source'] ) ) {
+			if ( 'opensharecount' === $sw_settings['tweet_count_source'] ) {
+				$ss_settings['ss_ss_twitter_count_provider'] = 'opensharecounts';
+			} elseif ( 'twitcount' === $sw_settings['tweet_count_source'] ) {
+				$ss_settings['ss_ss_twitter_count_provider'] = 'twitcount';
+			}
 		}
 
 		// Click Tracking.

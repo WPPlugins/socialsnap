@@ -256,13 +256,25 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.6 =
+- Added: Migration support: MashShare - migrate settings and share counts.
+- Fixed: Incorrect share counts on posts page.
+- Fixed: Email share button opens a blank window.
+- Fixed: Minor CSS issues.
+
+= 1.1.5.6 =
+- Fixed: Social Meta Tags duplicate tags.
+- Fixed: Custom CSS generated for unused elements.
+
 = 1.1.5.5 =
 - Added: Social Warfare Click to Tweet migration.
 - Fixed: On Media buttons bug with duplicate images.
+- Fixed: Sticky Bar display after scroll not working.
 
 = 1.1.5.4 =
 - Fixed: Shared URL has no custom parameters.
 - Fixed: Copy button bug.
+- Fixed: YouTube followers.
 
 = 1.1.5.3 =
 - Fixed: Pinterest shared image not working.
@@ -283,7 +295,7 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Added: Patreon Follow network.
 - Added: Facebook Messenger for Desktop.
 - Improved: Share count recovery.
-- Improved: Caching and performance enhancements.
+- Improved: Caching and pageserformance enhancements.
 - Improved: CSS styling.
 - Improved: Social Meta Tags.
 - Fixed: Image duplicate appearing on AMP pages.

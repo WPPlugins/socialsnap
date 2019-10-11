@@ -8,7 +8,7 @@
  * @author     Social Snap
  * @since      1.0.0
  * @license    GPL-3.0+
- * @copyright  Copyright (c) 2018, Social Snap LLC
+ * @copyright  Copyright (c) 2019, Social Snap LLC
 */
 class SocialSnap_Addons extends SocialSnap_Admin_Page {
 
@@ -264,7 +264,7 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 		$addons = socialsnap_perform_remote_request( 'get-addons-data', $params );
 
 		// If there was an API error, set transient for only 10 minutes.
-		if ( ! $addons ) {
+		if ( is_wp_error( $addons ) ) {
 			set_transient( 'socialsnap_addons', false, 10 * MINUTE_IN_SECONDS );
 			return false;
 		}
