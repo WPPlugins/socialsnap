@@ -253,6 +253,14 @@ msgstr ""
 msgid "License Activation"
 msgstr ""
 
+#: includes/admin/class-post-list-table.php:67
+msgid "Disabled"
+msgstr ""
+
+#: includes/admin/class-post-list-table.php:136, includes/admin/settings/config-metaboxes.php:17
+msgid "Disable Share Buttons"
+msgstr ""
+
 #: includes/admin/class-rating.php:81
 msgid "Hey, you just crossed 50 shares via Social Snap - that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? Just to help us spread the word and boost our motivation."
 msgstr ""
@@ -529,7 +537,7 @@ msgstr ""
 msgid "Are you sure you want to import Floating Social Bar settings? Please make a full backup of your website before you start the migration process."
 msgstr ""
 
-#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-mashshare-compatibility.php:95, includes/compatibility/class-mashshare-compatibility.php:294, includes/compatibility/class-sw-compatibility.php:97, includes/compatibility/class-sw-compatibility.php:506, includes/share/class-social-share.php:1259, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
+#: includes/compatibility/class-fsb-compatibility.php:76, includes/compatibility/class-mashshare-compatibility.php:95, includes/compatibility/class-mashshare-compatibility.php:294, includes/compatibility/class-sw-compatibility.php:97, includes/compatibility/class-sw-compatibility.php:506, includes/share/class-social-share.php:1278, includes/admin/settings/class-settings.php:203, includes/admin/settings/class-settings.php:255, includes/admin/settings/class-settings.php:283
 msgid "Error. Access denied."
 msgstr ""
 
@@ -709,53 +717,53 @@ msgstr[1] ""
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:349
+#: includes/share/class-social-share.php:353
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:416
+#: includes/share/class-social-share.php:420
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:424
+#: includes/share/class-social-share.php:428
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:424
+#: includes/share/class-social-share.php:428
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:665
+#: includes/share/class-social-share.php:668
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:738
+#: includes/share/class-social-share.php:746
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:953
+#: includes/share/class-social-share.php:961
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1302
+#: includes/share/class-social-share.php:1321
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1303
+#: includes/share/class-social-share.php:1322
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1313, includes/share/class-social-share.php:1318
+#: includes/share/class-social-share.php:1332, includes/share/class-social-share.php:1337
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1314
+#: includes/share/class-social-share.php:1333
 msgid "Expires on "
 msgstr ""
 
-#: includes/share/class-social-share.php:1319
+#: includes/share/class-social-share.php:1338
 msgid "Never expires."
 msgstr ""
 
@@ -827,103 +835,103 @@ msgstr ""
 msgid "Bitly authorization and URL shortening will not work on localhost."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:538
+#: pro/includes/class-meta-tags.php:573
 msgid "Enable Social Meta"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:544
+#: pro/includes/class-meta-tags.php:579
 msgid "Default Share Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:545
+#: pro/includes/class-meta-tags.php:580
 msgid "Upload an image that represents your website when shared on social networks. This field is used only if Featured Image or post specific image is not set. Recommended size is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:555
+#: pro/includes/class-meta-tags.php:590
 msgid "Twitter Card Layout"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:556
+#: pro/includes/class-meta-tags.php:591
 msgid "The Summary Card is designed to give the reader a preview of the content before clicking through to your website."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:559
+#: pro/includes/class-meta-tags.php:594
 msgid "Summary"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:560
+#: pro/includes/class-meta-tags.php:595
 msgid "Summary with Large Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:570
+#: pro/includes/class-meta-tags.php:605
 msgid "Website Twitter Username"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:571
+#: pro/includes/class-meta-tags.php:606
 msgid "The Twitter @username the card should be attributed to."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:581
+#: pro/includes/class-meta-tags.php:616
 msgid "Website Facebook Profile URL"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:582
+#: pro/includes/class-meta-tags.php:617
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:592, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:998, includes/admin/settings/config-settings.php:1293, includes/admin/settings/config-settings.php:1309, includes/admin/settings/config-settings.php:1324, includes/admin/settings/config-settings.php:1339, pro/includes/share/class-social-share-pro.php:1570, pro/includes/share/class-social-share-pro.php:2289
+#: pro/includes/class-meta-tags.php:627, includes/admin/settings/config-settings.php:107, includes/admin/settings/config-settings.php:998, includes/admin/settings/config-settings.php:1293, includes/admin/settings/config-settings.php:1309, includes/admin/settings/config-settings.php:1324, includes/admin/settings/config-settings.php:1339, pro/includes/share/class-social-share-pro.php:1570, pro/includes/share/class-social-share-pro.php:2289
 msgid "Note:"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:593
+#: pro/includes/class-meta-tags.php:628
 msgid "Post authors can specify their Twitter and Facebook info in %s settings."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:593
+#: pro/includes/class-meta-tags.php:628
 msgid "Profile"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:622
+#: pro/includes/class-meta-tags.php:657
 msgid "Social Media Title"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:624
+#: pro/includes/class-meta-tags.php:659
 msgid "A title which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:630
+#: pro/includes/class-meta-tags.php:665
 msgid "Social Media Description"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:632
+#: pro/includes/class-meta-tags.php:667
 msgid "A description which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:638
+#: pro/includes/class-meta-tags.php:673
 msgid "Social Media Image"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:640
+#: pro/includes/class-meta-tags.php:675
 msgid "Upload an image which will be displayed when this post is shared on networks that use Open Graph, such as Facebook, LinkedIn and others."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:641
+#: pro/includes/class-meta-tags.php:676
 msgid "Recommended image dimension is 1,200px by 628px."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:646
+#: pro/includes/class-meta-tags.php:681
 msgid "Social Media Video"
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:648
+#: pro/includes/class-meta-tags.php:683
 msgid "Upload a video which will be displayed when this post is shared on networks. Note that your video is not guaranteed to play in-line based on a variety of factors."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:649
+#: pro/includes/class-meta-tags.php:684
 msgid "Recommended video extension is mp4."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:655, includes/admin/settings/config-settings.php:1148
+#: pro/includes/class-meta-tags.php:690, includes/admin/settings/config-settings.php:1148
 msgid "Social Meta"
 msgstr ""
 
@@ -1465,10 +1473,6 @@ msgstr ""
 
 #: includes/admin/settings/config-metaboxes.php:11, includes/admin/settings/config-settings.php:6
 msgid "Social Sharing"
-msgstr ""
-
-#: includes/admin/settings/config-metaboxes.php:17
-msgid "Disable Share Buttons"
 msgstr ""
 
 #: includes/admin/settings/config-metaboxes.php:19

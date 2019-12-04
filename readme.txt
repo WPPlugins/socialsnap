@@ -2,7 +2,7 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 5.2.2
+Tested up to: 5.3
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -256,49 +256,37 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.7 =
+- Added: Shortcode for On Media share buttons.
+- Added: WPML configuration file.
+- Added: Option to disable share buttons in Quick Edit.
+
 = 1.1.6 =
 - Added: Migration support: MashShare - migrate settings and share counts.
 - Fixed: Incorrect share counts on posts page.
 - Fixed: Email share button opens a blank window.
 - Fixed: Minor CSS issues.
 
-= 1.1.5.6 =
-- Fixed: Social Meta Tags duplicate tags.
-- Fixed: Custom CSS generated for unused elements.
-
 = 1.1.5.5 =
 - Added: Social Warfare Click to Tweet migration.
 - Fixed: On Media buttons bug with duplicate images.
-- Fixed: Sticky Bar display after scroll not working.
 
 = 1.1.5.4 =
 - Fixed: Shared URL has no custom parameters.
 - Fixed: Copy button bug.
-- Fixed: YouTube followers.
-
-= 1.1.5.3 =
-- Fixed: Pinterest shared image not working.
 
 = 1.1.5.2 =
-- Improved: Share count recovery.
-- Improved: Open Graph meta tags.
 - Fixed: Total Share count not displaying.
 - Fixed: Settings panel unresponsive.
-- Fixed: Click to Tweet not using shortened links.
 - Fixed: Multiple share pop-ups opening.
 
 = 1.1.5.1 =
 - Improved: Facebook Share counts.
 
 = 1.1.5 =
-- Added: Facebook Share provider option: Social Snap App, Facebook Graph, SharedCount.com.
-- Added: Patreon Follow network.
-- Added: Facebook Messenger for Desktop.
-- Improved: Share count recovery.
-- Improved: Caching and pageserformance enhancements.
+- Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
+- Improved: Caching and performance enhancements.
 - Improved: CSS styling.
-- Improved: Social Meta Tags.
-- Fixed: Image duplicate appearing on AMP pages.
 - Fixed: Dismissed notices always visible.
 - Fixed: Share links appearing when disabled.
 - Removed: Google Plus share and follow network.

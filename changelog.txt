@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.7 =
+- Added: Shortcode for On Media share buttons.
+- Added: WPML configuration file.
+- Added: Option to disable share buttons in Quick Edit.
+
 = 1.1.6 =
 - Added: Migration support: MashShare - migrate settings and share counts.
 - Fixed: Incorrect share counts on posts page.
