@@ -130,7 +130,7 @@ class SocialSnap_Social_Share {
 
 			if ( 'never' !== $_GET['expires_in'] ) {
 				
-				set_transient(
+				set_site_transient(
 					'ss_facebook_token',
 					array(
 						'access_token' => sanitize_text_field( $_GET['access_token'] ),
@@ -141,7 +141,7 @@ class SocialSnap_Social_Share {
 
 			} else {
 
-				set_transient(
+				set_site_transient(
 					'ss_facebook_token',
 					array(
 						'access_token' => sanitize_text_field( $_GET['access_token'] ),
@@ -221,6 +221,8 @@ class SocialSnap_Social_Share {
 						} else {
 							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 1000 );
 						}
+
+						add_action( 'woocommerce_share', array( $this, 'inline_content_woocommerce_product' ) );
 					}
 					break;
 
@@ -424,7 +426,7 @@ class SocialSnap_Social_Share {
 				<div class="ss-popup-content">
 
 					<div class="ss-copy-action">
-						<input type="text" readonly="readonly" value="<?php echo esc_url( $permalink ); ?>" class="ss-copy-action-field" />
+						<input type="text" readonly="readonly" value="<?php echo esc_url( $permalink ); ?>" class="ss-copy-action-field" aria-label="<?php esc_html_e( 'Copy', 'socialsnap' ); ?>" />
 						<a href="#" class="ss-button" rel="nofollow"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
 						<i class="ss ss-copy"></i>
 					</div><!-- END .ss-copy-action -->
@@ -541,9 +543,13 @@ class SocialSnap_Social_Share {
 	 *
 	 * @since 1.0.0
 	 */
-	public function filter_content_inline_content_share( $content ) {
+	public function filter_content_inline_content_share( $content = '' ) {
 
 		if ( ! socialsnap_settings( 'ss_ss_inline_content_enabled' ) && ! is_admin() ) {
+			return $content;
+		}
+
+		if ( post_type_exists( 'product' ) && is_singular( 'product' ) ) {
 			return $content;
 		}
 
@@ -569,6 +575,25 @@ class SocialSnap_Social_Share {
 	}
 
 	/**
+	 * Share buttons on product pages.
+	 *
+	 * @since  1.1.8
+	 * @return void
+	 */
+	public function inline_content_woocommerce_product() {
+		
+		if ( ! socialsnap_settings( 'ss_ss_inline_content_enabled' ) && ! is_admin() ) {
+			return;
+		}
+
+		if ( ! is_admin() && ! $this->check_display_on( socialsnap_settings( 'ss_ss_inline_content_post_types' ) ) ) {
+			return;
+		}
+		
+		$this->render_position_inline_content();
+	}
+
+	/**
 	 * Filter content and insert on media sharing buttons
 	 *
 	 * @since 1.0.0
@@ -588,7 +613,11 @@ class SocialSnap_Social_Share {
 
 			if ( false !== strpos( $image, 'ss-on-media-img' ) ) {
 				continue;
-			}	
+			}
+
+			if ( false !== strpos( $image, 'rev-slide' ) ) {
+				continue;
+			}
 
 			preg_match( '@src="([^"]+)"@' , $image , $image_src );
 
@@ -708,7 +737,7 @@ class SocialSnap_Social_Share {
 		);
 
 		$settings = array_replace_recursive( $defaults, $settings );
-		$settings = apply_filters( 'socialsnap_social_share_display_args', $settings );
+		$settings = apply_filters( 'socialsnap_social_share_display_args', $settings, $location );
 		
 		if ( ! $settings['post_id'] ) {
 			$settings['post_id'] = socialsnap_get_current_post_id();
@@ -796,7 +825,7 @@ class SocialSnap_Social_Share {
 		$data = array_replace_recursive( $defaults, $data );
 
 		// Allow modification of data
-		$data = apply_filters( 'socialsnap_social_share_display_args', $data );
+		$data = apply_filters( 'socialsnap_social_share_display_args', $data, $location );
 
 		// Set up the Post ID
 		if ( ! $data['post_id'] ) {
@@ -994,6 +1023,15 @@ class SocialSnap_Social_Share {
 		$location_class = str_replace( '_', '-', $location );
 
 		$class[] = 'ss-' . $settings['position'] . '-'. $location_class;
+
+		if ( 'sidebar' === $location_class ) {
+			if ( in_array( $settings['position'], array( 'left-top', 'left-bottom' ) ) ) {
+				$class[] = 'ss-left-sidebar';
+			} elseif ( in_array( $settings['position'], array( 'right-top', 'right-bottom' ) ) ) {
+				$class[] = 'ss-right-sidebar';
+			}
+		}
+
 		$class[] = 'ss-' . $settings['button_size'] . '-icons'; 
 		
 		if ( $settings['hide_on_mobile'] ) {
@@ -1311,7 +1349,7 @@ class SocialSnap_Social_Share {
 	 */
 	public function add_settings_config( $settings ) {
 
-		$facebook_token = get_transient( 'ss_facebook_token' );
+		$facebook_token = get_site_transient( 'ss_facebook_token' );
 
 		if ( false !== $facebook_token ) {
 

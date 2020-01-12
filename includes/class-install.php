@@ -72,7 +72,7 @@ class SocialSnap_Install {
 		}
 
 		// Set our welcome redirect transient
-		set_transient( 'socialsnap_activation_redirect', true, 30 );
+		set_site_transient( 'socialsnap_activation_redirect', true, 30 );
 	}
 
 	/**

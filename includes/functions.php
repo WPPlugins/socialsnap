@@ -1148,7 +1148,7 @@ if ( ! function_exists( 'socialsnap_print_notice' ) ) {
 		$args = wp_parse_args( $args, $defaults );
 
 		// Get dismissed info
-		if ( get_transient( 'socialsnap_notice_' . $args['message_id'] ) ) {
+		if ( get_site_transient( 'socialsnap_notice_' . $args['message_id'] ) ) {
 			return;
 		}
 
@@ -1215,11 +1215,11 @@ if ( ! function_exists( 'socialsnap_dismiss_notice' ) ) {
 		$message_id = sanitize_text_field( $_POST['msgid'] );
 		$expires 	= isset( $_POST['expires'] ) ? intval( sanitize_text_field( $_POST['expires'] ) ) : 0;
 
-		$message				= (array) get_transient( 'socialsnap_notice_' . $message_id );
+		$message				= (array) get_site_transient( 'socialsnap_notice_' . $message_id );
 		$message['time']		= time();
 		$message['dismissed'] 	= true;
 
-		set_transient( 'socialsnap_notice_' . $message_id, $message, $expires );
+		set_site_transient( 'socialsnap_notice_' . $message_id, $message, $expires );
 		die;
 	}
 }
@@ -1312,7 +1312,7 @@ function socialsnap_get_attachment_id_by_url( $url ) {
 
 	$cache_key = 'socialsnap_attachment_id_' . md5( $url );
 
-	$post_id = get_transient( $cache_key, 'socialsnap_attachment_id_by_url' );
+	$post_id = get_site_transient( $cache_key, 'socialsnap_attachment_id_by_url' );
 
 	if ( false === $post_id ) {
 
@@ -1333,7 +1333,7 @@ function socialsnap_get_attachment_id_by_url( $url ) {
 	        }
 	    }
 
-	    set_transient( $cache_key, intval( $post_id ), 'socialsnap_attachment_id_by_url', 12 * HOUR_IN_SECONDS );
+	    set_site_transient( $cache_key, intval( $post_id ), 'socialsnap_attachment_id_by_url', 12 * HOUR_IN_SECONDS );
 	}
 
     return (int) $post_id;

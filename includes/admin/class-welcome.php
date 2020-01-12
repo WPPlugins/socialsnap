@@ -66,12 +66,12 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 	public function redirect() {
 
 		// Check if we should consider redirection.
-		if ( ! get_transient( 'socialsnap_activation_redirect' ) ) {
+		if ( ! get_site_transient( 'socialsnap_activation_redirect' ) ) {
 			return;
 		}
 
 		// If we are redirecting, clear the transient so it only happens once.
-		delete_transient( 'socialsnap_activation_redirect' );
+		delete_site_transient( 'socialsnap_activation_redirect' );
 
 		// Check option to disable welcome redirect.
 		if ( get_option( 'socialsnap_activation_redirect', false ) ) {

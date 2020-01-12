@@ -256,6 +256,17 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.8 =
+- Added: Migration support: Social Pug - migrate settings and share counts.
+- Improved: Yoast SEO compatibility.
+- Improved: WooCommerce compatibility.
+- Improved: WordPress Multisite.
+- Improved: Print styles.
+- Improved: Accessibility.
+- Fixed: Revolution Slider compatibility.
+- Fixed: Click To Tweet formatting not working.
+- Fixed: Minor CSS issues.
+
 = 1.1.7 =
 - Added: Shortcode for On Media share buttons.
 - Added: WPML configuration file.
@@ -266,29 +277,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Fixed: Incorrect share counts on posts page.
 - Fixed: Email share button opens a blank window.
 - Fixed: Minor CSS issues.
-
-= 1.1.5.5 =
-- Added: Social Warfare Click to Tweet migration.
-- Fixed: On Media buttons bug with duplicate images.
-
-= 1.1.5.4 =
-- Fixed: Shared URL has no custom parameters.
-- Fixed: Copy button bug.
-
-= 1.1.5.2 =
-- Fixed: Total Share count not displaying.
-- Fixed: Settings panel unresponsive.
-- Fixed: Multiple share pop-ups opening.
-
-= 1.1.5.1 =
-- Improved: Facebook Share counts.
-
-= 1.1.5 =
-- Added: Facebook Share provider option: Click Tracking, Facebook Graph API, SharedCount.com.
-- Improved: Caching and performance enhancements.
-- Improved: CSS styling.
-- Fixed: Dismissed notices always visible.
-- Fixed: Share links appearing when disabled.
-- Removed: Google Plus share and follow network.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

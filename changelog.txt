@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 1.1.8 =
+- Added: Migration support: Social Pug - migrate settings and share counts.
+- Improved: Yoast SEO compatibility.
+- Improved: WooCommerce compatibility.
+- Improved: WordPress Multisite.
+- Improved: Print styles.
+- Improved: Accessibility.
+- Fixed: Revolution Slider compatibility.
+- Fixed: Click To Tweet formatting not working.
+- Fixed: Minor CSS issues.
+
 = 1.1.7 =
 - Added: Shortcode for On Media share buttons.
 - Added: WPML configuration file.

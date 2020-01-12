@@ -18,7 +18,7 @@ class SocialSnap_Rating {
 	public function __construct() {
 
 		// Admin notice requesting review.
-		add_action( 'admin_notices',     array( $this, 'review_request' ) );
+		// add_action( 'admin_notices',     array( $this, 'review_request' ) );
 
 		// Admin footer text.
 		add_filter( 'update_footer',     array( $this, 'filter_update_footer' ), 	 999 );

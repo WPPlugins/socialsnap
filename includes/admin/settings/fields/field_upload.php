@@ -16,13 +16,13 @@ class SocialSnap_Field_upload {
 	 * @since 4.0
 	 */
 	function __construct( $value ) {
-		$this->field 		= $value['type'];
-        $this->name 		= $value['name'];
-        $this->id 			= $value['id'];
-        $this->default 		= isset( $value['default'] ) 	? $value['default'] 							: '';
-        $this->value 		= isset( $value['value'] ) 		? $value['value'] 								: '';
-        $this->description 	= isset( $value['desc'] ) 		? $value['desc'] 								: '';
-        $this->dependency 	= isset( $value['dependency'] ) ? $value['dependency'] 							: '';
+		$this->field       = $value['type'];
+        $this->name        = $value['name'];
+        $this->id          = $value['id'];
+        $this->default     = isset( $value['default'] ) ? $value['default'] : '';
+        $this->value       = isset( $value['value'] ) ? $value['value'] : '';
+        $this->description = isset( $value['desc'] ) ? $value['desc'] : '';
+        $this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 	}
 
 	/**

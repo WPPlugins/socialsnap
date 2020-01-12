@@ -292,7 +292,7 @@ class SocialSnap_Social_Follow {
 
 		// Get stored value
 		if ( isset( $this->configured_networks[ $network ]['profile'] ) && isset( $this->configured_networks[ $network ]['profile']['username'] ) ) {
-			$cache = get_transient( 'socialsnap_follow_count_' . $network . '_' . $this->configured_networks[ $network ]['profile']['username'] );
+			$cache = get_site_transient( 'socialsnap_follow_count_' . $network . '_' . $this->configured_networks[ $network ]['profile']['username'] );
 		} 
 		// Issue with retrieving user profile, can't proceed
 		else {
@@ -331,7 +331,7 @@ class SocialSnap_Social_Follow {
 			if ( $count != $cache && ! is_admin() ) {
 
 				// Save new count
-				set_transient( 'socialsnap_follow_count_' . $network . '_' . $network_settings['profile']['username'], $count, 24*60*60 );
+				set_site_transient( 'socialsnap_follow_count_' . $network . '_' . $network_settings['profile']['username'], $count, 24*60*60 );
 			}
 		}
 
@@ -383,7 +383,7 @@ class SocialSnap_Social_Follow {
 		// Store values
 		if ( is_numeric( $result ) && $username ) {
 
-			set_transient( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result, 24*60*60 );
+			set_site_transient( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result, 24*60*60 );
 			update_option( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result );
 			wp_send_json_success( array( 'count' => socialsnap_format_number( (int) $result ) ) );
 		}

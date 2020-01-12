@@ -242,7 +242,7 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 	private function get_addon_list( $force = false ) {
 
 		// Get stored addons array
-		$addons = get_transient( 'socialsnap_addons' );
+		$addons = get_site_transient( 'socialsnap_addons' );
 
 		// Force refresh the value or fetch if does not exist.
 		if ( $force || false === $addons ) {
@@ -265,13 +265,13 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 
 		// If there was an API error, set transient for only 10 minutes.
 		if ( is_wp_error( $addons ) ) {
-			set_transient( 'socialsnap_addons', false, 10 * MINUTE_IN_SECONDS );
+			set_site_transient( 'socialsnap_addons', false, 10 * MINUTE_IN_SECONDS );
 			return false;
 		}
 
 		// If there was an error retrieving the addons, set the error.
 		if ( isset( $addons->error ) ) {
-			set_transient( 'socialsnap_addons', false, 10 * MINUTE_IN_SECONDS );
+			set_site_transient( 'socialsnap_addons', false, 10 * MINUTE_IN_SECONDS );
 			return false;
 		}
 
@@ -279,7 +279,7 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 		$addons = json_decode( json_encode( $addons ), true );
 
 		// Otherwise, our request worked. Save the data and return it.
-		set_transient( 'socialsnap_addons', $addons, DAY_IN_SECONDS );
+		set_site_transient( 'socialsnap_addons', $addons, DAY_IN_SECONDS );
 		return $addons;
 	}
 

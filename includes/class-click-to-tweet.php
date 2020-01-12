@@ -62,11 +62,11 @@ class SocialSnap_Click_To_Tweet {
 		$shortcode = '[ss_click_to_tweet';
 
 		if ( isset( $attributes['content'] ) && '' !== $attributes['content'] ) {
-			$shortcode .= ' content="' . sanitize_textarea_field( $attributes['content'] ) . '"';
+			$shortcode .= ' content="' . wp_kses_post( htmlentities( $attributes['content'], ENT_QUOTES ) ) . '"';
 		}
 
 		if ( isset( $attributes['tweet'] ) && '' !== $attributes['tweet'] ) {
-			$shortcode .= ' tweet="' . sanitize_textarea_field( $attributes['tweet'] ) . '"';
+			$shortcode .= ' tweet="' . wp_kses_post( htmlentities( $attributes['tweet'] ), ENT_QUOTES ) . '"';
 		}
 
 		if ( isset( $attributes['style'] ) ) {

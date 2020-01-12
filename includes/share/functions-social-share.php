@@ -227,7 +227,7 @@ function socialsnap_generate_share_request_url( $network, $url ) {
 					$token = socialsnap_settings( 'ss_ss_facebook_access_token' );
 				} else {
 
-					$_token = get_transient( 'ss_facebook_token' );
+					$_token = get_site_transient( 'ss_facebook_token' );
 
 					if ( false !== $_token && isset( $_token['access_token'] ) ) {
 						$token = $_token['access_token'];
