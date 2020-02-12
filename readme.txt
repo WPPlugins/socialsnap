@@ -256,6 +256,15 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.8.2 =
+- Fixed: Click to Tweet displays HTML tags.
+- Fixed: Floating Sidebar buttons share wrong page.
+- Fixed: Quick Edit option to disable sharing not working.
+- Improved: Accessibility.
+
+= 1.1.8.1 =
+- Fixed: Quick Editor option to Disable share counts not working on pages.
+
 = 1.1.8 =
 - Added: Migration support: Social Pug - migrate settings and share counts.
 - Improved: Yoast SEO compatibility.
@@ -271,11 +280,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Added: Shortcode for On Media share buttons.
 - Added: WPML configuration file.
 - Added: Option to disable share buttons in Quick Edit.
-
-= 1.1.6 =
-- Added: Migration support: MashShare - migrate settings and share counts.
-- Fixed: Incorrect share counts on posts page.
-- Fixed: Email share button opens a blank window.
-- Fixed: Minor CSS issues.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

@@ -5,7 +5,7 @@
  * Description: Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap
  * Author:      Social Snap, LLC
  * Author URI:  https://socialsnap.com
- * Version:     1.1.8
+ * Version:     1.1.8.2
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.8';
+		public $version = '1.1.8.2';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
@@ -142,37 +142,37 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 */
 		private function constants() {
 
-			// Plugin version
+			// Plugin version.
 			if ( ! defined( 'SOCIALSNAP_VERSION' ) ) {
 				define( 'SOCIALSNAP_VERSION', $this->version );
 			}
 
-			// Plugin Folder Path
+			// Plugin Folder Path.
 			if ( ! defined( 'SOCIALSNAP_PLUGIN_DIR' ) ) {
 				define( 'SOCIALSNAP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 			}
 
-			// Plugin Folder URL
+			// Plugin Folder URL.
 			if ( ! defined( 'SOCIALSNAP_PLUGIN_URL' ) ) {
 				define( 'SOCIALSNAP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 			}
 
-			// Plugin Root File
+			// Plugin Root File.
 			if ( ! defined( 'SOCIALSNAP_PLUGIN_FILE' ) ) {
 				define( 'SOCIALSNAP_PLUGIN_FILE', __FILE__ );
 			}
 
-			// Plugin Settings
+			// Plugin Settings.
 			if ( ! defined( 'SOCIALSNAP_SETTINGS' ) ) {
 				define( 'SOCIALSNAP_SETTINGS', 'socialsnap_settings' );
 			}
 
-			// Plugin API
+			// Plugin API.
 			if ( ! defined( 'SOCIALSNAP_API' ) ) {
 				define( 'SOCIALSNAP_API', 'https://socialsnap.com/' );
 			}
 
-			// Plugin Pro Dir Settings
+			// Plugin Pro Dir Settings.
 			if ( ! defined( 'SOCIALSNAP_PRO_DIR' ) ) {
 				if ( file_exists( SOCIALSNAP_PLUGIN_DIR . 'pro/socialsnap-pro.php' ) ) {
 					self::$instance->pro = true;

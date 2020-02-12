@@ -142,7 +142,7 @@ class SocialSnap_Click_To_Tweet {
 
 		// Generate tweet URL
 		$tweet_url = socialsnap_twitter_share_url(
-			$ctt['tweet'],
+			wp_strip_all_tags( html_entity_decode( $ctt['tweet'] ) ),
 			$ctt['link'],
 			$ctt['via'],
 			$ctt['related']
@@ -152,9 +152,9 @@ class SocialSnap_Click_To_Tweet {
 		?>
 		<div class="ss-ctt-wrapper ss-ctt-style-<?php echo $ctt['style'] . $ctt['hide_on_mobile']; ?>" data-ss-post-id="<?php the_ID(); ?>" data-nonce="<?php echo wp_create_nonce( 'socialsnap-ctt-add-to-db' ); ?>">
 			
-			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-tweet" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow" target="_blank"><?php echo $ctt['content']; ?></a>
+			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-tweet" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank"><?php echo html_entity_decode( $ctt['content'] ); ?></a>
 
-			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-link" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow" target="_blank">
+			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-link" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank">
 				<span><?php _e( 'Click to Tweet', 'socialsnap' ); ?></span>
 				<i class="ss ss-twitter"></i>
 			</a>

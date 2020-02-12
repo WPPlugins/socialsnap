@@ -1,5 +1,14 @@
 == Changelog ==
 
+= 1.1.8.2 =
+- Fixed: Click to Tweet displays HTML tags.
+- Fixed: Floating Sidebar buttons share wrong page.
+- Fixed: Quick Edit option to disable sharing not working.
+- Improved: Accessibility.
+
+= 1.1.8.1 =
+- Fixed: Quick Editor option to Disable share counts not working on pages.
+
 = 1.1.8 =
 - Added: Migration support: Social Pug - migrate settings and share counts.
 - Improved: Yoast SEO compatibility.

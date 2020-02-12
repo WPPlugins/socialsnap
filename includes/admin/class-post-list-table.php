@@ -35,6 +35,7 @@ class SocialSnap_Post_List_Table {
 		add_action( 'save_post', array( $this, 'quick_edit_save' ), 20, 1 );
 		add_action( 'admin_footer', array( $this, 'quick_edit_javascript' ) );
 		add_filter( 'post_row_actions', array( $this, 'expand_quick_edit_link' ), 10, 2 );
+		add_filter( 'page_row_actions', array( $this, 'expand_quick_edit_link' ), 10, 2 );
 	}
 
 	/**
@@ -168,9 +169,12 @@ class SocialSnap_Post_List_Table {
 	function quick_edit_javascript() {
 		?>
 		<script type="text/javascript">
-		function socialsnap_checked_disable_share( fieldValue ) {
+		function socialsnap_checked_disable_share( e, fieldValue ) {
+			e.preventDefault();
 			inlineEditPost.revert();
-			jQuery( '.ss_social_share_disable' ).attr( 'checked', 0 == fieldValue ? false : true );
+			document.querySelectorAll( '.ss_social_share_disable' ).forEach((item) => {
+				item.checked = 0 == fieldValue ? false : true;
+			})
 		}
 		</script>
 		<?php
@@ -189,7 +193,7 @@ class SocialSnap_Post_List_Table {
 		$data                            = empty( $data ) ? 0 : 1;
 		$actions['inline hide-if-no-js'] = '<a href="#" class="editinline" title="';
 		$actions['inline hide-if-no-js'] .= esc_attr( 'Edit this item inline' ) . '"';
-		$actions['inline hide-if-no-js'] .= " onclick=\"socialsnap_checked_disable_share('{$data}')\" >";
+		$actions['inline hide-if-no-js'] .= " onclick=\"socialsnap_checked_disable_share(event,'{$data}')\" >";
 		$actions['inline hide-if-no-js'] .= 'Quick Edit';
 		$actions['inline hide-if-no-js'] .= '</a>';
 

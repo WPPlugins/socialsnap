@@ -59,6 +59,14 @@ class SocialSnap_Social_Share {
 	protected $share_all_popup_displayed = false;
 
 	/**
+	 * Current post ID.
+	 *
+	 * @since 1.1.8
+	 * @var array
+	 */
+	protected $post_id = false;
+
+	/**
 	 * Main SocialSnap_Social_Share Instance.
 	 *
 	 * @since 1.1.6
@@ -119,6 +127,9 @@ class SocialSnap_Social_Share {
 
 		// Share buttons positions.
 		$this->positions = socialsnap_get_social_share_positions();
+
+		// Post ID.
+		$this->post_id = socialsnap_get_current_post_id();
 
 		// Crate marker that shares have expired and to fetch new.
 		if ( ! is_admin() ) {
@@ -353,7 +364,7 @@ class SocialSnap_Social_Share {
 				
 				<div class="ss-popup-heading">
 					<span><?php _e( 'Share via', 'socialsnap' ); ?></span>
-					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow"><i class="ss ss-close"></i></a>
+					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow noopener"><i class="ss ss-close"></i></a>
 				</div><!-- END .ss-popup-heading -->
 
 				<div class="ss-popup-content">
@@ -369,7 +380,7 @@ class SocialSnap_Social_Share {
 							?>
 							
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="#" data-ss-ss-link="<?php echo $share_url; ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?> rel="nofollow">
+								<a href="#" data-ss-ss-link="<?php echo $share_url; ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?> rel="nofollow noopener">
 									<i class="ss ss-<?php echo $id; ?>"></i>
 									<span><?php echo $name; ?></span>
 									<?php /*<span class="ss-popup-network-counter"><?php echo socialsnap_get_share_count( $id, array( 'url' => $permalink, 'post_id' => $post_id ) ); */ ?>
@@ -420,14 +431,14 @@ class SocialSnap_Social_Share {
 				
 				<div class="ss-popup-heading">
 					<span><?php esc_html_e( 'Copy link', 'socialsnap' ); ?></span>
-					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow"><i class="ss ss-close"></i></a>
+					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow noopener"><i class="ss ss-close"></i></a>
 				</div><!-- END .ss-popup-heading -->
 
 				<div class="ss-popup-content">
 
 					<div class="ss-copy-action">
 						<input type="text" readonly="readonly" value="<?php echo esc_url( $permalink ); ?>" class="ss-copy-action-field" aria-label="<?php esc_html_e( 'Copy', 'socialsnap' ); ?>" />
-						<a href="#" class="ss-button" rel="nofollow"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
+						<a href="#" class="ss-button" rel="nofollow noopener"><?php _e( 'Copy', 'socialsnap' ); ?><span class="ss-share-network-tooltip"><?php _e( 'Copied', 'socialsnap' ); ?></span></a>
 						<i class="ss ss-copy"></i>
 					</div><!-- END .ss-copy-action -->
 
@@ -480,10 +491,14 @@ class SocialSnap_Social_Share {
 		?>
 		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>"<?php echo $attributes; ?>>
 
-			<?php 
-			$this->render_share_count( 'sidebar' );
-			$this->render_social_icons( 'sidebar' );
-			$this->render_view_count( 'sidebar' ); 
+			<?php
+			$params = array(
+				'post_id' => $this->post_id,
+			);
+
+			$this->render_share_count( 'sidebar', $params );
+			$this->render_social_icons( 'sidebar', $params );
+			$this->render_view_count( 'sidebar', $params ); 
 			?>
 
 			<span class="ss-hide-floating-bar">
@@ -907,7 +922,7 @@ class SocialSnap_Social_Share {
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $network . '-color', $network, $data['post_id'] ); ?>
 
-						<a href="#" data-ss-ss-link="<?php echo $share_url; ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow" <?php echo $additional_data; ?>>
+						<a href="#" data-ss-ss-link="<?php echo $share_url; ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; ?>>
 					<?php } ?>
 
 						<span class="ss-share-network-content">
@@ -970,7 +985,7 @@ class SocialSnap_Social_Share {
 				?>
 
 				<li>
-					<a href="#" class="<?php echo $no_label_class; ?>ss-share-all ss-shareall-color" rel="nofollow">
+					<a href="#" class="<?php echo $no_label_class; ?>ss-share-all ss-shareall-color" rel="nofollow noopener">
 						<span class="ss-share-network-content">
 							<i class="ss ss-plus"></i>
 					

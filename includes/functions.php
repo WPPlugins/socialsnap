@@ -60,7 +60,7 @@ function socialsnap_enqueue_assets() {
 	);
 
 	// Enqueue frontend scripts
-	wp_enqueue_script(
+	wp_register_script(
 		'socialsnap-js',
 		SOCIALSNAP_PLUGIN_URL . 'assets/js/socialsnap.js',
 		array( 'jquery' ),
@@ -70,11 +70,11 @@ function socialsnap_enqueue_assets() {
 
 	// Localize variables to be used in plugin JavaScript files.
 	$strings = array(
-		'ajaxurl' 			=> admin_url( 'admin-ajax.php' ),
-		'on_media_width'	=> socialsnap_settings( 'ss_ss_on_media_minwidth' ),
-		'on_media_height'	=> socialsnap_settings( 'ss_ss_on_media_minheight' ),
-		'nonce'				=> wp_create_nonce( 'socialsnap-nonce' ),
-		'post_id'           => socialsnap_get_current_post_id(),
+		'ajaxurl'         => admin_url( 'admin-ajax.php' ),
+		'on_media_width'  => socialsnap_settings( 'ss_ss_on_media_minwidth' ),
+		'on_media_height' => socialsnap_settings( 'ss_ss_on_media_minheight' ),
+		'nonce'           => wp_create_nonce( 'socialsnap-nonce' ),
+		'post_id'         => socialsnap_get_current_post_id(),
 	);
 
 	$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
@@ -84,6 +84,8 @@ function socialsnap_enqueue_assets() {
 		'socialsnap_script',
 		$strings
 	);
+
+	wp_enqueue_script( 'socialsnap-js' );
 
 }
 add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );
@@ -276,9 +278,9 @@ function socialsnap_get_shared_title( $args = array() ) {
 
 	$args = wp_parse_args( $args, $defaults );
 
-	if ( '' === $args['title'] ) {
+	if ( empty( $args['title'] ) ) {
 
-		if ( '' === $args['post_id'] ) {
+		if ( ! empty( $args['post_id'] ) ) {
 			$args['title'] = socialsnap_get_current_page_title( $args['post_id'] );
 		} else {
 			$args['title'] = socialsnap_get_current_page_title();
@@ -858,9 +860,9 @@ function socialsnap_add_to_stats_db( $data ) {
 	$count 		= isset( $data['count'] ) 		? intval( $data['count'] ) : 0;
 
 	$stats 		= array(
-		'post_id'		=> $post_id,
-		'network'		=> $network,
-		'type'			=> $type,	
+		'post_id' => $post_id,
+		'network' => $network,
+		'type'    => $type,	
 	);
 
 	// User IP is not required fro API Counts, but count parameter should be checked.

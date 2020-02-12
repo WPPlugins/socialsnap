@@ -247,7 +247,7 @@ class SocialSnap_Social_Follow {
 				?>
 
 				<div class="ss-follow-column"<?php echo $additional_data; ?>>
-					<a href="<?php echo $network_url; ?>" class="ss-follow-network ss-<?php echo $network_id; ?>-color" rel="nofollow" target="_blank">
+					<a href="<?php echo $network_url; ?>" class="ss-follow-network ss-<?php echo $network_id; ?>-color" rel="nofollow noopener" aria-label="" target="_blank">
 						<i class="ss ss-<?php echo $network_id; ?>"></i>
 
 						<?php if ( $a['labels'] && $network_settings['label'] || is_admin() ) { ?>
