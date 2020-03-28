@@ -5,7 +5,7 @@
  * Description: Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap
  * Author:      Social Snap, LLC
  * Author URI:  https://socialsnap.com
- * Version:     1.1.8.2
+ * Version:     1.1.8.3
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.8.2';
+		public $version = '1.1.8.3';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
@@ -120,17 +120,15 @@ if ( class_exists( 'SocialSnap' ) ) {
 
 				self::$instance = new SocialSnap;
 				self::$instance->constants();
-				self::$instance->settings = get_option( SOCIALSNAP_SETTINGS );
 				self::$instance->load_textdomain();
 				self::$instance->includes();
-				self::$instance->objects();
 
 				// Determine plugin type
 				if ( self::$instance->pro ) {
 					require_once SOCIALSNAP_PLUGIN_DIR . 'pro/socialsnap-pro.php';
 				}
 
-				add_action( 'plugins_loaded', array( self::$instance, 'objects' ), 10 );
+				add_action( 'plugins_loaded', array( self::$instance, 'objects' ), 20 );
 			}
 			return self::$instance;
 		}
@@ -240,9 +238,12 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 */
 		public function objects() {
 
+			// Initialize settings.
+			socialsnap()->settings = get_option( SOCIALSNAP_SETTINGS );
+			
 			// Create an instance of SocialSnap_Stats
 			socialsnap()->stats = new SocialSnap_Stats();
-			
+
 			// Hook now that all of the Social Snap stuff is loaded.
 			do_action( 'socialsnap_loaded' );
 		}

@@ -115,17 +115,16 @@ class SocialSnap_Social_Followers_Widget extends WP_Widget {
 	 */
 	function update( $new_instance, $old_instance ) {
 
-		$new_instance['title'] 				= wp_strip_all_tags( $new_instance['title'] );
-
-		$new_instance['networks']			= isset( $new_instance['networks'] ) 			? sanitize_text_field( $new_instance['networks'] ) : '';
-		$new_instance['total_followers']	= isset( $new_instance['total_followers'] ) 	? '1' : false;
-		$new_instance['button_followers']	= isset( $new_instance['button_followers'] ) 	? '1' : false;
-		$new_instance['spacing']			= isset( $new_instance['spacing'] ) 			? '1' : false;
-		$new_instance['vertical']			= isset( $new_instance['vertical'] ) 			? '1' : false;
-		$new_instance['labels']				= isset( $new_instance['labels'] ) 				? '1' : false;
-		$new_instance['size']				= isset( $new_instance['size'] ) 				? $new_instance['size'] 	: socialsnap_settings( 'ss_sf_button_size' );
-		$new_instance['columns']			= isset( $new_instance['columns'] ) 			? $new_instance['columns'] 	: socialsnap_settings( 'ss_sf_button_columns' );
-		$new_instance['scheme']				= isset( $new_instance['scheme'] ) 				? $new_instance['scheme'] 	: socialsnap_settings( 'ss_sf_button_scheme' );
+		$new_instance['title']            = wp_strip_all_tags( $new_instance['title'] );
+		$new_instance['networks']         = isset( $new_instance['networks'] ) ? sanitize_text_field( $new_instance['networks'] ) : '';
+		$new_instance['total_followers']  = isset( $new_instance['total_followers'] ) && $new_instance['total_followers'] ? '1' : false;
+		$new_instance['button_followers'] = isset( $new_instance['button_followers'] ) && $new_instance['button_followers'] ? '1' : false;
+		$new_instance['spacing']          = isset( $new_instance['spacing'] ) && $new_instance['spacing'] ? '1' : false;
+		$new_instance['vertical']         = isset( $new_instance['vertical'] ) && $new_instance['vertical'] ? '1' : false;
+		$new_instance['labels']           = isset( $new_instance['labels'] ) && $new_instance['labels'] ? '1' : false;
+		$new_instance['size']             = isset( $new_instance['size'] ) ? $new_instance['size'] : socialsnap_settings( 'ss_sf_button_size' );
+		$new_instance['columns']          = isset( $new_instance['columns'] ) ? $new_instance['columns'] : socialsnap_settings( 'ss_sf_button_columns' );
+		$new_instance['scheme']           = isset( $new_instance['scheme'] ) ? $new_instance['scheme'] : socialsnap_settings( 'ss_sf_button_scheme' );
 
 		return $new_instance;
 	}

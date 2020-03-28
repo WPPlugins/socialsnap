@@ -2,7 +2,7 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 5.3
+Tested up to: 5.4
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -256,6 +256,14 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.8.3 =
+- Added: Filter for "Powered by" link.
+- Improved: Share buttons shortcode can specify shared text.
+- Improved: PHP Compatibility.
+- Improved: Accessibility.
+- Fixed: WPML Translations not working.
+- Fixed: Follow widget not working with some page builders.
+
 = 1.1.8.2 =
 - Fixed: Click to Tweet displays HTML tags.
 - Fixed: Floating Sidebar buttons share wrong page.
@@ -275,10 +283,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Fixed: Revolution Slider compatibility.
 - Fixed: Click To Tweet formatting not working.
 - Fixed: Minor CSS issues.
-
-= 1.1.7 =
-- Added: Shortcode for On Media share buttons.
-- Added: WPML configuration file.
-- Added: Option to disable share buttons in Quick Edit.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

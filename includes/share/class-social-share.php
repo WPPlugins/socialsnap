@@ -827,12 +827,13 @@ class SocialSnap_Social_Share {
 			'permalink'		=> socialsnap_get_current_url(),
 			'image'			=> '',
 			'options'		=> array(
-				'networks'				=> array(),
-				'share_count'			=> socialsnap_settings( 'ss_ss_' . $location . '_share_count' ),
-				'tooltip'				=> socialsnap_settings( 'ss_ss_' . $location . '_label_tooltip' ),
-				'all_networks'			=> socialsnap_settings( 'ss_ss_' . $location . '_all_networks' ),
-				'inline_button_label'	=> socialsnap_settings( 'ss_ss_inline_content_button_label' ),
-				'hover_animation'		=> socialsnap_settings( 'ss_ss_inline_content_hover_animation' ),
+				'networks'            => array(),
+				'share_text'          => '',
+				'share_count'         => socialsnap_settings( 'ss_ss_' . $location . '_share_count' ),
+				'tooltip'             => socialsnap_settings( 'ss_ss_' . $location . '_label_tooltip' ),
+				'all_networks'        => socialsnap_settings( 'ss_ss_' . $location . '_all_networks' ),
+				'inline_button_label' => socialsnap_settings( 'ss_ss_inline_content_button_label' ),
+				'hover_animation'     => socialsnap_settings( 'ss_ss_inline_content_hover_animation' ),
 			)
 		);
 
@@ -847,7 +848,11 @@ class SocialSnap_Social_Share {
 			$data['post_id'] = socialsnap_get_current_post_id( $data['permalink'] );
 		}
 
-		$data['title'] = socialsnap_get_shared_title( array( 'post_id' => $data['post_id'], 'location' => $location ) );
+		if ( ! $data['options']['share_text'] ) {
+			$data['title'] = socialsnap_get_shared_title( array( 'post_id' => $data['post_id'], 'location' => $location ) );
+		} else {
+			$data['title'] = $data['options']['share_text'];
+		}
 
 		// No networks specified, take from settings
 		if ( ! is_array( $data['options']['networks'] ) || empty( $data['options']['networks'] ) ) {
@@ -1132,8 +1137,9 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
-		$expired = socialsnap_share_count_expired( socialsnap_get_current_url(), socialsnap_get_current_post_id() );
-		$post_id = socialsnap_get_current_post_id();
+		$url     = socialsnap_get_current_url();
+		$post_id = socialsnap_get_current_post_id( $url );
+		$expired = socialsnap_share_count_expired( $url, $post_id );
 
 		// Only do for published pages.
 		if ( $post_id > 0 && 'publish' !== get_post_status( $post_id ) ) {
@@ -1179,6 +1185,7 @@ class SocialSnap_Social_Share {
 
 		$defaults = array(
 			'networks'       => '',
+			'share_text'     => '',
 			'align'          => socialsnap_settings( 'ss_ss_inline_content_position' ),
 			'total'          => socialsnap_settings( 'ss_ss_inline_content_total_count' ),
 			'shape'          => socialsnap_settings( 'ss_ss_inline_content_button_shape' ),
@@ -1229,17 +1236,18 @@ class SocialSnap_Social_Share {
 		}
 
 		$options = array(
-			'networks'				=> $atts['networks'],
-			'button_shape'			=> $atts['shape'],
-			'button_size'			=> $atts['size'],
-			'button_spacing'		=> $atts['spacing'],
-			'position'				=> $atts['align'],
-			'inline_button_label'	=> $atts['labels'],
-			'hide_on_mobile'		=> $atts['hide_on_mobile'],
-			'show_total_count'		=> $atts['total'],
-			'all_networks'			=> $atts['all_networks'],
-			'share_label'			=> false,
-			'format_number'         => $atts['format_number'],
+			'networks'            => $atts['networks'],
+			'share_text'          => $atts['share_text'],
+			'button_shape'        => $atts['shape'],
+			'button_size'         => $atts['size'],
+			'button_spacing'      => $atts['spacing'],
+			'position'            => $atts['align'],
+			'inline_button_label' => $atts['labels'],
+			'hide_on_mobile'      => $atts['hide_on_mobile'],
+			'show_total_count'    => $atts['total'],
+			'all_networks'        => $atts['all_networks'],
+			'share_label'         => false,
+			'format_number'       => $atts['format_number'],
 		);
 
 		$options = apply_filters( 'socialsnap_social_share_shotcode_options', $options, $atts );

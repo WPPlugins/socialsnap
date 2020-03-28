@@ -131,10 +131,12 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 		$args['post_id'] = socialsnap_get_current_post_id();
 	}
 
-	if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
-		$args['permalink'] = socialsnap_get_shared_permalink( array( 'permalink' => get_bloginfo('url'), 'network' => $network ) );
-	} elseif ( '' === $args['permalink'] ) {
-		$args['permalink'] = socialsnap_get_shared_permalink( array( 'post_id' => $args['post_id'], 'network' => $network ) );
+	if ( '' === $args['permalink'] ) {
+		if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
+			$args['permalink'] = socialsnap_get_shared_permalink( array( 'permalink' => get_bloginfo('url'), 'network' => $network ) );
+		} else {
+			$args['permalink'] = socialsnap_get_shared_permalink( array( 'post_id' => $args['post_id'], 'network' => $network ) );
+		}
 	}
 
 	$encoded_permalink 	= rawurlencode( $args['permalink'] );
@@ -249,7 +251,6 @@ function socialsnap_get_shared_permalink( $args = array() ) {
 	$args = wp_parse_args( $args, $defaults );
 
 	if ( '' === $args['permalink'] ) {
-
 		if ( '' === $args['post_id'] ) {
 			$args['permalink'] = socialsnap_get_current_url();
 		} else {
@@ -333,7 +334,7 @@ function socialsnap_get_current_url( $post_id = '' ) {
 		$permalink = get_permalink( $post_id );
 	}
 
-	return apply_filters( 'socialsnap_permalink', $permalink );
+	return apply_filters( 'socialsnap_permalink', $permalink, $post_id );
 }
 
 /**
@@ -1021,9 +1022,18 @@ function socialsnap_settings_require_upgrade( $settings ) {
  *
  * @since 1.0.0
  */
-function socialsnap_signature() { 
+function socialsnap_signature() {
 
-	$output = '<div class="ss-powered-by">Powered by <a href="https://socialsnap.com/?utm_source=WordPress&utm_medium=link&utm_campaign=inthewild" target="_blank" rel="nofollow noopener"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
+	$url = add_query_arg(
+		array(
+			'utm_source'   => 'WordPress',
+			'utm_medium'   => 'link',
+			'utm_campaign' => 'inthewild'
+		),
+		socialsnap_upgrade_link()
+	);
+
+	$output = '<div class="ss-powered-by">Powered by <a href="' . esc_attr( $url ) . '" target="_blank" rel="nofollow noopener"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
 
 	echo apply_filters( 'socialsnap_signature', $output );
 }

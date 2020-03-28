@@ -150,6 +150,9 @@
 				<key name="digg">
 					<key name="label" />		
 				</key>
+				<key name="discord">
+					<key name="label" />		
+				</key>
 				<key name="dribbble">
 					<key name="label" />		
 				</key>

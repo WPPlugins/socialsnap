@@ -233,7 +233,6 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		return $return;
 	}
 
-
 	/**
 	 * Get top content entries.
 	 *

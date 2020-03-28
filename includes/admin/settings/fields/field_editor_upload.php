@@ -88,7 +88,7 @@ class SocialSnap_Field_editor_upload {
 					href="#"
 					class="ss-upload-button ss-button"
 					id="<?php echo esc_attr( $this->id ); ?>_button"
-					data-type="<?php echo esc_attr( implode( $this->allowed_type, ',' ) ); ?>"
+					data-type="<?php echo esc_attr( implode( ',', $this->allowed_type ) ); ?>"
 					data-multiple="<?php echo intval( $this->multiple ); ?>">
 					<?php echo esc_html( $this->button_caption ); ?>
 				</a>

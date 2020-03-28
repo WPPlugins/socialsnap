@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 1.1.8.3 =
+- Added: Filter for "Powered by" link.
+- Improved: Share buttons shortcode can specify shared text.
+- Improved: PHP Compatibility.
+- Improved: Accessibility.
+- Fixed: WPML Translations not working.
+- Fixed: Follow widget not working with some page builders.
+
 = 1.1.8.2 =
 - Fixed: Click to Tweet displays HTML tags.
 - Fixed: Floating Sidebar buttons share wrong page.

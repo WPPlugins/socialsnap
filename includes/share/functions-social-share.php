@@ -494,6 +494,15 @@ function socialsnap_refresh_share_counts() {
 				update_post_meta( $post_id, 'ss_ss_share_count_' . $network, intval( $count ) );
 			}
 
+			socialsnap_add_to_stats_db(
+				array(
+					'network' => $network,
+					'post_id' => $post_id,
+					'type'    => 'share_api',
+					'count'   => $count - $saved,
+				)
+			);
+
 		} else {
 			$count = $saved;
 		}
