@@ -446,8 +446,9 @@ function socialsnap_refresh_share_counts() {
 	$_data = json_decode( $_data, true );
 
 	// Sanitize data.
-	$url     = isset( $_data['url'] ) ? esc_url_raw( $_data['url'] ) : '';
-	$post_id = isset( $_data['post_id'] ) ? intval( sanitize_text_field( $_data['post_id'] ) ) : '';
+	$url      = isset( $_data['url'] ) ? esc_url_raw( $_data['url'] ) : '';
+	$post_id  = isset( $_data['post_id'] ) ? intval( sanitize_text_field( $_data['post_id'] ) ) : '';
+	$networks = isset( $_data['networks'] ) ? $_data['networks'] : array();
 
 	// Both URL and post ID are required.
 	if ( ! $url || ! $post_id ) {
@@ -455,7 +456,7 @@ function socialsnap_refresh_share_counts() {
 	}
 
 	// Get list of social networks with API.
-	$networks = socialsnap_get_social_share_networks_with_api();
+	$networks = array_intersect( $networks, socialsnap_get_social_share_networks_with_api() );
 
 	$result = array();
 

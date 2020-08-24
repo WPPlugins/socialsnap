@@ -49,7 +49,7 @@ class SocialSnap_Field_toggle {
 				<span><?php echo $this->name; ?></span>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 
 				<?php if ( ! $is_pro ) { 

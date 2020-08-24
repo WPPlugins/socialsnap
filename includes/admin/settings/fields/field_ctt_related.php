@@ -53,7 +53,7 @@ class SocialSnap_Field_ctt_related {
 				<?php echo $this->name; ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 			</div>
 

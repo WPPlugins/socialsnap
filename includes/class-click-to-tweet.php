@@ -140,9 +140,9 @@ class SocialSnap_Click_To_Tweet {
 			$ctt['style'] = socialsnap_settings( 'ss_ctt_preview_style' );
 		}
 
-		// Generate tweet URL
+		// Generate tweet URL.
 		$tweet_url = socialsnap_twitter_share_url(
-			wp_strip_all_tags( html_entity_decode( $ctt['tweet'] ) ),
+			wp_strip_all_tags( html_entity_decode( $ctt['tweet'], ENT_QUOTES, get_bloginfo( 'charset' ) ) ),
 			$ctt['link'],
 			$ctt['via'],
 			$ctt['related']
@@ -156,7 +156,7 @@ class SocialSnap_Click_To_Tweet {
 
 			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-link" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank">
 				<span><?php _e( 'Click to Tweet', 'socialsnap' ); ?></span>
-				<i class="ss ss-twitter"></i>
+				<?php echo socialsnap()->icons->get_svg( 'twitter' ); ?>
 			</a>
 
 		</div><!-- END .ss-ctt-wrapper -->

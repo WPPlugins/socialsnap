@@ -38,7 +38,7 @@ class SocialSnap_Field_info {
 				<?php echo $this->description; ?>
 				<br/>
 				<a href="<?php echo socialsnap_upgrade_link(); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php _e( 'Upgrade Now', 'socialsnap' ); ?></a>
-				<i class="dashicons-ssbrand"></i>
+				<?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); ?>
 			</div><!-- END .ss-info-field -->
 
 		</div>

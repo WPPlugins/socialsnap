@@ -215,7 +215,11 @@ class SocialSnap_Social_Follow {
 
 		ob_start(); 
 
-		if ( $a['total_followers'] || is_admin() ) { 
+		?>
+
+		<div>
+
+		<?php if ( $a['total_followers'] || is_admin() ) { 
 
 			$total_followers = $this->get_total_followers( $a['networks'] ); ?>
 
@@ -248,7 +252,7 @@ class SocialSnap_Social_Follow {
 
 				<div class="ss-follow-column"<?php echo $additional_data; ?>>
 					<a href="<?php echo $network_url; ?>" class="ss-follow-network ss-<?php echo $network_id; ?>-color" rel="nofollow noopener" aria-label="<?php echo esc_attr( $network_id ); ?>" target="_blank">
-						<i class="ss ss-<?php echo $network_id; ?>"></i>
+						<span class="ss-follow-icon"><?php echo socialsnap()->icons->get_svg( $network_id ); ?></span>
 
 						<?php if ( $a['labels'] && $network_settings['label'] || is_admin() ) { ?>
 							<span class="ss-follow-network-label"><?php echo $network_settings['label']; ?></span>
@@ -268,6 +272,9 @@ class SocialSnap_Social_Follow {
 				</div><!-- END .ss-follow-column -->
 
 			<?php } ?>
+
+			</div>
+
 		</div>
 
 		<?php return ob_get_clean();
@@ -317,8 +324,13 @@ class SocialSnap_Social_Follow {
 				else {
 					$cache = isset( $network_settings['manual_followers'] ) ? (int) $network_settings['manual_followers'] : false;					
 				}
+			} elseif ( is_wp_error( $cache ) ) {
+				// Check if we have some previously stored value
+				if ( $c = get_option( 'socialsnap_follow_count_' . $network . '_' . $network_settings['profile']['username'] ) ) {
+					$cache = $c;
+				}
 			}
-			
+
 			$count = $cache;
 		} 
 
@@ -381,11 +393,21 @@ class SocialSnap_Social_Follow {
 		}
 
 		// Store values
-		if ( is_numeric( $result ) && $username ) {
+		if ( $username ) {
 
-			set_site_transient( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result, 24*60*60 );
-			update_option( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result );
-			wp_send_json_success( array( 'count' => socialsnap_format_number( (int) $result ) ) );
+			if ( is_numeric( $result ) ) {
+
+				$current_count = get_option( 'socialsnap_follow_count_' . $network . '_' . $username, 0 );
+
+				if ( $current_count && $current_count < $result ) {
+					update_option( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result );
+				}
+
+				set_site_transient( 'socialsnap_follow_count_' . $network . '_' . $username, (int) $result, 24*60*60 );
+				wp_send_json_success( array( 'count' => socialsnap_format_number( (int) $result ) ) );
+			} elseif ( is_wp_error( $result ) ) {
+				set_site_transient( 'socialsnap_follow_count_' . $network . '_' . $username, $result, 6*60*60 );
+			}
 		}
 
 		wp_send_json_error();

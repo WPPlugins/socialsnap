@@ -97,7 +97,7 @@ class SocialSnap_Admin_Page {
 		?>
 		
 		<div id="ss-header">
-			<img src="<?php echo SOCIALSNAP_PLUGIN_URL . 'assets/images/socialsnap.svg'; ?>" />
+			<?php echo socialsnap()->icons->get_svg( 'socialsnap-light' ); ?>
 		</div><!-- END #socialsnap-header -->
 
 		<?php if ( 'socialsnap-addons' === $_GET['page'] ) { ?>

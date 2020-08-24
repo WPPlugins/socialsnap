@@ -59,7 +59,7 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 			apply_filters( 'socialsnap_manage_cap', 'manage_options' ),
 			'socialsnap-settings',
 			array( $this, 'render' ),
-			'dashicons-ssbrand',
+			'data:image/svg+xml;base64,' . base64_encode( '<svg width="36" height="32" viewBox="0 0 30 32" version="1.1" xmlns="http://www.w3.org/2000/svg"><path fill="rgba(240,245,250,.6)" d="M22.293 0.146l7.602 4.172c0.386 0.201 0.386 0.541 0 0.757l-16.688 9.147c-1.684 0.943-2.241 2.271-1.669 3.461 0 0.093 0 0.201-0.201 0.263-0.207 0.088-0.441 0.088-0.649 0l-10.399-5.702c-0.386-0.201-0.386-0.541 0-0.757l20.628-11.311c0.428-0.225 0.937-0.236 1.375-0.031zM7.892 31.854l-7.602-4.172c-0.386-0.201-0.386-0.541 0-0.757l16.688-9.147c1.684-0.943 2.241-2.271 1.669-3.461 0-0.093 0-0.201 0.201-0.263 0.207-0.088 0.442-0.088 0.649 0l10.399 5.702c0.386 0.201 0.386 0.541 0 0.757l-20.628 11.311c-0.428 0.225-0.937 0.237-1.375 0.031z"></path></svg>' ),
 			apply_filters( 'socialsnap_menu_position', '999.1' )
 		);
 
@@ -389,6 +389,7 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 		$strings = array(
 			'ajaxurl' 		=> admin_url( 'admin-ajax.php' ),
 			'wait_text' 	=> __( 'Please wait&hellip;', 'socialsnap' ),
+			'icons'         => socialsnap()->icons->get_all_svg_icons(),
 			'nonce'			=> wp_create_nonce( 'socialsnap-admin' ),
 		);
 
@@ -537,7 +538,7 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 				</p>
 
 				<?php if ( isset ( $field['desc'] ) ) { ?>
-					<i class="ss-help-button ss-question-mark"></i>
+					<i class="ss-help-button ss-question-mark"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>
 			</div>
 
@@ -560,9 +561,11 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 							<?php if ( $require_upgrade ) { ?>
 								<span class="ss-pro-feature">
 												
-									<?php if ( isset( $sub_settings['icon'] ) ) { ?>
-										<i class="ss <?php echo $sub_settings['icon']; ?>"></i>
-									<?php } ?>
+									<?php
+									if ( isset( $sub_settings['icon'] ) ) {
+										echo socialsnap()->icons->get_svg( $sub_settings['icon'] );
+									}
+									?>
 
 									<span>
 										<?php echo $sub_settings['name']; ?>
@@ -582,10 +585,13 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 								</span>
 							<?php } else { ?>
 								<a href="#<?php echo $sub_id; ?>">
-									<?php if ( isset( $sub_settings['icon'] ) ) { ?>
-										<i class="ss <?php echo $sub_settings['icon']; ?>"></i>
-									<?php } ?>
-									<?php echo $sub_settings['name']; ?>
+									<?php
+									if ( isset( $sub_settings['icon'] ) ) {
+										echo socialsnap()->icons->get_svg( $sub_settings['icon'] );
+									}
+
+									echo $sub_settings['name'];
+									?>
 								</a>
 							<?php } ?>
 
@@ -653,9 +659,11 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 									<?php if ( $require_upgrade ) { ?>
 											<span class="ss-pro-feature">
 												
-												<?php if ( isset( $field['icon'] ) ) { ?>
-													<i class="ss <?php echo $field['icon']; ?>"></i>
-												<?php } ?>
+												<?php
+												if ( isset( $field['icon'] ) ) {
+													echo socialsnap()->icons->get_svg( $field['icon'] );
+												}
+												?>
 
 												<span>
 													<?php echo $field['name']; ?>
@@ -675,10 +683,14 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 											</span>
 									<?php } else { ?>
 											<a href="#<?php echo $id; ?>">
-												<?php if ( isset( $field['icon'] ) ) { ?>
-													<i class="ss <?php echo $field['icon']; ?>"></i>
-												<?php } ?>
-												<?php echo $field['name']; ?>
+
+												<?php
+												if ( isset( $field['icon'] ) ) {
+													echo socialsnap()->icons->get_svg( $field['icon'] );
+												}
+
+												echo $field['name'];
+												?>
 											</a>
 									<?php } ?>
 								</li>
@@ -721,9 +733,9 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 						<p><?php echo $this->get_random_fact(); ?></p>
 
 						<?php if ( ! socialsnap()->pro ) { ?>
-							<a href="<?php echo socialsnap_upgrade_link(); ?>" target="_blank" class="ss-upgrade ss-button"><i class="dashicons-ssbrand"></i><?php _e( 'Upgrade Now', 'socialsnap' ); ?></a>
+							<a href="<?php echo socialsnap_upgrade_link(); ?>" target="_blank" class="ss-upgrade ss-button"><?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); ?><?php _e( 'Upgrade Now', 'socialsnap' ); ?></a>
 						<?php } else { ?>
-							<a href="https://socialsnap.com/docs/" target="_blank" class="ss-upgrade ss-button"><i class="dashicons-ssbrand"></i><?php _e( 'Visit Help Center', 'socialsnap' ); ?></a>
+							<a href="https://socialsnap.com/docs/" target="_blank" class="ss-upgrade ss-button"><?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); ?><?php _e( 'Visit Help Center', 'socialsnap' ); ?></a>
 						<?php } ?>
 
 					</div><!-- END .ss-bottom-bar -->

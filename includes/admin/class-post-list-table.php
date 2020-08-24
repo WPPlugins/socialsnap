@@ -157,8 +157,10 @@ class SocialSnap_Post_List_Table {
 			return $post_id;
 		}
 
-		$data = empty( $_POST['ss_social_share_disable'] ) ? 0 : 1;
-		update_post_meta( $post_id, 'ss_social_share_disable', $data );
+		if ( isset( $_POST['_inline_edit'], $_POST['post_view'] ) ) {
+			$data = empty( $_POST['ss_social_share_disable'] ) ? 0 : 1;
+			update_post_meta( $post_id, 'ss_social_share_disable', $data );
+		}
 	}
 
 	/**

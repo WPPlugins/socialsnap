@@ -91,22 +91,6 @@ function socialsnap_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );
 
 /**
- * Enqueue backend dashicon
- *
- * @since 1.0.0
- */
-function socialsnap_enqueue_dashicon() {
-
-	wp_enqueue_style(
-		'socialsnap-dashicon',
-		SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-dashicon.css',
-		null,
-		SOCIALSNAP_VERSION
-	);
-}
-add_action( 'admin_enqueue_scripts', 'socialsnap_enqueue_dashicon' );
-
-/**
  * Build Share URL.
  *
  * @since 1.0.0
@@ -141,13 +125,9 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 
 	$encoded_permalink 	= rawurlencode( $args['permalink'] );
 
-	// Title
-	if ( class_exists( 'WooCommerce' ) && is_checkout() || $args['post_id'] <= 0 ) {
-		$args['title'] = socialsnap_get_shared_title( array( 'title' => get_bloginfo( 'name' ), 'network' => $network, 'location' => $args['location'] ) );
-	} elseif ( '' === $args['title'] ) {
+	// Title.
+	if ( empty( $args['title'] ) ) {
 		$args['title'] = socialsnap_get_shared_title( array( 'post_id' => $args['post_id'], 'network' => $network, 'location' => $args['location'] ) );
-	} else {
-		$args['title'] = apply_filters( 'socialsnap_social_share_title', $args['title'], $network, $args['post_id'], $args['location'] );
 	}
 	
 	$encoded_title = rawurlencode( wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) ) );
@@ -163,6 +143,7 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 			$custom_twt = $args['post_id'] > 0 ? get_post_meta( $args['post_id'], 'ss_ss_custom_tweet', true ) : false;
 
 			$args['title'] = $custom_twt ? $custom_twt : $args['title'];
+			$args['title'] = wp_strip_all_tags( html_entity_decode( $args['title'], ENT_QUOTES, 'UTF-8' ) );
 			
 			$url = socialsnap_twitter_share_url( 
 				$args['title'],
@@ -216,6 +197,10 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 			
 			break;
 
+		case 'copy' :
+			$url = $encoded_permalink;
+			break;
+
 		default :
 			break;
 	}
@@ -251,11 +236,7 @@ function socialsnap_get_shared_permalink( $args = array() ) {
 	$args = wp_parse_args( $args, $defaults );
 
 	if ( '' === $args['permalink'] ) {
-		if ( '' === $args['post_id'] ) {
-			$args['permalink'] = socialsnap_get_current_url();
-		} else {
-			$args['permalink'] = socialsnap_get_current_url( $args['post_id'] );
-		}
+		$args['permalink'] = socialsnap_get_current_url( $args['post_id'] );
 	}
 
 	return apply_filters( 'socialsnap_social_share_permalink', $args['permalink'], $args['network'] );
@@ -299,14 +280,13 @@ function socialsnap_get_shared_title( $args = array() ) {
  */
 function socialsnap_get_current_page_title( $post_id = 0 ) {
 
-	if ( ! $post_id ) {
-		$post_id = get_the_ID();
-	}
+	$title = get_bloginfo( 'name' );
 
-	$title = get_the_title( $post_id );
-
-	if ( class_exists( 'WooCommerce' ) && is_checkout() || socialsnap_is_homepage() ) {
-		$title = get_bloginfo( 'name' );
+	if ( intval( $post_id ) > 0 || is_singular() ) {
+		$post_id = $post_id ? $post_id : get_the_ID();
+		$title = get_the_title( $post_id );
+	} elseif ( is_archive() ) {
+		$title = get_the_archive_title();
 	}
 
 	return apply_filters( 'socialsnap_current_page_title', $title );
@@ -320,7 +300,7 @@ function socialsnap_get_current_page_title( $post_id = 0 ) {
  */
 function socialsnap_get_current_url( $post_id = '' ) {
 
-	if ( ! $post_id ) {
+	if ( intval( $post_id ) <= 0 ) {
 		if ( isset( $_SERVER['HTTP_HOST'] ) ) {
 			// build the URL in the address bar.
 			$permalink  = is_ssl() ? 'https://' : 'http://';
@@ -689,6 +669,26 @@ function socialsnap_get_post_types() {
 }
 
 /**
+ * Return an array of registered taxonomy slugs and names.
+ *
+ * @since 1.0.0
+ * @return array, array of post types
+ */
+function socialsnap_get_taxonomies() {
+
+	global $wp_taxonomies;
+
+	$taxonomies = array(
+		'category' => esc_html__( 'Categories', 'socialsnap' ),
+		'post_tag' => esc_html__( 'Tags', 'socialsnap' ),
+	);
+
+	$taxonomies = $taxonomies + wp_filter_object_list( $wp_taxonomies, array( '_builtin' => false, 'public' => true, 'show_ui' => true ), 'and', 'label' );
+
+	return apply_filters( 'socialsnap_get_taxonomies', $taxonomies );
+}
+
+/**
  * Return an array of available social share positions.
  *
  * @since 1.0.0
@@ -981,7 +981,7 @@ function socialsnap_settings_upgrade_button( $title = '' ) {
 	$atts  = '';
 
 	if ( ! empty( $title ) ) {
-		echo '<i class="ss-tooltip ss-question-mark" data-title="' . esc_attr( $title ) . '"></i>';
+		echo '<i class="ss-tooltip ss-question-mark" data-title="' . esc_attr( $title ) . '">' . socialsnap()->icons->get_svg( 'info' ) . '</i>';
 	}
 
 	?>
@@ -1033,7 +1033,7 @@ function socialsnap_signature() {
 		socialsnap_upgrade_link()
 	);
 
-	$output = '<div class="ss-powered-by">Powered by <a href="' . esc_attr( $url ) . '" target="_blank" rel="nofollow noopener"><i class="ss ss-socialsnap"></i>Social Snap</a></div><!-- END .ss-powered-by -->';
+	$output = '<div class="ss-powered-by">Powered by <a href="' . esc_attr( $url ) . '" target="_blank" rel="nofollow noopener">' . socialsnap()->icons->get_svg( 'socialsnap-icon' ) . 'Social Snap</a></div><!-- END .ss-powered-by -->';
 
 	echo apply_filters( 'socialsnap_signature', $output );
 }

@@ -222,7 +222,7 @@ class SocialSnap_Metabox {
 
 			// Add icon to tab menu item
 			if ( isset( $option_group['icon'] ) ) {
-				$option_group['icon'] = '<i class="'. $option_group['icon'] .'"></i> ';
+				$option_group['icon'] = socialsnap()->icons->get_svg( $option_group['icon'] );
 			} else {
 				$option_group['icon'] = '';
 			}
@@ -297,7 +297,7 @@ class SocialSnap_Metabox {
 			
 			$output .= '<div class="ss-meta-gb-title">';
 			if ( isset( $option_group['icon'] ) ) {
-				$output .= '<i class="'. $option_group['icon'] .'"></i> ';
+				$output .= socialsnap()->icons->get_svg( $option_group['icon'] );
 			}
 			$output .= 'Social Snap ' . $option_group['title'] . '</div>';
 

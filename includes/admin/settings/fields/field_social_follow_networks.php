@@ -77,7 +77,7 @@ class SocialSnap_Field_social_follow_networks {
 			<h4>
 				<?php _e( 'Setup', 'socialsnap' ); ?>
 				<span class="ss-sf-setup-title"></span>
-				<a href="#" id="ss-close-follow-networks-modal" class="ss-close-modal"><i class="ss ss-close"></i></a>
+				<a href="#" id="ss-close-follow-networks-modal" class="ss-close-modal"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></a>
 			</h4>
 
 			<div class="ss-popup-content">
@@ -241,7 +241,7 @@ class SocialSnap_Field_social_follow_networks {
 				<?php echo $this->name; ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 			</div><!-- END .ss-field-title -->
 
@@ -267,11 +267,12 @@ class SocialSnap_Field_social_follow_networks {
 						'authorized'			=> false,
 					);
 
-					$network_settings = isset( $this->authorized_networks[ $network_id ] ) ? wp_parse_args( $this->authorized_networks[ $network_id ], $network_settings ) : $network_settings; ?>
+					$network_settings = isset( $this->authorized_networks[ $network_id ] ) ? wp_parse_args( $this->authorized_networks[ $network_id ], $network_settings ) : $network_settings;
+					?>
 
 					<div class="ss-follow-network" data-id="<?php echo $network_id; ?>" data-name="<?php echo $network_name; ?>">
 
-						<i class="ss ss-<?php echo $network_id; ?>-color ss-<?php echo $network_id; ?>"></i>
+						<i class="ss ss-<?php echo $network_id; ?>-color"><?php echo socialsnap()->icons->get_svg( $network_id ); ?></i>
 						
 						<?php if ( isset( $this->value[ $network_id ]['profile']['username'] ) && $this->value[ $network_id ]['profile']['username'] ) { ?>
 							<span class="ss-follow-network-name ss-follow-network-account"><?php echo $this->value[ $network_id ]['profile']['username']; ?></span>
@@ -285,7 +286,7 @@ class SocialSnap_Field_social_follow_networks {
 							<?php } ?>
 						</span>
 
-						<span class="ss-follow-network-buttons"><a href="#" class="ss-configure-follow-network"><i class="ss ss-edit"></i> <?php _e( 'Setup', 'socialsnap' ); ?></a></span>
+						<span class="ss-follow-network-buttons"><a href="#" class="ss-configure-follow-network"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'edit' ); ?></i> <?php _e( 'Setup', 'socialsnap' ); ?></a></span>
 					</div>
 				<?php }
 				?>

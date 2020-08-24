@@ -47,7 +47,7 @@ class SocialSnap_Field_social_share_networks {
 		<div id="ss-ss-networks-popup" class="ss-add-networks-popup ss-hidden">
 			<h4>
 				<?php _e( 'Add Networks', 'socialsnap' ); ?>
-				<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal"><i class="ss ss-close"></i></a>
+				<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></a>
 			</h4>
 
 			<div class="ss-popup-content">
@@ -55,7 +55,7 @@ class SocialSnap_Field_social_share_networks {
 
 					<?php foreach ( $all_networks as $network => $name ) { ?>
 						<div class="ss-popup-network">
-							<a href="#" data-id="<?php echo $network; ?>" data-name="<?php echo $name; ?>" data-mobile-only="<?php echo in_array( $network, array_keys( $mobile_only ) ); ?>" class="ss-<?php echo $network; ?>-color"><i class="ss ss-<?php echo $network; ?>"></i><?php echo $name; ?><span><i class="ss ss-plus"></i></span></a>
+							<a href="#" data-id="<?php echo $network; ?>" data-name="<?php echo $name; ?>" data-mobile-only="<?php echo in_array( $network, array_keys( $mobile_only ) ); ?>" class="ss-<?php echo $network; ?>-color"><i class="ss"><?php echo socialsnap()->icons->get_svg( $network ); ?></i><?php echo $name; ?><span><i class="ss"><?php echo socialsnap()->icons->get_svg( 'plus' ); ?><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></span></a>
 						</div>
 					<?php } ?>
 
@@ -95,7 +95,7 @@ class SocialSnap_Field_social_share_networks {
 				<?php echo $this->name; ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 			</div>
 
@@ -122,13 +122,13 @@ class SocialSnap_Field_social_share_networks {
 					}					
 					?>
 					<div class="ss-ss-network" data-id="<?php echo $network; ?>">
-						<i class="ss ss-<?php echo $network; ?> ss-<?php echo $network; ?>-color"></i>
+						<i class="ss ss-<?php echo $network; ?>-color"><?php echo socialsnap()->icons->get_svg( $network ); ?></i>
 						<input type="text" class="ss-ss-name" name="<?php echo $this->id; ?>[<?php echo $network; ?>][text]" value="<?php echo $values[ $network ]['text']; ?>" placeholder="<?php _e( 'Enter network label', 'socialsnap' ); ?>" />
 
 						<div class="ss-ss-actions">
-							<a href="#" class="ss-ss-edit ss-tooltip" data-title="<?php _e( 'Change label', 'socialsnap' ); ?>"><i class="ss ss-edit"></i></a>
+							<a href="#" class="ss-ss-edit ss-tooltip" data-title="<?php _e( 'Change label', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'edit' ); ?></i></a>
 							
-							<div class="ss-ss-mobile-visibility ss-tooltip" data-title="<?php _e('Device visibility', 'socialsnap'); ?>"><i class="ss ss-eye"></i>
+							<div class="ss-ss-mobile-visibility ss-tooltip" data-title="<?php _e('Device visibility', 'socialsnap'); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'eye' ); ?></i>
 								<ul class="ss-ss-visibility-dropdown">
 									
 									<?php 
@@ -155,7 +155,7 @@ class SocialSnap_Field_social_share_networks {
 								</ul>
 							</div><!-- END .ss-ss-mobile-visibility -->
 
-							<a href="#" class="ss-ss-remove ss-tooltip" data-title="<?php _e( 'Remove', 'socialsnap' ); ?>"><i class="ss ss-close"></i></a>
+							<a href="#" class="ss-ss-remove ss-tooltip" data-title="<?php _e( 'Remove', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></a>
 						</div>
 					</div><!-- END .ss-ss-network -->
 				<?php
@@ -166,7 +166,7 @@ class SocialSnap_Field_social_share_networks {
 			<input type="hidden" name="<?php echo $this->id; ?>[order]" value="<?php echo $values['order']; ?>" class="ss-social-share-order"/>
 			</div>
 
-			<a href="#" class="ss-button ss-secondary ss-small-button" id="ss-add-share-networks"><i class="ss ss-plus"></i><?php _e('Add Networks', 'socialsnap'); ?></a>
+			<a href="#" class="ss-button ss-secondary ss-small-button" id="ss-add-share-networks"><?php echo socialsnap()->icons->get_svg( 'plus' ); ?><?php _e('Add Networks', 'socialsnap'); ?></a>
 
 			<div class="ss-note">
 				<em><?php _e( 'These networks apply to all locations.', 'socialsnap' ); ?></em>

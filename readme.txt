@@ -1,8 +1,8 @@
-=== Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap ===
+=== Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap ===
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 5.4
+Tested up to: 5.5
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -255,6 +255,20 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.1.9 =
+- Added: Option to display share buttons on archive pages.
+- Added: Char count for custom Pinterest Description field.
+- Improved: Icons are displayed as an SVG instead of using font.
+- Improved: Compatibility with Oxygen page builder. 
+- Improved: Share & Follow count caching.
+- Fixed: Inline buttons on archive/posts page displaying wrong title & link.
+- Fixed: Inline buttons shortcode displaying on pages where buttons are disabled.
+- Fixed: API calls made to networks not used on a page.
+- Fixed: Click to Tweet block not displaying new lines.
+- Fixed: Copy button - custom share target not working.
+- Fixed: Follow buttons block displaying out of the container.
+- Fixed: Quick edit for disabling share buttons in conflict with Divi Builder.
 
 = 1.1.8.3 =
 - Added: Filter for "Powered by" link.

@@ -73,6 +73,7 @@ class SocialSnap_Admin_Editor {
 			'follow_networks'	=> socialsnap_get_social_follow_networks(),
 			'share_networks'	=> socialsnap_get_social_share_networks(),
 			'ctt_default_style' => socialsnap_settings( 'ss_ctt_preview_style' ),
+			'icons'             => socialsnap()->icons->get_all_svg_icons(),
 			'is_pro'			=> socialsnap()->pro
 		);
 
@@ -96,7 +97,7 @@ class SocialSnap_Admin_Editor {
 	public function media_button( $editor ) {
 
 		// Setup the icon
-		$icon = '<span class="wp-media-buttons-icon socialsnap-menu-icon"></span>';
+		$icon = '<span class="wp-media-buttons-icon socialsnap-menu-icon">' . socialsnap()->icons->get_svg( 'socialsnap-icon' ) . '</span>';
 
 		printf( '<a href="#" class="button ss-mce-button" data-editor="%s" title="%s">%s %s</a>',
 			esc_attr( $editor ),
@@ -217,9 +218,9 @@ class SocialSnap_Admin_Editor {
 			<div id="ss-modal">
 				
 				<h4>
-					<i class="ss-branding"></i>
+					<?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); ?>
 					<?php _e( 'Insert Element', 'socialsnap' ) ?>
-					<a href="#" class="ss-close-modal"><i class="ss ss-close"></i></a>
+					<a href="#" class="ss-close-modal"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></a>
 				</h4>
 
 				<div class="ss-metabox-wrapper ss-clearfix">
@@ -236,9 +237,12 @@ class SocialSnap_Admin_Editor {
 								<li>
 							<?php } ?>
 								<a href="#<?php echo $id; ?>">
-									<?php if ( isset( $field['icon'] ) ) { ?>
-										<i class="<?php echo $field['icon']; ?>"></i>
-									<?php } ?> <?php echo $field['title']; ?>
+									<?php
+									if ( isset( $field['icon'] ) ) {
+										echo socialsnap()->icons->get_svg( $field['icon'] );
+									}
+									echo $field['title'];
+									?>
 								</a>
 							</li>
 						<?php } ?>
@@ -268,7 +272,7 @@ class SocialSnap_Admin_Editor {
 						<?php } ?>
 
 						<div class="ss-actions ss-clearfix">
-							<a href="#" id="ss-insert-shortcode"><i class="ss ss-plus"></i><?php _e( 'Insert', 'socialsnap' ); ?></a>
+							<a href="#" id="ss-insert-shortcode"><?php echo socialsnap()->icons->get_svg( 'plus' ); ?><?php _e( 'Insert', 'socialsnap' ); ?></a>
 							<a href="#" class="ss-close-modal"><?php _e( 'Cancel', 'socialsnap' ); ?></a>
 						</div><!-- END .ss-actions -->
 

@@ -117,7 +117,7 @@ class SocialSnap_Field_editor_upload {
 
 					<div class="ss-image-tools">
 						
-						<a href="#" class="ss-remove-image<?php echo esc_attr( $class ); ?>" id="<?php echo esc_attr( $this->id ); ?>_remove"><i class="ss ss-close"></i></a>
+						<a href="#" class="ss-remove-image<?php echo esc_attr( $class ); ?>" id="<?php echo esc_attr( $this->id ); ?>_remove"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></a>
 
 						<a href="<?php echo esc_attr( $edit ); ?>" id="<?php echo esc_attr( $this->id ); ?>_edit" target="_blank"><i class="dashicons dashicons-edit"></i></a>
 					

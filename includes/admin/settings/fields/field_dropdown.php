@@ -53,7 +53,7 @@ class SocialSnap_Field_dropdown {
 				<span><?php echo $this->name; ?></span>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 
 				<?php if ( ! $is_pro ) { 
@@ -113,7 +113,7 @@ class SocialSnap_Field_dropdown {
 							<?php if ( is_array( $this->value ) && ! empty( $this->value ) ) { 
 									foreach ( $this->value as $value ) {
 										if ( isset( $options[ $value ] ) ) {
-											echo '<div class="ss-dropdown-single-value">' . $options[ $value ] . '<a href="#" class="ss-ss-remove"><i class="ss ss-close"></i></a><input type="hidden" name="' . $this->id . '[]" value="' . $value . '" /></div>';
+											echo '<div class="ss-dropdown-single-value">' . $options[ $value ] . '<a href="#" class="ss-ss-remove">' . socialsnap()->icons->get_svg( 'close' ) . '</i></a><input type="hidden" name="' . $this->id . '[]" value="' . $value . '" /></div>';
 										}
 									} ?>
 								

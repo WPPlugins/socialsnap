@@ -47,7 +47,7 @@ class SocialSnap_Field_upload {
 				<?php echo $this->name; ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>	
 			</div>
 
@@ -71,7 +71,7 @@ class SocialSnap_Field_upload {
 					<?php } ?>
 
 					<a href="#" class="ss-remove-image<?php echo $class; ?>" id="<?php echo $this->id; ?>_remove">
-						<i class="ss ss-close"></i>
+						<?php echo socialsnap()->icons->get_svg( 'close' ); ?>
 					</a>
 
 				</div>

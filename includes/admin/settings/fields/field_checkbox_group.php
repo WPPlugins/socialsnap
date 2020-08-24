@@ -60,6 +60,17 @@ class SocialSnap_Field_checkbox_group {
 						}
 
 						break;
+
+					case 'taxonomies' : 
+
+						$taxonomies = socialsnap_get_taxonomies();
+
+						foreach ( $taxonomies as $key => $value ) {
+							$this->options[ $key ] = array(
+								'title' => esc_html__( 'Archive', 'socialsnap' ) . ': ' . $value,
+							);
+						}
+						break;
 					
 					default:
 						break;
@@ -75,7 +86,7 @@ class SocialSnap_Field_checkbox_group {
 				<?php echo $this->name; ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
 				<?php } ?>
 			</div>
 

@@ -2,10 +2,10 @@
 /**
  * Plugin Name: Social Snap Lite
  * Plugin URI:  https://socialsnap.com
- * Description: Social Sharing for WordPress - Social Share Buttons & Toolkit by Social Snap
- * Author:      Social Snap, LLC
+ * Description: Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap
+ * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.1.8.3
+ * Version:     1.1.9
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.8.3';
+		public $version = '1.1.9';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
@@ -203,6 +203,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-install.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-db.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-db-stats.php';
+			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/icon-functions.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/class-social-share.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/functions-social-share.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/follow/class-follow.php';
@@ -215,6 +216,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-sw-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-mashshare-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-dpsp-compatibility.php';
+			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-oxygen-compatibility.php';
 			
 			// Admin/Dashboard only includes
 			if ( is_admin() ) {		
@@ -241,8 +243,11 @@ if ( class_exists( 'SocialSnap' ) ) {
 			// Initialize settings.
 			socialsnap()->settings = get_option( SOCIALSNAP_SETTINGS );
 			
-			// Create an instance of SocialSnap_Stats
+			// Create an instance of SocialSnap_Stats.
 			socialsnap()->stats = new SocialSnap_Stats();
+
+			// Create an instance of SocialSnap_Icons.
+			socialsnap()->icons = new SocialSnap_Icons();
 
 			// Hook now that all of the Social Snap stuff is loaded.
 			do_action( 'socialsnap_loaded' );
