@@ -7,7 +7,7 @@
  * @since      1.0.0
  * @license    GPL-2.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Metabox {
 
 	/**
@@ -16,7 +16,7 @@ class SocialSnap_Metabox {
 	 * @since 1.0.0
 	 * @var array
 	 */
-	var $metabox;
+	public $metabox;
 
 	/**
 	 * Primary class constructor.
@@ -57,8 +57,8 @@ class SocialSnap_Metabox {
 
 		global $post;
 
-		if ( $hook == 'post-new.php' || $hook == 'post.php' ) {
-			if ( in_array( $post->post_type, $this->metabox['post_type'] ) ) {     
+		if ( 'post-new.php' === $hook || 'post.php' === $hook ) {
+			if ( in_array( $post->post_type, $this->metabox['post_type'] ) ) {
 				wp_enqueue_style(
 					'socialsnap-editor-style',
 					SOCIALSNAP_PLUGIN_URL . 'assets/css/admin-editor.css',
@@ -66,7 +66,7 @@ class SocialSnap_Metabox {
 					SOCIALSNAP_VERSION
 				);
 
-				wp_enqueue_script( 
+				wp_enqueue_script(
 					'socialsnap-editor-js',
 					SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-editor.js',
 					array( 'jquery' ),
@@ -91,7 +91,7 @@ class SocialSnap_Metabox {
 		if ( ! isset( $this->metabox['id'] ) || ! isset( $this->metabox['title'] ) ) {
 			return;
 		}
-		
+
 		if ( ! isset( $this->metabox['post_type'] ) || empty( $this->metabox['post_type'] ) ) {
 			$this->metabox['post_type'] = 'post';
 		}
@@ -162,7 +162,7 @@ class SocialSnap_Metabox {
 
 		// Loop through tabs
 		foreach ( $this->metabox['options'] as $id => $option_group ) {
-			
+
 			if ( ! isset( $option_group['options'] ) || empty( $option_group['options'] ) ) {
 				continue;
 			}
@@ -182,7 +182,7 @@ class SocialSnap_Metabox {
 					$value = isset( $_POST[ $option['id'] ] ) ? sanitize_text_field( $_POST[ $option['id'] ] ) : false;
 				}
 
-				if ( get_post_meta( $post_id, $option['id'] ) == "" ) {
+				if ( get_post_meta( $post_id, $option['id'] ) == '' ) {
 					add_post_meta( $post_id, $option['id'], $value, true );
 				} else {
 					update_post_meta( $post_id, $option['id'], $value );
@@ -197,8 +197,8 @@ class SocialSnap_Metabox {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render_classic( $post ) { 
-		
+	public function render_classic( $post ) {
+
 		// No Options are set
 		if ( ! is_array( $this->metabox['options'] ) || empty( $this->metabox['options'] ) ) {
 			return;
@@ -210,7 +210,7 @@ class SocialSnap_Metabox {
 
 		// Tabs
 		$output .= '<ul class="ss-metabox-tabs">';
-		$first 	= true;
+		$first   = true;
 		foreach ( $this->metabox['options'] as $id => $option_group ) {
 
 			$option_post_type = isset( $option_group['post_type'] ) ? $option_group['post_type'] : '';
@@ -228,22 +228,21 @@ class SocialSnap_Metabox {
 			}
 
 			// First tab hould be open by default on page load
-			$current_class 	= true == $first ? ' class="current-menu-item"' : '';
-			$first 			= false;
+			$current_class = true == $first ? ' class="current-menu-item"' : '';
+			$first         = false;
 
-			$output .= '<li' . $current_class . '><a href="#' . $id . '">' . $option_group['icon'] .  $option_group['title'] . '</a></li>';
+			$output .= '<li' . $current_class . '><a href="#' . $id . '">' . $option_group['icon'] . $option_group['title'] . '</a></li>';
 		}
 		$output .= '</ul><!-- END .ss-metabox-tabs -->';
 
-
 		// Content of tabs
 		$output .= '<div class="ss-metabox-content">';
-		$first  = true;
+		$first   = true;
 		foreach ( $this->metabox['options'] as $id => $option_group ) {
 
 			// First tab content should be open by default on page load
 			$active_class = true == $first ? ' ss-active' : '';
-			$first 		  = false;
+			$first        = false;
 
 			$output .= '<div class="ss-tab' . $active_class . '" data-id="' . $id . '">';
 
@@ -255,26 +254,26 @@ class SocialSnap_Metabox {
 			foreach ( $option_group['options'] as $option ) {
 
 				$value = get_post_meta( $post->ID, $option['id'], true );
-				if ( $value != "" ) {
+				if ( '' !== $value ) {
 					$option['value'] = $value;
-				} else if ( metadata_exists( 'post', $post->ID, $option['id'] ) ) {
-					$option['value'] = "";
+				} elseif ( metadata_exists( 'post', $post->ID, $option['id'] ) ) {
+					$option['value'] = '';
 				} else {
 					$option['value'] = isset( $option['default'] ) ? $option['default'] : '';
 				}
 
-				$output .= SocialSnap_Fields::build_field ( $option );
+				$output .= SocialSnap_Fields::build_field( $option );
 			}
 
 			$output .= '</div><!-- END .ss-tab -->';
-		}		
+		}
 		$output .= '</div><!-- END .ss-metabox-content -->';
 
 		$output .= '<input type="hidden" name="' . $this->metabox['id'] . '_noncename" id="' . $this->metabox['id'] . '_noncename" value="' . wp_create_nonce( 'socialsnap-metaboxes' ) . '" />';
 
 		$output .= '</div><!-- END .ss-metabox-wrapper -->';
 
-		echo apply_filters( 'socialsnap_metabox_output', $output );
+		echo wp_kses( apply_filters( 'socialsnap_metabox_output', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
 
 	/**
@@ -282,8 +281,8 @@ class SocialSnap_Metabox {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render_block_editor( $post ) { 
-		
+	public function render_block_editor( $post ) {
+
 		// No Options are set
 		if ( ! is_array( $this->metabox['options'] ) || empty( $this->metabox['options'] ) ) {
 			return;
@@ -294,7 +293,7 @@ class SocialSnap_Metabox {
 		$output = '';
 
 		foreach ( $this->metabox['options'] as $id => $option_group ) {
-			
+
 			$output .= '<div class="ss-meta-gb-title">';
 			if ( isset( $option_group['icon'] ) ) {
 				$output .= socialsnap()->icons->get_svg( $option_group['icon'] );
@@ -305,22 +304,22 @@ class SocialSnap_Metabox {
 				foreach ( $option_group['options'] as $option ) {
 
 					$value = get_post_meta( $post->ID, $option['id'], true );
-					if ( $value != "" ) {
+					if ( '' !== $value ) {
 						$option['value'] = $value;
-					} else if ( metadata_exists( 'post', $post->ID, $option['id'] ) ) {
-						$option['value'] = "";
+					} elseif ( metadata_exists( 'post', $post->ID, $option['id'] ) ) {
+						$option['value'] = '';
 					} else {
 						$option['value'] = isset( $option['default'] ) ? $option['default'] : '';
 					}
 
-					$output .= SocialSnap_Fields::build_field ( $option );
+					$output .= SocialSnap_Fields::build_field( $option );
 				}
 			}
-		}		
+		}
 
 		$output .= '<input type="hidden" name="' . $this->metabox['id'] . '_noncename" id="' . $this->metabox['id'] . '_noncename" value="' . wp_create_nonce( 'socialsnap-metaboxes' ) . '" />';
-		
-		echo apply_filters( 'socialsnap_metabox_block_editor_output', $output );
+
+		echo wp_kses( apply_filters( 'socialsnap_metabox_block_editor_output', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
 }
 
@@ -332,7 +331,7 @@ class SocialSnap_Metabox {
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Metaboxes {
 
 	/**
@@ -350,8 +349,8 @@ class SocialSnap_Metaboxes {
 	public function init() {
 
 		$metaboxes = require_once SOCIALSNAP_PLUGIN_DIR . 'includes/admin/settings/config-metaboxes.php';
-		
-		if ( ! is_array( $metaboxes ) || empty ( $metaboxes ) ) {
+
+		if ( ! is_array( $metaboxes ) || empty( $metaboxes ) ) {
 			return;
 		}
 
@@ -360,4 +359,4 @@ class SocialSnap_Metaboxes {
 		}
 	}
 }
-new SocialSnap_Metaboxes;
+new SocialSnap_Metaboxes();

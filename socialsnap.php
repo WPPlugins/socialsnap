@@ -5,7 +5,7 @@
  * Description: Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap
  * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.1.9
+ * Version:     1.1.10
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Don't allow multiple versions to be active
+// Don't allow multiple versions to be active.
 if ( class_exists( 'SocialSnap' ) ) {
 
 	/**
@@ -53,9 +53,9 @@ if ( class_exists( 'SocialSnap' ) ) {
 	 * @since 1.0.0
 	 */
 	function socialsnap_lite_notice() {
-		
-		echo '<div class="notice notice-warning"><p>' . __( 'Please deactivate Social Snap Lite before activating the premium version of Social Snap.', 'socialsnap' ) . '</p></div>';
-		
+
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Please deactivate Social Snap Lite before activating the premium version of Social Snap.', 'socialsnap' ) . '</p></div>';
+
 		if ( isset( $_GET['activate'] ) ) {
 			unset( $_GET['activate'] );
 		}
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.9';
+		public $version = '1.1.10';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
@@ -118,12 +118,12 @@ if ( class_exists( 'SocialSnap' ) ) {
 
 			if ( ! isset( self::$instance ) && ! ( self::$instance instanceof SocialSnap ) ) {
 
-				self::$instance = new SocialSnap;
+				self::$instance = new SocialSnap();
 				self::$instance->constants();
 				self::$instance->load_textdomain();
 				self::$instance->includes();
 
-				// Determine plugin type
+				// Determine plugin type.
 				if ( self::$instance->pro ) {
 					require_once SOCIALSNAP_PLUGIN_DIR . 'pro/socialsnap-pro.php';
 				}
@@ -174,7 +174,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 			if ( ! defined( 'SOCIALSNAP_PRO_DIR' ) ) {
 				if ( file_exists( SOCIALSNAP_PLUGIN_DIR . 'pro/socialsnap-pro.php' ) ) {
 					self::$instance->pro = true;
-					define( 'SOCIALSNAP_PRO_DIR', 'pro/' );					
+					define( 'SOCIALSNAP_PRO_DIR', 'pro/' );
 				} else {
 					define( 'SOCIALSNAP_PRO_DIR', '' );
 				}
@@ -197,8 +197,8 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 */
 		private function includes() {
-			
-			// Global includes
+
+			// Global includes.
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/functions.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-install.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-db.php';
@@ -211,15 +211,15 @@ if ( class_exists( 'SocialSnap' ) ) {
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-click-to-tweet.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-click-to-tweet-widget.php';
 
-			// Compatibility
+			// Compatibility.
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-fsb-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-sw-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-mashshare-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-dpsp-compatibility.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/compatibility/class-oxygen-compatibility.php';
-			
-			// Admin/Dashboard only includes
-			if ( is_admin() ) {		
+
+			// Admin/Dashboard only includes.
+			if ( is_admin() ) {
 				require_once SOCIALSNAP_PLUGIN_DIR . 'includes/admin/class-admin-page.php';
 				require_once SOCIALSNAP_PLUGIN_DIR . 'includes/admin/settings/class-settings-fields.php';
 				require_once SOCIALSNAP_PLUGIN_DIR . 'includes/admin/settings/class-settings.php';
@@ -242,7 +242,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 
 			// Initialize settings.
 			socialsnap()->settings = get_option( SOCIALSNAP_SETTINGS );
-			
+
 			// Create an instance of SocialSnap_Stats.
 			socialsnap()->stats = new SocialSnap_Stats();
 

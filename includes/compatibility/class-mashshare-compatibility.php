@@ -7,7 +7,7 @@
  * @since     1.1.6
  * @license   GPL-3.0+
  * @copyright Copyright (c) 2019, Social Snap LLC
-*/
+ */
 
 // Check if MashShare was installed & settings exist in database.
 $socialsnap_mashsb_options = get_option( 'mashsb_settings' );
@@ -25,7 +25,7 @@ class SocialSnap_MashShare_Compatibility {
 	 * @var array
 	 */
 	private $options = array();
-	
+
 	/**
 	 * Primary class constructor.
 	 *
@@ -59,21 +59,21 @@ class SocialSnap_MashShare_Compatibility {
 	 */
 	public function add_to_settings( $fields ) {
 
-		$fields['ss_mashshare_migrate'] = array(	
+		$fields['ss_mashshare_migrate'] = array(
 			'id'      => 'ss_mashshare_migrate',
 			'name'    => __( 'MashShare', 'socialsnap' ),
 			'desc'    => __( 'Import MashShare settings', 'socialsnap' ),
 			'text'    => __( 'Import Settings', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_mashshare_migrate' ,
+			'action'  => 'socialsnap_mashshare_migrate',
 			'confirm' => esc_html__( 'Are you sure you want to import MashShare settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
-		$fields['ss_mashshare_migrate_shares'] = array(	
+		$fields['ss_mashshare_migrate_shares'] = array(
 			'id'      => 'ss_mashshare_migrate_shares',
 			'text'    => __( 'Import Share Counts', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_mashshare_migrate_shares' ,
+			'action'  => 'socialsnap_mashshare_migrate_shares',
 			'confirm' => esc_html__( 'Are you sure you want to import MashShare share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process.', 'socialsnap' ),
 		);
 
@@ -91,9 +91,11 @@ class SocialSnap_MashShare_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		$this->import_settings();
@@ -129,7 +131,7 @@ class SocialSnap_MashShare_Compatibility {
 		$ms_settings = $this->options;
 
 		// Social Share networks.
-		if ( isset( $ms_settings['networks' ] ) && ! empty( $ms_settings['networks' ] ) ) {
+		if ( isset( $ms_settings['networks'] ) && ! empty( $ms_settings['networks'] ) ) {
 
 			$ss_networks       = array();
 			$ss_share_networks = socialsnap_get_social_share_networks();
@@ -140,7 +142,7 @@ class SocialSnap_MashShare_Compatibility {
 				if ( ! isset( $network['status'] ) || ! $network['status'] ) {
 					continue;
 				}
-				
+
 				if ( 'mail' === $network['id'] ) {
 					$network['id'] = 'envelope';
 				} elseif ( 'vk' === $network['id'] ) {
@@ -149,7 +151,7 @@ class SocialSnap_MashShare_Compatibility {
 
 				if ( array_key_exists( $network['id'], $ss_share_networks ) ) {
 
-					$ss_networks[ $network['id'] ] = array( 
+					$ss_networks[ $network['id'] ] = array(
 						'text'               => $network['name'] ? esc_html( $network['name'] ) : socialsnap_get_network_name( $network['id'] ),
 						'desktop_visibility' => 'on',
 						'mobile_visibility'  => 'on',
@@ -160,8 +162,8 @@ class SocialSnap_MashShare_Compatibility {
 			}
 
 			if ( ! empty( $ss_networks ) ) {
-				$ss_networks['order'] = isset( $ss_networks['order'] ) ? trim( $ss_networks['order'], ',' ) : '';
-				$ss_settings['ss_social_share_networks'] = $ss_networks;		
+				$ss_networks['order']                    = isset( $ss_networks['order'] ) ? trim( $ss_networks['order'], ',' ) : '';
+				$ss_settings['ss_social_share_networks'] = $ss_networks;
 			}
 		}
 
@@ -174,16 +176,16 @@ class SocialSnap_MashShare_Compatibility {
 		if ( isset( $ms_settings['post_types'] ) && ! empty( $ms_settings['post_types'] ) ) {
 			$ss_settings['ss_ss_inline_content_post_types'] = array();
 			foreach ( $ms_settings['post_types'] as $key => $value ) {
-				$ss_settings['ss_ss_inline_content_post_types'][ $key ] = 'on'; 
+				$ss_settings['ss_ss_inline_content_post_types'][ $key ] = 'on';
 			}
 
 			if ( isset( $ms_settings['frontpage'] ) && $ms_settings['frontpage'] ) {
-				$ss_settings['ss_ss_inline_content_post_types']['home'] = 'on'; 
+				$ss_settings['ss_ss_inline_content_post_types']['home'] = 'on';
 			}
 		}
 
 		if ( isset( $ms_settings['mashsharer_position'] ) && ! empty( $ms_settings['mashsharer_position'] ) ) {
-			
+
 			$position = $ms_settings['mashsharer_position'];
 
 			if ( 'before' === $position ) {
@@ -204,7 +206,7 @@ class SocialSnap_MashShare_Compatibility {
 	 * @since  1.1.6
 	 * @return string Shortcode output.
 	 */
-	function share_buttons_shortcode( $atts ) {
+	public function share_buttons_shortcode( $atts ) {
 
 		$shortcode = '[ss_social_share';
 
@@ -214,7 +216,7 @@ class SocialSnap_MashShare_Compatibility {
 
 		if ( isset( $atts['size'] ) && '' !== $atts['size'] ) {
 			$atts['size'] = 'medium' === $atts['size'] ? 'regular' : $atts['size'];
-			$shortcode .= ' size="' . $atts['size'] . '"';
+			$shortcode   .= ' size="' . $atts['size'] . '"';
 		} else {
 			$shortcode .= ' size="regular"';
 		}
@@ -228,7 +230,7 @@ class SocialSnap_MashShare_Compatibility {
 		}
 
 		if ( isset( $atts['shares'] ) ) {
-			$shares = 'true' === $atts['shares'] ? true : false;
+			$shares     = 'true' === $atts['shares'] ? true : false;
 			$shortcode .= ' total="' . intval( $atts['shares'] ) . '"';
 		} else {
 			$shortcode .= ' total="1"';
@@ -290,15 +292,17 @@ class SocialSnap_MashShare_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		// Map MashShare meta keys with SS meta keys.
 		$meta_key_map = array(
 			'mashsb_shares'     => 'ss_total_share_count',
-			'mashsb_jsonshares' => ''
+			'mashsb_jsonshares' => '',
 		);
 
 		$ss_share_networks = socialsnap_get_social_share_networks();
@@ -323,12 +327,12 @@ class SocialSnap_MashShare_Compatibility {
 
 					// Mashshare stores all share counts in one json encoded array under 'mashsb_jsonshares' meta key.
 					if ( 'mashsb_jsonshares' === $old_key ) {
-						
+
 						$mashsb_share_counts = json_decode( $row->meta_value, true );
 
 						if ( ! empty( $mashsb_share_counts ) ) {
 
-							foreach ( $mashsb_share_counts as $network => $count) {
+							foreach ( $mashsb_share_counts as $network => $count ) {
 
 								if ( 'facebook_total' === $network ) {
 									$network = 'facebook';
@@ -343,7 +347,6 @@ class SocialSnap_MashShare_Compatibility {
 								}
 							}
 						}
-
 					} else {
 						if ( intval( get_post_meta( $row->post_id, $old_key, true ) ) > intval( get_post_meta( $row->post_id, $new_key, true ) ) ) {
 							update_post_meta( $row->post_id, $new_key, $row->meta_value );

@@ -7,7 +7,7 @@
  * @since      1.1.5
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Post_List_Table {
 
 	/**
@@ -22,7 +22,7 @@ class SocialSnap_Post_List_Table {
 		add_filter( 'manage_page_posts_columns', array( $this, 'add_column' ) );
 
 		// Print content to column.
-		add_action( 'manage_posts_custom_column',      array( $this, 'print_content' ), 10, 2 );
+		add_action( 'manage_posts_custom_column', array( $this, 'print_content' ), 10, 2 );
 		add_action( 'manage_page_posts_custom_column', array( $this, 'print_content' ), 10, 2 );
 
 		// Set sortable.
@@ -60,17 +60,18 @@ class SocialSnap_Post_List_Table {
 	 */
 	public function print_content( $column_name, $post_ID ) {
 
-		if ( $column_name !== 'ss_social_shares' ) {
+		if ( 'ss_social_shares' !== $column_name ) {
 			return;
 		}
 
-		if ( $disabled = get_post_meta( $post_ID, 'ss_social_share_disable', true ) ) {
+		$disabled = get_post_meta( $post_ID, 'ss_social_share_disable', true );
+		if ( $disabled ) {
 			esc_html_e( 'Disabled', 'socialsnap' );
 		} else {
 			// Get the share count, format it, echo it to the screen.
-			$count = get_post_meta( $post_ID , 'ss_total_share_count' , true );
+			$count = get_post_meta( $post_ID, 'ss_total_share_count', true );
 			if ( ! empty( $count ) ) {
-				echo socialsnap_format_number( $count );
+				echo esc_html( socialsnap_format_number( $count ) );
 				return;
 			}
 
@@ -91,13 +92,12 @@ class SocialSnap_Post_List_Table {
 	}
 
 	/**
-	* Sort the column by share count.
-	*
-	* @since  1.1.5.
-	* @param  object $query The WordPress query object.
-	* @return void
-	*
-	*/
+	 * Sort the column by share count.
+	 *
+	 * @since  1.1.5.
+	 * @param  object $query The WordPress query object.
+	 * @return void
+	 */
 	public function orderby( $query ) {
 
 		if ( ! is_admin() ) {
@@ -122,7 +122,7 @@ class SocialSnap_Post_List_Table {
 	 *
 	 * @return void
 	 */
-	function quick_edit_add( $column_name, $post_type ) {
+	public function quick_edit_add( $column_name, $post_type ) {
 
 		if ( 'ss_social_shares' !== $column_name ) {
 			return;
@@ -147,7 +147,7 @@ class SocialSnap_Post_List_Table {
 	 * @param  int $post_id Post ID.
 	 * @return void
 	 */
-	function quick_edit_save( $post_id ) {
+	public function quick_edit_save( $post_id ) {
 
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return $post_id;
@@ -168,7 +168,7 @@ class SocialSnap_Post_List_Table {
 	 *
 	 * @return void
 	 */
-	function quick_edit_javascript() {
+	public function quick_edit_javascript() {
 		?>
 		<script type="text/javascript">
 		function socialsnap_checked_disable_share( e, fieldValue ) {
@@ -190,10 +190,10 @@ class SocialSnap_Post_List_Table {
 	 *
 	 * @return array
 	 */
-	function expand_quick_edit_link( $actions, $post ) {
-		$data                            = get_post_meta( $post->ID, 'ss_social_share_disable', true );
-		$data                            = empty( $data ) ? 0 : 1;
-		$actions['inline hide-if-no-js'] = '<a href="#" class="editinline" title="';
+	public function expand_quick_edit_link( $actions, $post ) {
+		$data                             = get_post_meta( $post->ID, 'ss_social_share_disable', true );
+		$data                             = empty( $data ) ? 0 : 1;
+		$actions['inline hide-if-no-js']  = '<a href="#" class="editinline" title="';
 		$actions['inline hide-if-no-js'] .= esc_attr( 'Edit this item inline' ) . '"';
 		$actions['inline hide-if-no-js'] .= " onclick=\"socialsnap_checked_disable_share(event,'{$data}')\" >";
 		$actions['inline hide-if-no-js'] .= 'Quick Edit';

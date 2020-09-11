@@ -7,7 +7,7 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_social_share_networks {
 
 
@@ -15,16 +15,15 @@ class SocialSnap_Field_social_share_networks {
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
-	 */	
-	function __construct( $value ) {
-		$this->field 		= $value['type'];
-		$this->name 		= $value['name'];
-		$this->id 			= $value['id'];
-		$this->default 		= isset( $value['default'] )     ? $value['default'] : '';
-		$this->value 		= isset( $value['value'] )       ? $value['value']   : '';
-		$this->description 	= isset( $value['desc'] ) 		 ? $value['desc']    : '';
-		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] : '';
-
+	 */
+	public function __construct( $value ) {
+		$this->field       = $value['type'];
+		$this->name        = $value['name'];
+		$this->id          = $value['id'];
+		$this->default     = isset( $value['default'] ) ? $value['default'] : '';
+		$this->value       = isset( $value['value'] ) ? $value['value'] : '';
+		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
+		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 
 		if ( ! wp_script_is( 'jquery-ui-sortable', 'enqueued' ) ) {
 			wp_enqueue_script( 'jquery-ui-sortable' );
@@ -40,14 +39,14 @@ class SocialSnap_Field_social_share_networks {
 	 */
 	public function add_network_popup() {
 
-		$all_networks 	= socialsnap_get_social_share_networks();
-		$mobile_only 	= socialsnap_get_mobile_only_social_share_networks();
+		$all_networks = socialsnap_get_social_share_networks();
+		$mobile_only  = socialsnap_get_mobile_only_social_share_networks();
 		?>
 
 		<div id="ss-ss-networks-popup" class="ss-add-networks-popup ss-hidden">
 			<h4>
-				<?php _e( 'Add Networks', 'socialsnap' ); ?>
-				<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></a>
+				<?php esc_html_e( 'Add Networks', 'socialsnap' ); ?>
+				<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal"><?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?></a>
 			</h4>
 
 			<div class="ss-popup-content">
@@ -55,7 +54,7 @@ class SocialSnap_Field_social_share_networks {
 
 					<?php foreach ( $all_networks as $network => $name ) { ?>
 						<div class="ss-popup-network">
-							<a href="#" data-id="<?php echo $network; ?>" data-name="<?php echo $name; ?>" data-mobile-only="<?php echo in_array( $network, array_keys( $mobile_only ) ); ?>" class="ss-<?php echo $network; ?>-color"><i class="ss"><?php echo socialsnap()->icons->get_svg( $network ); ?></i><?php echo $name; ?><span><i class="ss"><?php echo socialsnap()->icons->get_svg( 'plus' ); ?><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></span></a>
+							<a href="#" data-id="<?php echo esc_attr( $network ); ?>" data-name="<?php echo esc_attr( $name ); ?>" data-mobile-only="<?php echo esc_attr( in_array( $network, array_keys( $mobile_only ), true ) ); ?>" class="ss-<?php echo esc_attr( $network ); ?>-color"><i class="ss"><?php echo socialsnap()->icons->get_svg( $network ); // phpcs:ignore ?></i><?php echo wp_kses_post( $name ); ?><span><i class="ss"><?php echo socialsnap()->icons->get_svg( 'plus' ); // phpcs:ignore ?><?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?></i></span></a>
 						</div>
 					<?php } ?>
 
@@ -64,15 +63,17 @@ class SocialSnap_Field_social_share_networks {
 				<?php if ( ! socialsnap()->pro ) { ?>
 					<div class="ss-pro-notice">
 						<?php
-						_e( 'Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!', 'socialsnap' ); ?> 
-						<a href="<?php echo socialsnap_upgrade_link(); ?>" target="_blank"><?php _e( 'Upgrade Now.', 'socialsnap' ); ?></a>
+						esc_html_e( 'Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!', 'socialsnap' );
+						?>
+
+						<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank"><?php esc_html_e( 'Upgrade Now.', 'socialsnap' ); ?></a>
 					</div><!-- END .ss-pro-notice -->
 				<?php } ?>
-				
+
 			</div><!-- END .ss-popup-content -->
 
 		</div><!-- END #ss-ss-networks-popup -->
-		<?php 
+		<?php
 	}
 
 	/**
@@ -80,28 +81,29 @@ class SocialSnap_Field_social_share_networks {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render() { 
+	public function render() {
 
-		$mobile_only 		= socialsnap_get_mobile_only_social_share_networks();
-		$values 			= apply_filters( 'socialsnap_filter_social_share_networks', $this->value );
-		$values['order'] 	= isset( $values['order'] ) ? $values['order'] : '';
-		$order 				= explode( ';', trim( $values['order'] ) );
-		
-		ob_start(); ?>
+		$mobile_only     = socialsnap_get_mobile_only_social_share_networks();
+		$values          = apply_filters( 'socialsnap_filter_social_share_networks', $this->value );
+		$values['order'] = isset( $values['order'] ) ? $values['order'] : '';
+		$order           = explode( ';', trim( $values['order'] ) );
 
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-clearfix"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+		ob_start();
+		?>
+
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-field-wrapper ss-clearfix"<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<div class="ss-field-title">
-				<?php echo $this->name; ?>
+				<?php echo esc_html( $this->name ); ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo esc_attr( $this->description ); ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); // phpcs:ignore ?></i>
 				<?php } ?>	
 			</div>
 
-			<div class="ss-field-element ss-share-networks ss-clearfix" id="<?php echo $this->id; ?>">
+			<div class="ss-field-element ss-share-networks ss-clearfix" id="<?php echo esc_attr( $this->id ); ?>">
 
-			<?php 
+			<?php
 			if ( is_array( $order ) && count( $order ) == 1 && ! $order[0] ) {
 				$order = array();
 			}
@@ -118,62 +120,63 @@ class SocialSnap_Field_social_share_networks {
 					}
 
 					if ( ! isset( $values[ $network ]['text'] ) ) {
-						$values[ $network ]['text'] = ucfirst($network);
-					}					
+						$values[ $network ]['text'] = ucfirst( $network );
+					}
 					?>
-					<div class="ss-ss-network" data-id="<?php echo $network; ?>">
-						<i class="ss ss-<?php echo $network; ?>-color"><?php echo socialsnap()->icons->get_svg( $network ); ?></i>
-						<input type="text" class="ss-ss-name" name="<?php echo $this->id; ?>[<?php echo $network; ?>][text]" value="<?php echo $values[ $network ]['text']; ?>" placeholder="<?php _e( 'Enter network label', 'socialsnap' ); ?>" />
+					<div class="ss-ss-network" data-id="<?php echo esc_attr( $network ); ?>">
+						<i class="ss ss-<?php echo esc_attr( $network ); ?>-color"><?php echo socialsnap()->icons->get_svg( $network ); // phpcs:ignore ?></i>
+						<input type="text" class="ss-ss-name" name="<?php echo esc_attr( $this->id ); ?>[<?php echo esc_attr( $network ); ?>][text]" value="<?php echo esc_attr( $values[ $network ]['text'] ); ?>" placeholder="<?php esc_html_e( 'Enter network label', 'socialsnap' ); ?>" />
 
 						<div class="ss-ss-actions">
-							<a href="#" class="ss-ss-edit ss-tooltip" data-title="<?php _e( 'Change label', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'edit' ); ?></i></a>
-							
-							<div class="ss-ss-mobile-visibility ss-tooltip" data-title="<?php _e('Device visibility', 'socialsnap'); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'eye' ); ?></i>
+							<a href="#" class="ss-ss-edit ss-tooltip" data-title="<?php esc_html_e( 'Change label', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'edit' ); // phpcs:ignore ?></i></a>
+
+							<div class="ss-ss-mobile-visibility ss-tooltip" data-title="<?php esc_html_e( 'Device visibility', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'eye' ); // phpcs:ignore ?></i>
 								<ul class="ss-ss-visibility-dropdown">
-									
-									<?php 
-									if ( ! in_array( $network, array_keys( $mobile_only ) ) ) { ?>
-										<li><?php _e('Desktop', 'socialsnap'); ?>
+
+									<?php
+									if ( ! in_array( $network, array_keys( $mobile_only ), true ) ) {
+										?>
+										<li><?php esc_html_e( 'Desktop', 'socialsnap' ); ?>
 											<span class="ss-small-toggle">
-												<input type="checkbox" id="ss-ss-visibility-desktop-<?php echo $network; ?>" name="<?php echo $this->id; ?>[<?php echo $network; ?>][desktop_visibility]" <?php checked( $values[ $network ]['desktop_visibility'], 'on' ); ?>>
-												<label for="ss-ss-visibility-desktop-<?php echo $network; ?>"></label>
+												<input type="checkbox" id="ss-ss-visibility-desktop-<?php echo esc_attr( $network ); ?>" name="<?php echo esc_attr( $this->id ); ?>[<?php echo esc_attr( $network ); ?>][desktop_visibility]" <?php checked( $values[ $network ]['desktop_visibility'], 'on' ); ?>>
+												<label for="ss-ss-visibility-desktop-<?php echo esc_attr( $network ); ?>"></label>
 											</span>
 										</li>
 
-										<li><?php _e('Mobile', 'socialsnap'); ?>
+										<li><?php esc_html_e( 'Mobile', 'socialsnap' ); ?>
 											<span class="ss-small-toggle">
-												<input type="checkbox" id="ss-ss-visibility-mobile-<?php echo $network; ?>" name="<?php echo $this->id; ?>[<?php echo $network; ?>][mobile_visibility]" <?php checked( $values[ $network ]['mobile_visibility'], 'on' ); ?>>
-												<label for="ss-ss-visibility-mobile-<?php echo $network; ?>"></label>
+												<input type="checkbox" id="ss-ss-visibility-mobile-<?php echo esc_attr( $network ); ?>" name="<?php echo esc_attr( $this->id ); ?>[<?php echo esc_attr( $network ); ?>][mobile_visibility]" <?php checked( $values[ $network ]['mobile_visibility'], 'on' ); ?>>
+												<label for="ss-ss-visibility-mobile-<?php echo esc_attr( $network ); ?>"></label>
 											</span>
 										</li>
-									<?php 
+										<?php
 									} else {
-										esc_html_e( 'Mobile only', 'socialsnap' ); 
+										esc_html_e( 'Mobile only', 'socialsnap' );
 									}
 									?>
-									
+
 								</ul>
 							</div><!-- END .ss-ss-mobile-visibility -->
 
-							<a href="#" class="ss-ss-remove ss-tooltip" data-title="<?php _e( 'Remove', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></a>
+							<a href="#" class="ss-ss-remove ss-tooltip" data-title="<?php esc_html_e( 'Remove', 'socialsnap' ); ?>"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?></i></a>
 						</div>
 					</div><!-- END .ss-ss-network -->
-				<?php
+					<?php
 				}
-			} 
+			}
 			?>
 
-			<input type="hidden" name="<?php echo $this->id; ?>[order]" value="<?php echo $values['order']; ?>" class="ss-social-share-order"/>
+			<input type="hidden" name="<?php echo esc_attr( $this->id ); ?>[order]" value="<?php echo esc_attr( $values['order'] ); ?>" class="ss-social-share-order"/>
 			</div>
 
-			<a href="#" class="ss-button ss-secondary ss-small-button" id="ss-add-share-networks"><?php echo socialsnap()->icons->get_svg( 'plus' ); ?><?php _e('Add Networks', 'socialsnap'); ?></a>
+			<a href="#" class="ss-button ss-secondary ss-small-button" id="ss-add-share-networks"><?php echo socialsnap()->icons->get_svg( 'plus' ); // phpcs:ignore ?><?php esc_html_e( 'Add Networks', 'socialsnap' ); ?></a>
 
 			<div class="ss-note">
-				<em><?php _e( 'These networks apply to all locations.', 'socialsnap' ); ?></em>
+				<em><?php esc_html_e( 'These networks apply to all locations.', 'socialsnap' ); ?></em>
 			</div>
 		</div>
 
 		<?php
-		return ob_get_clean();			
+		return ob_get_clean();
 	}
 }

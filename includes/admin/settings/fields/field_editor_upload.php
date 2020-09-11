@@ -7,9 +7,9 @@
  * @since     1.0.0
  * @license   GPL-3.0+
  * @copyright Copyright (c) 2020, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_editor_upload {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
@@ -24,10 +24,10 @@ class SocialSnap_Field_editor_upload {
 		$this->value          = isset( $value['value'] ) ? $value['value'] : '';
 		$this->description    = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->extradesc      = isset( $value['extradesc'] ) ? $value['extradesc'] : '';
-		$this->allowed_type	  = isset( $value['allowed_type'] ) ? $value['allowed_type'] : array( 'image' );
+		$this->allowed_type   = isset( $value['allowed_type'] ) ? $value['allowed_type'] : array( 'image' );
 		$this->button_caption = isset( $value['button_caption'] ) ? $value['button_caption'] : esc_html__( 'Upload Image', 'socialsnap' );
 		$this->dependency     = isset( $value['dependency'] ) ? $value['dependency'] : '';
-		$this->multiple       = isset( $value['multiple'] ) ? boolval( $value['multiple'] ) : false;	
+		$this->multiple       = isset( $value['multiple'] ) ? boolval( $value['multiple'] ) : false;
 	}
 
 	/**
@@ -61,12 +61,12 @@ class SocialSnap_Field_editor_upload {
 		<div
 			id="<?php echo esc_attr( $this->id ); ?>_wrapper"
 			class="ss-field-wrapper ss-field-upload ss-upload-element ss-clearfix"
-			<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+			<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<div class="ss-left-section">
 				<label for="<?php echo esc_attr( $this->id ); ?>">
 
-					<strong><?php echo esc_html( $this->name ); ?></strong>
+					<strong><?php echo wp_kses_post( $this->name ); ?></strong>
 
 					<?php if ( ! empty( $this->description ) ) { ?>
 						<span class="ss-desc"><?php echo wp_kses_post( $this->description ); ?></span>
@@ -94,7 +94,7 @@ class SocialSnap_Field_editor_upload {
 				</a>
 
 				<div class="wp-clearfix"></div>
-				
+
 				<div
 					id="<?php echo esc_attr( $this->id ); ?>-preview"
 					class="show-upload-image mime-type-<?php echo esc_attr( $mime_type ); ?>">
@@ -108,23 +108,22 @@ class SocialSnap_Field_editor_upload {
 							echo '<img src="' . esc_attr( $src[0] ) . '" alt="' . esc_attr( $this->name ) . '"/>';
 						} elseif ( false !== strpos( $mime_type, 'video' ) ) {
 							$src = get_attached_file( $id );
-							echo '<span class="ss-video-name">' . basename( $src ) . '</span>';
+							echo '<span class="ss-video-name">' . esc_html( basename( $src ) ) . '</span>';
 						}
 						?>
 
 					<?php } ?>
-						
 
 					<div class="ss-image-tools">
-						
-						<a href="#" class="ss-remove-image<?php echo esc_attr( $class ); ?>" id="<?php echo esc_attr( $this->id ); ?>_remove"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); ?></i></a>
+
+						<a href="#" class="ss-remove-image<?php echo esc_attr( $class ); ?>" id="<?php echo esc_attr( $this->id ); ?>_remove"><i class="ss"><?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?></i></a>
 
 						<a href="<?php echo esc_attr( $edit ); ?>" id="<?php echo esc_attr( $this->id ); ?>_edit" target="_blank"><i class="dashicons dashicons-edit"></i></a>
-					
+
 						<span class="ss-image-dimension" id="<?php echo esc_attr( $this->id ); ?>_dimension">
-							<?php 
+							<?php
 							if ( isset( $mime_type ) && false !== strpos( $mime_type, 'image' ) && isset( $full ) && isset( $full[1] ) && isset( $full[2] ) ) {
-								echo $full[1] . 'px x ' . $full[2] . 'px';
+								echo esc_html( $full[1] ) . 'px x ' . esc_html( $full[2] ) . 'px';
 							}
 							?>
 						</span>

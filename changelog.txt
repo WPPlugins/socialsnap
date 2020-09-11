@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 1.1.10 =
+- Added: Option to display share buttons on archive pages for custom post types.
+- Added: Reset share count flag.
+- Fixed: All networks button not working.
+- Fixed: Wrong link shared when using shortcodes.
+- Improved: Security.
+
 = 1.1.9 =
 - Added: Option to display share buttons on archive pages.
 - Added: Char count for custom Pinterest Description field.

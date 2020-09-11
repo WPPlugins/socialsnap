@@ -9,7 +9,7 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Admin_Page {
 
 	/**
@@ -53,7 +53,7 @@ class SocialSnap_Admin_Page {
 			SOCIALSNAP_VERSION
 		);
 
-		wp_enqueue_script( 
+		wp_enqueue_script(
 			'socialsnap-page-js',
 			SOCIALSNAP_PLUGIN_URL . 'assets/js/admin-page.js',
 			array( 'jquery' ),
@@ -63,11 +63,11 @@ class SocialSnap_Admin_Page {
 
 		// Localize variables to be used in plugin JavaScript files.
 		$strings = array(
-			'ajaxurl' 		=> admin_url( 'admin-ajax.php' ),
-			'nonce'			=> wp_create_nonce( 'socialsnap-admin' ),
-			'check_email' 	=> esc_html__( 'Invalid email address. Please check.', 'socialsnap' ),
-			'thanks_email' 	=> esc_html__( 'Thank you for subscribing!', 'socialsnap' ),
-			'error_email' 	=> esc_html__( 'Something went wrong. Please try again later.', 'socialsnap' ),
+			'ajaxurl'       => admin_url( 'admin-ajax.php' ),
+			'nonce'         => wp_create_nonce( 'socialsnap-admin' ),
+			'check_email'   => esc_html__( 'Invalid email address. Please check.', 'socialsnap' ),
+			'thanks_email'  => esc_html__( 'Thank you for subscribing!', 'socialsnap' ),
+			'error_email'   => esc_html__( 'Something went wrong. Please try again later.', 'socialsnap' ),
 			'uploaded_file' => esc_html__( 'Uploaded File', 'socialsnap' ),
 		);
 
@@ -85,40 +85,40 @@ class SocialSnap_Admin_Page {
 	 * @since 1.0.0
 	 */
 	public function admin_header() {
-	    
-	    if ( ! isset( $_GET['page'] ) ) {
-	    	return; 
-	    }
 
-	    if ( 'socialsnap-' . $this->page_slug !== $_GET['page'] ) {
-	    	return;
-	    }
-		
+		if ( ! isset( $_GET['page'] ) ) {
+			return;
+		}
+
+		if ( 'socialsnap-' . $this->page_slug !== $_GET['page'] ) {
+			return;
+		}
 		?>
-		
+
 		<div id="ss-header">
-			<?php echo socialsnap()->icons->get_svg( 'socialsnap-light' ); ?>
+			<?php echo socialsnap()->icons->get_svg( 'socialsnap-light' ); // phpcs:ignore ?>
 		</div><!-- END #socialsnap-header -->
 
 		<?php if ( 'socialsnap-addons' === $_GET['page'] ) { ?>
 			<h1 class="heading-title ss-clearfix">
-				<?php 
-				_e( 'Available Addons', 'socialsnap' );
+				<?php
+				esc_html_e( 'Available Addons', 'socialsnap' );
 
 				// $addons_button = '<a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-button-secondary ss-upgrade-button">' . __( 'Upgrade to PRO', 'socialsnap' ) . '</a>';
 
 				$addons_button = '';
-				echo apply_filters( 'socialsnap_header_bar_button', $addons_button, 'socialsnap-addons' ); 
+				echo wp_kses( apply_filters( 'socialsnap_header_bar_button', $addons_button, 'socialsnap-addons' ), socialsnap_get_allowed_html_tags( 'post' ) );
 				?>
 			</h1><!-- END .heading-title -->
 		<?php } elseif ( 'socialsnap-statistics' === $_GET['page'] ) { ?>
 			<h1 class="heading-title ss-clearfix">
-				<?php _e( 'Statistics', 'socialsnap' ); ?>
+				<?php esc_html_e( 'Statistics', 'socialsnap' ); ?>
 			</h1><!-- END .heading-title -->
 		<?php } elseif ( 'socialsnap-license' === $_GET['page'] ) { ?>
 			<h1 class="heading-title ss-clearfix">
-				<?php _e( 'License Activation', 'socialsnap' ); ?>
+				<?php esc_html_e( 'License Activation', 'socialsnap' ); ?>
 			</h1><!-- END .heading-title -->
-		<?php }
+			<?php
+		}
 	}
 }

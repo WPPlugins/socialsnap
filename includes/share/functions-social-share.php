@@ -10,7 +10,7 @@
  */
 
 // Count Clicks on share buttons.
-add_action( 'wp_ajax_ss_social_share_clicks',        'socialsnap_update_share_count_click' );
+add_action( 'wp_ajax_ss_social_share_clicks', 'socialsnap_update_share_count_click' );
 add_action( 'wp_ajax_nopriv_ss_social_share_clicks', 'socialsnap_update_share_count_click' );
 
 /**
@@ -23,7 +23,7 @@ function socialsnap_update_share_count_click() {
 
 	// Security check.
 	check_ajax_referer( 'socialsnap-nonce' );
-	
+
 	// Data is required.
 	if ( ! isset( $_POST['ss_click_data'] ) ) {
 		wp_send_json_error();
@@ -34,7 +34,7 @@ function socialsnap_update_share_count_click() {
 	$click_data = json_decode( $click_data, true );
 
 	// Sanitize data.
-	$network = isset( $click_data['network'] ) ? sanitize_text_field( $click_data['network'] ) 			: '';
+	$network = isset( $click_data['network'] ) ? sanitize_text_field( $click_data['network'] ) : '';
 	$post_id = isset( $click_data['post_id'] ) ? intval( sanitize_text_field( $click_data['post_id'] ) ) : '';
 
 	$click_data['type'] = 'heart' == $network ? 'like' : 'share';
@@ -42,7 +42,7 @@ function socialsnap_update_share_count_click() {
 	// Add to Stats DB. This function will validate and sanitize data.
 	$share_count = socialsnap_add_to_stats_db( $click_data );
 
-	if ( is_null ( $share_count ) ) {
+	if ( is_null( $share_count ) ) {
 		wp_send_json_error();
 	}
 
@@ -51,7 +51,7 @@ function socialsnap_update_share_count_click() {
 		update_option( 'socialsnap_homepage_click_share_count_' . $network, $share_count );
 	} else {
 		update_post_meta( $post_id, 'ss_ss_click_share_count_' . $network, $share_count );
-	}	
+	}
 
 	wp_send_json_success();
 }
@@ -59,23 +59,25 @@ function socialsnap_update_share_count_click() {
 /**
  * Get share count of a network for a particular post/page.
  *
+ * @param string $network Network name.
+ * @param array  $args Array of arguments.
  * @return Integer number of $network shares for a post/page object
  * @since 1.0.0
  */
-function socialsnap_get_share_count( $network, $args = array() ) { 
+function socialsnap_get_share_count( $network, $args = array() ) {
 
 	// Default Args.
 	$defaults = array(
-		'post_id'	=> '',
-		'url'		=> '',
+		'post_id' => '',
+		'url'     => '',
 	);
 
 	$args = wp_parse_args( $args, $defaults );
 
 	// Take current post URL and ID.
 	if ( empty( $args['url'] ) && empty( $args['post_id'] ) ) {
-		$args['url'] 		= get_permalink();
-		$args['post_id'] 	= get_the_ID();
+		$args['url']     = get_permalink();
+		$args['post_id'] = get_the_ID();
 	}
 
 	// Get post ID based on URL.
@@ -85,7 +87,12 @@ function socialsnap_get_share_count( $network, $args = array() ) {
 
 	// Get URL based on post ID.
 	if ( empty( $args['url'] ) && ! empty( $args['post_id'] ) ) {
-		$args['url'] = socialsnap_get_shared_permalink( array( 'post_id' => $args['post_id'], 'network' => $network ) );
+		$args['url'] = socialsnap_get_shared_permalink(
+			array(
+				'post_id' => $args['post_id'],
+				'network' => $network,
+			)
+		);
 	}
 
 	if ( 0 === $args['post_id'] ) {
@@ -94,7 +101,7 @@ function socialsnap_get_share_count( $network, $args = array() ) {
 
 	$count = false;
 
-	// Get share counts from network API
+	// Get share counts from network API.
 	if ( in_array( $network, socialsnap_get_social_share_networks_with_api() ) ) {
 
 		if ( -1 === $args['post_id'] ) {
@@ -104,25 +111,24 @@ function socialsnap_get_share_count( $network, $args = array() ) {
 		}
 
 		$count = intval( $return );
-	} 
+	}
 
 	return apply_filters( 'socialsnap_social_share_counts', $count, $network, $args );
 }
 
-// Update total share counts
-add_action( 'wp_ajax_ss_social_share_total', 		 		'socialsnap_update_total_share_count' );
-add_action( 'wp_ajax_nopriv_ss_social_share_total', 		'socialsnap_update_total_share_count' );
+// Update total share counts.
+add_action( 'wp_ajax_ss_social_share_total', 'socialsnap_update_total_share_count' );
+add_action( 'wp_ajax_nopriv_ss_social_share_total', 'socialsnap_update_total_share_count' );
 
 /**
  * Ajax force update of total share counts.
  *
- * @return boolean, cache is expired
  * @since 1.0.0
  */
 function socialsnap_update_total_share_count() {
 
 	// Security check.
-	check_ajax_referer( 'socialsnap-nonce' );	
+	check_ajax_referer( 'socialsnap-nonce' );
 
 	// Data is required.
 	if ( ! isset( $_POST['ss_data'] ) ) {
@@ -136,16 +142,26 @@ function socialsnap_update_total_share_count() {
 	// Sanitize data.
 	$url     = isset( $_data['url'] ) ? esc_url_raw( $_data['url'] ) : '';
 	$post_id = isset( $_data['post_id'] ) ? intval( sanitize_text_field( $_data['post_id'] ) ) : '';
-	$total   = socialsnap_get_total_share_count( array( 'post_id' => $post_id, 'url' => $url ), true );
+	$total   = socialsnap_get_total_share_count(
+		array(
+			'post_id' => $post_id,
+			'url'     => $url,
+		),
+		true
+	);
 
-	wp_send_json_success( array( 
-		'total_count' => socialsnap_format_number( $total ) 
-	) );
+	wp_send_json_success(
+		array(
+			'total_count' => socialsnap_format_number( $total ),
+		)
+	);
 }
 
 /**
  * Check if share counts have expired (only for api counters).
  *
+ * @param string $url URL.
+ * @param int    $post_id Post ID.
  * @return boolean, cache is expired
  * @since 1.0.0
  */
@@ -204,6 +220,8 @@ function socialsnap_share_count_expired( $url = null, $post_id = null ) {
 /**
  * Generate share count request url for $url on $network.
  *
+ * @param string $network Network name.
+ * @param string $url URL to check.
  * @return string, request URL.
  * @since 1.0.0
  */
@@ -214,7 +232,6 @@ function socialsnap_generate_share_request_url( $network, $url ) {
 
 	switch ( $network ) {
 		case 'facebook':
-
 			$provider = socialsnap_settings( 'ss_ss_facebook_count_provider' );
 
 			if ( 'sharedcount' === $provider ) {
@@ -241,13 +258,13 @@ function socialsnap_generate_share_request_url( $network, $url ) {
 
 			break;
 	}
-	
+
 	$url = str_replace( array( '?ss_cache_refresh', '&ss_cache_refresh' ), '', $url );
 
 	$request_url = apply_filters( 'socialsnap_social_share_request_url', $request_url, $network, $url );
 
 	if ( '' === $request_url || '' === $url ) {
-		return;	
+		return;
 	}
 
 	return $request_url . rawurlencode( $url );
@@ -257,22 +274,24 @@ function socialsnap_generate_share_request_url( $network, $url ) {
  * Contact network API to get share count.
  * Only for networks that support API.
  *
+ * @param string $network Network name.
+ * @param string $permalink Link to check.
  * @return integer, share count for $permalink on $network.
  * @since 1.0.0
  */
 function socialsnap_get_share_count_api( $network, $permalink = '' ) {
-	
+
 	$result        = 0;
 	$request_url   = socialsnap_generate_share_request_url( $network, $permalink );
-	$args          = array( 'timeout' => 30 ); 
+	$args          = array( 'timeout' => 30 );
 	$count_request = wp_remote_get( $request_url, $args );
 
 	if ( ! is_wp_error( $count_request ) && wp_remote_retrieve_response_code( $count_request ) == 200 ) {
-		
+
 		$response = wp_remote_retrieve_body( $count_request );
 
 		if ( ! empty( $response ) ) {
-			
+
 			switch ( $network ) {
 				case 'facebook':
 					$response = json_decode( $response );
@@ -297,10 +316,9 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
 							if ( isset( $engagement->comment_plugin_count ) ) {
 								$result += intval( $engagement->comment_plugin_count );
 							}
-							
-						} elseif ( isset( $response->Facebook ) ) {
-							if ( isset( $response->Facebook->total_count ) ) {
-								$result = intval( $response->Facebook->total_count );
+						} elseif ( isset( $response->Facebook ) ) { // phpcs:ignore
+							if ( isset( $response->Facebook->total_count ) ) { // phpcs:ignore
+								$result = intval( $response->Facebook->total_count ); // phpcs:ignore
 							}
 						}
 					}
@@ -316,6 +334,8 @@ function socialsnap_get_share_count_api( $network, $permalink = '' ) {
 /**
  * Get total share count for a post.
  *
+ * @param array $args Array of arguments.
+ * @param bool  $force_refresh Should we force refresh the share count.
  * @return integer, share count for for post
  * @since 1.0.0
  */
@@ -352,8 +372,8 @@ function socialsnap_get_total_share_count( $args = array(), $force_refresh = fal
 	// Force refresh the total share count. Sum up share counts from all networks.
 	if ( $force_refresh ) {
 
-		$networks 		= socialsnap_get_social_share_networks();
-		$current_url 	= socialsnap_get_current_url( $args['post_id'] );
+		$networks    = socialsnap_get_social_share_networks();
+		$current_url = socialsnap_get_current_url( $args['post_id'] );
 
 		foreach ( $networks as $network => $name ) {
 
@@ -362,11 +382,22 @@ function socialsnap_get_total_share_count( $args = array(), $force_refresh = fal
 			}
 
 			// Get URL based on post ID.
-			if ( empty( $args['url'] )  && ! empty( $args['post_id'] ) ) {
-				$args['url'] = socialsnap_get_shared_permalink( array( 'permalink' => $current_url, 'network' => $network ) );
+			if ( empty( $args['url'] ) && ! empty( $args['post_id'] ) ) {
+				$args['url'] = socialsnap_get_shared_permalink(
+					array(
+						'permalink' => $current_url,
+						'network'   => $network,
+					)
+				);
 			}
 
-			$total += socialsnap_get_share_count( $network, array( 'url' => $args['url'], 'post_id' => $args['post_id'] ) );
+			$total += socialsnap_get_share_count(
+				$network,
+				array(
+					'url'     => $args['url'],
+					'post_id' => $args['post_id'],
+				)
+			);
 		}
 
 		// Cache the new value.
@@ -375,10 +406,9 @@ function socialsnap_get_total_share_count( $args = array(), $force_refresh = fal
 		} else {
 			update_post_meta( $args['post_id'], 'ss_total_share_count', intval( $total ) );
 		}
-
 	} else {
 
-		// Get cached value
+		// Get cached value.
 		if ( -1 === $args['post_id'] ) {
 			$total = get_option( 'socialsnap_homepage_share_count_total' );
 		} else {
@@ -395,6 +425,9 @@ add_filter( 'socialsnap_share_url_slashes_sanitize', 'socialsnap_social_share_ur
 /**
  * Get URL variations, with or without slashes.
  *
+ * @param array  $urls Array of URLs to check.
+ * @param string $network Network name.
+ * @param array  $args Array of arguments.
  * @since 1.0.0
  */
 function socialsnap_social_share_url_variations( $urls, $network, $args = array() ) {
@@ -422,11 +455,11 @@ function socialsnap_social_share_url_variations( $urls, $network, $args = array(
 }
 
 // Contact Network API for share counts.
-add_action( 'wp_ajax_ss_social_share_api_counts',        'socialsnap_refresh_share_counts' );
+add_action( 'wp_ajax_ss_social_share_api_counts', 'socialsnap_refresh_share_counts' );
 add_action( 'wp_ajax_nopriv_ss_social_share_api_counts', 'socialsnap_refresh_share_counts' );
 
 /**
- * Get share counts from network API if possible. 
+ * Get share counts from network API if possible.
  * Save the values to post meta.
  *
  * @since 1.0.0
@@ -463,8 +496,8 @@ function socialsnap_refresh_share_counts() {
 	// Go through all networks.
 	foreach ( $networks as $network ) {
 
-		$count 	= 0;
-		$saved 	= 0;
+		$count = 0;
+		$saved = 0;
 
 		// Get current counts.
 		if ( -1 == $post_id ) {
@@ -483,7 +516,7 @@ function socialsnap_refresh_share_counts() {
 		if ( is_array( $urls ) && ! empty( $urls ) ) {
 			foreach ( $urls as $alt_url ) {
 				$count += intval( socialsnap_get_share_count_api( $network, $alt_url ) );
-			}		
+			}
 		}
 
 		// Only update if new count is greater than old count.
@@ -513,10 +546,48 @@ function socialsnap_refresh_share_counts() {
 
 	// Set expiration timestamp.
 	if ( -1 === $post_id ) {
-		update_option( 'socialsnap_homepage_share_count_timestamp', date( 'Y-m-d H:i:s' ) );
+		update_option( 'socialsnap_homepage_share_count_timestamp', gmdate( 'Y-m-d H:i:s' ) );
 	} elseif ( $post_id > 0 ) {
-		update_post_meta( $post_id, 'socialsnap_share_count_timestamp', date( 'Y-m-d H:i:s' ) );
+		update_post_meta( $post_id, 'socialsnap_share_count_timestamp', gmdate( 'Y-m-d H:i:s' ) );
 	}
 
 	wp_send_json_success( array( 'result' => $result ) );
 }
+
+/**
+ * Reset share count to 0.
+ *
+ * @return void
+ * @since  1.9.1
+ */
+function socialsnap_reset_share_counts() {
+
+	if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
+		return;
+	}
+
+	if ( ! isset( $_GET['ss_reset_share_count'] ) ) {
+		return;
+	}
+
+	$post_id  = socialsnap_get_current_post_id();
+	$networks = socialsnap_get_social_share_networks();
+
+	foreach ( $networks as $network_id => $name ) {
+
+		if ( -1 === $post_id ) {
+			update_option( 'socialsnap_homepage_share_count_' . $network_id, 0 );
+		} elseif ( $post_id > 0 ) {
+			update_post_meta( $post_id, 'ss_ss_share_count_' . $network_id, 0 );
+		}
+	}
+
+	if ( -1 === $post_id ) {
+		update_option( 'socialsnap_homepage_share_count_total', 0 );
+		update_option( 'socialsnap_homepage_share_count_timestamp', false );
+	} elseif ( $post_id > 0 ) {
+		update_post_meta( $post_id, 'ss_total_share_count', 0 );
+		update_post_meta( $post_id, 'socialsnap_share_count_timestamp', false );
+	}
+}
+add_action( 'wp', 'socialsnap_reset_share_counts' );

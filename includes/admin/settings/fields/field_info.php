@@ -7,20 +7,20 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_info {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
-	 */	
-	function __construct( $value ) {
-		$this->field 		= $value['type'];
-		$this->name 		= $value['name'];
-		$this->id 			= $value['id'];
-		$this->description 	= isset( $value['desc'] ) 		 ? $value['desc']    : '';
-		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] : '';
+	 */
+	public function __construct( $value ) {
+		$this->field       = $value['type'];
+		$this->name        = $value['name'];
+		$this->id          = $value['id'];
+		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
+		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 	}
 
 	/**
@@ -28,17 +28,17 @@ class SocialSnap_Field_info {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render() { 
+	public function render() {
 		ob_start();
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-clearfix"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-field-wrapper ss-clearfix"<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<div class="ss-info-field">
-				<h4><?php echo $this->name; ?></h4>
-				<?php echo $this->description; ?>
+				<h4><?php echo wp_kses_post( $this->name ); ?></h4>
+				<?php echo wp_kses_post( $this->description ); ?>
 				<br/>
-				<a href="<?php echo socialsnap_upgrade_link(); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php _e( 'Upgrade Now', 'socialsnap' ); ?></a>
-				<?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); ?>
+				<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php esc_html_e( 'Upgrade Now', 'socialsnap' ); ?></a>
+				<?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); // phpcs:ignore ?>
 			</div><!-- END .ss-info-field -->
 
 		</div>

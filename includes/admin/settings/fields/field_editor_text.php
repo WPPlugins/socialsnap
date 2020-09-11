@@ -7,25 +7,25 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_editor_text {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
-	 */	
-	function __construct( $value ) {
-		$this->field 		= $value['type'];
-		$this->name 		= $value['name'];
-		$this->id 			= $value['id'];
-		$this->default 		= isset( $value['default'] )     ? $value['default'] 		: '';
-		$this->value 		= isset( $value['value'] )       ? $value['value']   		: '';
-		$this->description 	= isset( $value['desc'] ) 		 ? $value['desc']    		: '';
-		$this->value_type 	= isset( $value['value_type'] )	 ? $value['value_type']	 	: 'text';
-		$this->placeholder 	= isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
-		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] 	: '';
-		$this->countchar 	= isset( $value['countchar'] ) 	 ? $value['countchar'] 		: false;
+	 */
+	public function __construct( $value ) {
+		$this->field       = $value['type'];
+		$this->name        = $value['name'];
+		$this->id          = $value['id'];
+		$this->default     = isset( $value['default'] ) ? $value['default'] : '';
+		$this->value       = isset( $value['value'] ) ? $value['value'] : '';
+		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
+		$this->value_type  = isset( $value['value_type'] ) ? $value['value_type'] : 'text';
+		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
+		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
+		$this->countchar   = isset( $value['countchar'] ) ? $value['countchar'] : false;
 	}
 
 	/**
@@ -33,7 +33,7 @@ class SocialSnap_Field_editor_text {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render() { 
+	public function render() {
 
 		$additional_params = '';
 
@@ -49,23 +49,23 @@ class SocialSnap_Field_editor_text {
 
 		ob_start();
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-field-text ss-clearfix"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-field-wrapper ss-field-text ss-clearfix"<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<div class="ss-left-section">
-				<label for="<?php echo $this->id; ?>"><strong><?php echo $this->name; ?></strong>
+				<label for="<?php echo esc_attr( $this->id ); ?>"><strong><?php echo wp_kses_post( $this->name ); ?></strong>
 
 					<?php if ( $this->description ) { ?>
-					<span class="ss-desc"><?php echo $this->description; ?></span>
+					<span class="ss-desc"><?php echo wp_kses_post( $this->description ); ?></span>
 					<?php } ?>
 
 				</label>
 			</div>
 
 			<div class="ss-right-section">
-				<input type="<?php echo $this->value_type; ?>" <?php echo $this->placeholder; ?> name="<?php echo $this->id; ?>" id="<?php echo $this->id; ?>" value="<?php esc_attr_e( $this->value ); ?>" <?php echo $additional_params; ?>/>
+				<input type="<?php echo esc_attr( $this->value_type ); ?>" <?php echo esc_html( $this->placeholder ); ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $this->value ); ?>" <?php echo esc_html( $additional_params ); ?>/>
 
 				<?php if ( $this->countchar ) { ?>
-				<div class="ss-count-char" data-count="<?php echo $this->countchar; ?>"><strong><?php echo $this->countchar; ?></strong> <?php _e('characters remaining') ?></div>
+				<div class="ss-count-char" data-count="<?php echo esc_attr( $this->countchar ); ?>"><strong><?php echo esc_html( $this->countchar ); ?></strong> <?php esc_html_e( 'characters remaining' ); ?></div>
 				<?php } ?>
 
 			</div>

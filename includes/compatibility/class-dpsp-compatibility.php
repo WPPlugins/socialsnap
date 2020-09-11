@@ -7,7 +7,7 @@
  * @since      1.1.8
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 
 // Check if Social Pug was installed & settings exist in database.
 $socialsnap_dpsp_options = get_option( 'dpsp_settings' );
@@ -25,7 +25,7 @@ class SocialSnap_DPSP_Compatibility {
 	 * @var array
 	 */
 	private $options = array();
-	
+
 	/**
 	 * Primary class constructor.
 	 *
@@ -58,21 +58,21 @@ class SocialSnap_DPSP_Compatibility {
 	 */
 	public function add_to_settings( $fields ) {
 
-		$fields['ss_dpsp_migrate'] = array(	
+		$fields['ss_dpsp_migrate'] = array(
 			'id'      => 'ss_dpsp_migrate',
 			'name'    => __( 'Social Pug', 'socialsnap' ),
 			'desc'    => __( 'Import Social Pug settings', 'socialsnap' ),
 			'text'    => __( 'Import Settings', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_dpsp_migrate' ,
+			'action'  => 'socialsnap_dpsp_migrate',
 			'confirm' => esc_html__( 'Are you sure you want to import Social Pug settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
-		$fields['ss_dpsp_migrate_shares'] = array(	
+		$fields['ss_dpsp_migrate_shares'] = array(
 			'id'      => 'ss_dpsp_migrate_shares',
 			'text'    => __( 'Import Share Counts', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_dpsp_migrate_shares' ,
+			'action'  => 'socialsnap_dpsp_migrate_shares',
 			'confirm' => esc_html__( 'Are you sure you want to import Social Pug share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process.', 'socialsnap' ),
 		);
 
@@ -90,9 +90,11 @@ class SocialSnap_DPSP_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		set_time_limit( 300 );
@@ -125,7 +127,7 @@ class SocialSnap_DPSP_Compatibility {
 
 		// HTTP share recovery.
 		if ( isset( $dpsp_settings['http_and_https_share_counts'] ) && 'yes' === $dpsp_settings['http_and_https_share_counts'] ) {
-			$this->socialsnap_options['ss_share_recovery'] = 'on';
+			$this->socialsnap_options['ss_share_recovery']          = 'on';
 			$this->socialsnap_options['ss_share_recovery_protocol'] = 'http';
 		}
 
@@ -138,7 +140,7 @@ class SocialSnap_DPSP_Compatibility {
 
 			// Permalink structure.
 			if ( isset( $dpsp_settings['previous_permalink_structure'] ) ) {
-				
+
 				switch ( $dpsp_settings['previous_permalink_structure'] ) {
 					case 'plain':
 						$this->socialsnap_options['ss_share_recovery_format'] = 'plain';
@@ -163,7 +165,7 @@ class SocialSnap_DPSP_Compatibility {
 					case 'custom':
 						$this->socialsnap_options['ss_share_recovery_format'] = 'custom';
 						break;
-					
+
 					default:
 						$this->socialsnap_options['ss_share_recovery_format'] = 'unaltered';
 						break;
@@ -185,8 +187,8 @@ class SocialSnap_DPSP_Compatibility {
 			$this->socialsnap_options['ss_share_recovery_current_domain'] = '';
 
 			if ( isset( $dpsp_settings['previous_base_domain'] ) ) {
-				$this->socialsnap_options['ss_share_recovery_prev_domain'] = $dpsp_settings['previous_base_domain'];
-				$this->socialsnap_options['ss_share_recovery_current_domain'] = preg_replace('#^www\.(.+\.)#i', '$1', parse_url( get_site_url(), PHP_URL_HOST ) );
+				$this->socialsnap_options['ss_share_recovery_prev_domain']    = $dpsp_settings['previous_base_domain'];
+				$this->socialsnap_options['ss_share_recovery_current_domain'] = preg_replace( '#^www\.(.+\.)#i', '$1', parse_url( get_site_url(), PHP_URL_HOST ) );
 			}
 		}
 
@@ -216,17 +218,17 @@ class SocialSnap_DPSP_Compatibility {
 
 		// Social meta tags.
 		if ( isset( $dpsp_settings['disable_meta_tags'] ) && $dpsp_settings['disable_meta_tags'] ) {
-			$this->socialsnap_options['ss_smt_enable'] = false;	
+			$this->socialsnap_options['ss_smt_enable'] = false;
 		}
 
 		// Twitter username.
 		if ( isset( $dpsp_settings['twitter_username'] ) ) {
-			$this->socialsnap_options['ss_twitter_username'] = $dpsp_settings['twitter_username'];	
+			$this->socialsnap_options['ss_twitter_username'] = $dpsp_settings['twitter_username'];
 		}
 
 		// Facebook username.
 		if ( isset( $dpsp_settings['pinterest_username'] ) ) {
-			$this->socialsnap_options['ss_pinterest_username'] = $dpsp_settings['pinterest_username'];	
+			$this->socialsnap_options['ss_pinterest_username'] = $dpsp_settings['pinterest_username'];
 		}
 
 		if ( isset( $dpsp_settings['ctt_style'] ) ) {
@@ -252,7 +254,6 @@ class SocialSnap_DPSP_Compatibility {
 					$this->socialsnap_options['ss_ctt_preview_style'] = 1;
 					break;
 			}
-			
 		}
 	}
 
@@ -369,19 +370,19 @@ class SocialSnap_DPSP_Compatibility {
 			}
 
 			if ( isset( $dpsp_settings['display']['custom_color'] ) && $dpsp_settings['display']['custom_color'] ) {
-				$this->socialsnap_options['ss_ss_sidebar_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_sidebar_custom_colors']           = 'on';
 				$this->socialsnap_options['ss_ss_sidebar_button_background_color'] = $dpsp_settings['display']['custom_color'];
 			}
 
 			if ( isset( $dpsp_settings['display']['custom_hover_color'] ) && $dpsp_settings['display']['custom_hover_color'] ) {
-				$this->socialsnap_options['ss_ss_sidebar_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_sidebar_custom_colors']                 = 'on';
 				$this->socialsnap_options['ss_ss_sidebar_button_background_hover_color'] = $dpsp_settings['display']['custom_hover_color'];
 			}
 		}
 
 		// Post types.
 		if ( isset( $dpsp_settings['post_type_display'] ) ) {
-			foreach( $this->socialsnap_options['ss_ss_sidebar_post_types'] as $key => $value ) {
+			foreach ( $this->socialsnap_options['ss_ss_sidebar_post_types'] as $key => $value ) {
 				$this->socialsnap_options['ss_ss_sidebar_post_types'][ $key ] = false;
 			}
 
@@ -395,7 +396,7 @@ class SocialSnap_DPSP_Compatibility {
 
 	/**
 	 * Import inline content settings.
-	 * 
+	 *
 	 * @since  1.1.8
 	 * @return void
 	 */
@@ -510,12 +511,12 @@ class SocialSnap_DPSP_Compatibility {
 
 			// Custom colors.
 			if ( isset( $dpsp_settings['display']['custom_color'] ) && $dpsp_settings['display']['custom_color'] ) {
-				$this->socialsnap_options['ss_ss_inline_content_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_inline_content_custom_colors']           = 'on';
 				$this->socialsnap_options['ss_ss_inline_content_button_background_color'] = $dpsp_settings['display']['custom_color'];
 			}
 
 			if ( isset( $dpsp_settings['display']['custom_hover_color'] ) && $dpsp_settings['display']['custom_hover_color'] ) {
-				$this->socialsnap_options['ss_ss_inline_content_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_inline_content_custom_colors']                 = 'on';
 				$this->socialsnap_options['ss_ss_inline_content_button_background_hover_color'] = $dpsp_settings['display']['custom_hover_color'];
 			}
 
@@ -533,7 +534,7 @@ class SocialSnap_DPSP_Compatibility {
 		// Post types.
 		if ( isset( $dpsp_settings['post_type_display'] ) ) {
 
-			foreach( $this->socialsnap_options['ss_ss_inline_content_post_types'] as $key => $value ) {
+			foreach ( $this->socialsnap_options['ss_ss_inline_content_post_types'] as $key => $value ) {
 				$this->socialsnap_options['ss_ss_inline_content_post_types'][ $key ] = false;
 			}
 
@@ -603,7 +604,7 @@ class SocialSnap_DPSP_Compatibility {
 
 			// Entrance animation.
 			if ( isset( $dpsp_settings['display']['intro_animation'] ) ) {
-				
+
 				$dpsp_animation = intval( $dpsp_settings['display']['intro_animation'] );
 
 				if ( 1 === $dpsp_animation ) {
@@ -643,12 +644,12 @@ class SocialSnap_DPSP_Compatibility {
 
 			// Custom colors.
 			if ( isset( $dpsp_settings['display']['custom_color'] ) && $dpsp_settings['display']['custom_color'] ) {
-				$this->socialsnap_options['ss_ss_sticky_bar_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_sticky_bar_custom_colors']           = 'on';
 				$this->socialsnap_options['ss_ss_sticky_bar_button_background_color'] = $dpsp_settings['display']['custom_color'];
 			}
 
 			if ( isset( $dpsp_settings['display']['custom_hover_color'] ) && $dpsp_settings['display']['custom_hover_color'] ) {
-				$this->socialsnap_options['ss_ss_sticky_bar_custom_colors'] = 'on';
+				$this->socialsnap_options['ss_ss_sticky_bar_custom_colors']                 = 'on';
 				$this->socialsnap_options['ss_ss_sticky_bar_button_background_hover_color'] = $dpsp_settings['display']['custom_hover_color'];
 			}
 		}
@@ -656,7 +657,7 @@ class SocialSnap_DPSP_Compatibility {
 		// Post types.
 		if ( isset( $dpsp_settings['post_type_display'] ) ) {
 
-			foreach( $this->socialsnap_options['ss_ss_sticky_bar_post_types'] as $key => $value ) {
+			foreach ( $this->socialsnap_options['ss_ss_sticky_bar_post_types'] as $key => $value ) {
 				$this->socialsnap_options['ss_ss_sticky_bar_post_types'][ $key ] = false;
 			}
 
@@ -680,7 +681,7 @@ class SocialSnap_DPSP_Compatibility {
 			'dpsp_pinterest_hidden_images' => 'ss_image_pinterest_multiple',
 			'pin_description'              => 'ss_pinterest_description',
 			'pin_nopin'                    => 'ss_no_pin',
-			'dpsp_share_options'               => array(
+			'dpsp_share_options'           => array(
 				'custom_title'                 => 'ss_smt_title',
 				'custom_description'           => 'ss_smt_description',
 				'custom_image'                 => 'ss_smt_image',
@@ -756,9 +757,11 @@ class SocialSnap_DPSP_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		// Social Pug registered social networks.
@@ -770,16 +773,16 @@ class SocialSnap_DPSP_Compatibility {
 			'vkontakte',
 			'buffer',
 			'tumblr',
-			'yummly'
+			'yummly',
 		);
 
 		// Map meta keys with SS meta keys.
 		$meta_key_map = array(
 			'dpsp_networks_shares_total' => 'ss_total_share_count',
-			'dpsp_networks_shares'       => array()
+			'dpsp_networks_shares'       => array(),
 		);
 
-		if ( ! empty( $networks ) ) {			
+		if ( ! empty( $networks ) ) {
 			foreach ( $networks as $network ) {
 				$meta_key_map['dpsp_networks_shares'][ $network ] = 'ss_ss_share_count_' . $network;
 			}

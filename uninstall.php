@@ -12,10 +12,12 @@
  */
 
 // Exit if accessed directly.
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	exit;
+}
 
 // Load Social Snap file.
-include_once( 'socialsnap.php' );
+require_once 'socialsnap.php';
 
 /**
  * Remove Social Snap data.
@@ -40,9 +42,9 @@ function socialsnap_uninstall() {
 	delete_option( 'socialsnap_license_updates' );
 	delete_option( 'socialsnap_license' );
 
-	// Remove all database tables
-	$wpdb->query( "DROP TABLE IF EXISTS " . $wpdb->prefix . "socialsnap_stats" );
-	
+	// Remove all database tables.
+	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'socialsnap_stats' );
+
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'socialsnap\_share\_count\_%'" );
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'socialsnap\_homepage\_share\_count\_%'" );
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'socialsnap\_homepage\_click\_share\_count\_%'" );
@@ -50,11 +52,11 @@ function socialsnap_uninstall() {
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_socialsnap\_addons%'" );
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'widget\_socialsnap-popular-posts-widget%'" );
 
-	// Remove post meta
+	// Remove post meta.
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_view\_count'" );
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_ss\_share\_count\_%'" );
-	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_ss\_click\_share\_count\_%'" );	
-	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_total\_share\_count'" );	
+	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_ss\_click\_share\_count\_%'" );
+	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_total\_share\_count'" );
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_bitly\_link'" );
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_smt\_title'" );
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_smt\_description'" );
@@ -62,7 +64,7 @@ function socialsnap_uninstall() {
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_share\_recovery\_url'" );
 	$wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key LIKE 'ss\_social\_share\_disable'" );
 
-	// Remove any transients we've left behind
+	// Remove any transients we've left behind.
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_socialsnap\_%'" );
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_site\_transient\_socialsnap\_%'" );
 	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE '\_transient\_timeout\_socialsnap\_%'" );
@@ -73,13 +75,13 @@ function socialsnap_uninstall() {
 if ( socialsnap_settings( 'ss_uninstall_delete' ) ) {
 
 	// Check if we are on multisite.
-	if ( function_exists( 'is_multisite') && is_multisite() ) {
-		
+	if ( function_exists( 'is_multisite' ) && is_multisite() ) {
+
 		// Multisite - go through each subsite and run the uninstaller.
 		if ( function_exists( 'get_sites' ) && class_exists( 'WP_Site_Query' ) ) {
-			
+
 			$sites = get_sites();
-			
+
 			foreach ( $sites as $site ) {
 				switch_to_blog( $site->blog_id );
 				socialsnap_uninstall();
@@ -87,8 +89,8 @@ if ( socialsnap_settings( 'ss_uninstall_delete' ) ) {
 			}
 		} else {
 
-			$sites = wp_get_sites( array( 'limit' => 0 ) );
-			
+			$sites = wp_get_sites( array( 'limit' => 0 ) ); // phpcs:ignore
+
 			foreach ( $sites as $site ) {
 				switch_to_blog( $site['blog_id'] );
 				socialsnap_uninstall();

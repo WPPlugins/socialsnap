@@ -7,8 +7,7 @@
  * @since      1.1.9
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2020, Social Snap LLC
-*/
-
+ */
 class SocialSnap_Oxygen_Compatibility {
 
 	/**
@@ -27,7 +26,7 @@ class SocialSnap_Oxygen_Compatibility {
 
 	/**
 	 * Hide sharing positions on builder mode.
-	 * 
+	 *
 	 * @since 1.1.9
 	 */
 	public function hide_on_builder_mode() {
@@ -39,7 +38,7 @@ class SocialSnap_Oxygen_Compatibility {
 		if ( isset( $_GET['ct_builder'] ) && $_GET['ct_builder'] ) {
 
 			if ( ! isset( $_GET['oxygen_iframe'] ) || ! $_GET['oxygen_iframe'] ) {
-				
+
 				$css = '
 					.oxygen-builder-body #ss-share-hub,
 					.oxygen-builder-body #ss-floating-bar,

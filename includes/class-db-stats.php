@@ -7,7 +7,7 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Stats extends SocialSnap_DB {
 
 	/**
@@ -31,16 +31,16 @@ class SocialSnap_Stats extends SocialSnap_DB {
 	public function get_columns() {
 
 		return array(
-			'id'      		=> '%d',
-			'count'			=> '%d',
-			'post_id'       => '%d',
-			'post_type'		=> '%s',
-			'date'          => '%s',
-			'network'       => '%s',
-			'type'          => '%s',
-			'location'      => '%s',
-			'url'    		=> '%s',
-			'ip_address'    => '%s',
+			'id'         => '%d',
+			'count'      => '%d',
+			'post_id'    => '%d',
+			'post_type'  => '%s',
+			'date'       => '%s',
+			'network'    => '%s',
+			'type'       => '%s',
+			'location'   => '%s',
+			'url'        => '%s',
+			'ip_address' => '%s',
 		);
 	}
 
@@ -52,7 +52,7 @@ class SocialSnap_Stats extends SocialSnap_DB {
 	public function get_column_defaults() {
 
 		return array(
-			'date' => date( 'Y-m-d H:i:s' ),
+			'date' => gmdate( 'Y-m-d H:i:s' ),
 		);
 	}
 
@@ -66,26 +66,26 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		global $wpdb;
 
 		$defaults = array(
-			'number'        => 30,
-			'offset'        => 0,
-			'id'			=> 0,
-			'post_id'       => 0,
-			'post_type'		=> '',
-			'date'			=> '',
-			'network'       => '',
-			'type'          => '',
-			'count'			=> '',
-			'location'      => '',
-			'url'    		=> '',
-			'ip_address'    => '',
-			'date_from'     => '',
-			'date_to'		=> date( 'Y-m-d H:i:s' ),
-			'orderby'       => 'date',
-			'order'         => 'DESC',
-			'search'        => false
+			'number'     => 30,
+			'offset'     => 0,
+			'id'         => 0,
+			'post_id'    => 0,
+			'post_type'  => '',
+			'date'       => '',
+			'network'    => '',
+			'type'       => '',
+			'count'      => '',
+			'location'   => '',
+			'url'        => '',
+			'ip_address' => '',
+			'date_from'  => '',
+			'date_to'    => gmdate( 'Y-m-d H:i:s' ),
+			'orderby'    => 'date',
+			'order'      => 'DESC',
+			'search'     => false,
 		);
 
-		$args  = wp_parse_args( $args, $defaults );
+		$args = wp_parse_args( $args, $defaults );
 
 		if ( $args['number'] < 1 ) {
 			$args['number'] = 999999999999;
@@ -97,32 +97,32 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		$keys = array( 'id', 'post_id', 'count' );
 		foreach ( $keys as $key ) {
 
-			if ( ! empty( $args[$key] ) ) {
-				if ( is_array( $args[$key] ) ) {
-					$ids = implode( ',', array_map( 'intval', $args[$key] ) );
+			if ( ! empty( $args[ $key ] ) ) {
+				if ( is_array( $args[ $key ] ) ) {
+					$ids = implode( ',', array_map( 'intval', $args[ $key ] ) );
 				} else {
-					$ids = intval( $args[$key] );
+					$ids = intval( $args[ $key ] );
 				}
-				$where .= empty( $where ) ? "WHERE" : "AND";
+				$where .= empty( $where ) ? 'WHERE' : 'AND';
 				$where .= " `{$key}` IN( {$ids} ) ";
 			}
 		}
 
 		// Allowed string arg items
 		$keys = array( 'url', 'network', 'location', 'type', 'ip_address', 'post_type', 'date' );
-		foreach( $keys as $key ) {
+		foreach ( $keys as $key ) {
 
-			if ( $args[$key] != '' ) {
-				$where .= empty( $where ) ? "WHERE" : "AND";
-				$where .= " `{$key}` = '" . esc_sql( $args[$key] ) ."' ";
+			if ( '' !== $args[ $key ] ) {
+				$where .= empty( $where ) ? 'WHERE' : 'AND';
+				$where .= " `{$key}` = '" . esc_sql( $args[ $key ] ) . "' ";
 			}
 		}
 
 		// Time interval
-		if ( $args['date_from'] != '' && $args['date_to'] != '' ) {
-			$where .= empty( $where ) ? "WHERE" : "AND";
+		if ( '' !== $args['date_from'] && '' !== $args['date_to'] ) {
+			$where .= empty( $where ) ? 'WHERE' : 'AND';
 			$where .= " `date` > '" . esc_sql( $args['date_from'] ) . "' ";
-			$where .= "AND";
+			$where .= 'AND';
 			$where .= " `date` < '" . esc_sql( $args['date_to'] ) . "' ";
 		}
 
@@ -165,7 +165,6 @@ class SocialSnap_Stats extends SocialSnap_DB {
 						}
 					}
 				}
-
 			} else {
 
 				$results = $wpdb->get_results(
@@ -193,18 +192,18 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		global $wpdb;
 
 		$defaults = array(
-			'type' 		=> 'share',
-			'number'	=> 0,
+			'type'   => 'share',
+			'number' => 0,
 		);
 
-		$args  = wp_parse_args( $args, $defaults );
+		$args = wp_parse_args( $args, $defaults );
 
 		$networks = array();
 
 		$result = $this->get_stats( $args );
 
 		if ( is_array( $result ) && ! empty( $result ) ) {
-			
+
 			foreach ( $result as $row ) {
 
 				if ( 'share_api' == $args['type'] ) {
@@ -227,7 +226,7 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		$return = array_slice( $networks, 0, $number, true );
 
 		if ( $number ) {
-			$return['other'] = array_sum( array_values( array_slice( $networks, $number, null, true ) ) );	
+			$return['other'] = array_sum( array_values( array_slice( $networks, $number, null, true ) ) );
 		}
 
 		return $return;
@@ -243,27 +242,27 @@ class SocialSnap_Stats extends SocialSnap_DB {
 		global $wpdb;
 
 		$defaults = array(
-			'number'        => 0,
-			'offset'        => 0,
-			'id'			=> 0,
-			'post_id'       => 0,
-			'post_count'	=> 10,
-			'post_type'		=> '',
-			'date'          => '',
-			'network'       => '',
-			'type'          => '',
-			'count'			=> '',
-			'location'      => '',
-			'url'    		=> '',
-			'ip_address'    => '',
-			'date_from'		=> '',
-			'date_to'		=> date( 'Y-m-d H:i:s' ),
-			'orderby'       => 'date',
-			'order'         => 'DESC',
-			'search'        => false
+			'number'     => 0,
+			'offset'     => 0,
+			'id'         => 0,
+			'post_id'    => 0,
+			'post_count' => 10,
+			'post_type'  => '',
+			'date'       => '',
+			'network'    => '',
+			'type'       => '',
+			'count'      => '',
+			'location'   => '',
+			'url'        => '',
+			'ip_address' => '',
+			'date_from'  => '',
+			'date_to'    => gmdate( 'Y-m-d H:i:s' ),
+			'orderby'    => 'date',
+			'order'      => 'DESC',
+			'search'     => false,
 		);
 
-		$args  = wp_parse_args( $args, $defaults );
+		$args = wp_parse_args( $args, $defaults );
 
 		if ( $args['number'] < 1 ) {
 			$args['number'] = 999999999999;
@@ -297,7 +296,7 @@ class SocialSnap_Stats extends SocialSnap_DB {
 
 		global $wpdb;
 
-		require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		$charset_collate = '';
 
@@ -322,6 +321,6 @@ class SocialSnap_Stats extends SocialSnap_DB {
 			UNIQUE KEY id (id)
 		) {$charset_collate};";
 
-		$db = dbDelta( $sql );		
+		$db = dbDelta( $sql );
 	}
 }

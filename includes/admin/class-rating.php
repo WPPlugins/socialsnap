@@ -7,7 +7,7 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Rating {
 
 	/**
@@ -21,7 +21,7 @@ class SocialSnap_Rating {
 		// add_action( 'admin_notices',     array( $this, 'review_request' ) );
 
 		// Admin footer text.
-		add_filter( 'update_footer',     array( $this, 'filter_update_footer' ), 	 999 );
+		add_filter( 'update_footer', array( $this, 'filter_update_footer' ), 999 );
 		add_filter( 'admin_footer_text', array( $this, 'filter_admin_footer_text' ), 999 );
 	}
 
@@ -69,9 +69,14 @@ class SocialSnap_Rating {
 		update_option( 'socialsnap_rating', $rating );
 
 		// Fetch total shares.
-		$shares = intval( socialsnap()->stats->get_stats( array(
-			'type'		=> 'share',
-		), true ) );
+		$shares = intval(
+			socialsnap()->stats->get_stats(
+				array(
+					'type' => 'share',
+				),
+				true
+			)
+		);
 
 		// Don't display the notice if share count is less than 30.
 		if ( $shares < 50 ) {
@@ -83,17 +88,19 @@ class SocialSnap_Rating {
 		$message .= '<p><strong>~ Branko Conjic<br>' . __( 'Co-Founder of Social Snap', 'socialsnap' ) . '</strong></p>';
 
 		$message .= '<p>
-				<a href="https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post" class="socialsnap-notice-dismiss-button socialsnap-review-out" target="_blank" rel="noopener">' .  esc_html__( 'Ok, you deserve it', 'socialsnap' ) . '</a><br>
+				<a href="https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post" class="socialsnap-notice-dismiss-button socialsnap-review-out" target="_blank" rel="noopener">' . esc_html__( 'Ok, you deserve it', 'socialsnap' ) . '</a><br>
 				<a href="#" class="socialsnap-notice-dismiss-button" rel="noopener noreferrer">' . esc_html__( 'Nope, maybe later', 'socialsnap' ) . '</a><br>
 				<a href="#" class="socialsnap-notice-dismiss-button" rel="noopener noreferrer">' . esc_html__( 'I already did', 'socialsnap' ) . '</a>
 			</p>';
 
-		socialsnap_print_notice( array(
-			'type'				=> 'info',
-			'message'			=> $message,
-			'message_id'		=> 'request-review-notice',
-			'is_dismissible'	=> true,
-		) );
+		socialsnap_print_notice(
+			array(
+				'type'           => 'info',
+				'message'        => $message,
+				'message_id'     => 'request-review-notice',
+				'is_dismissible' => true,
+			)
+		);
 	}
 
 	/**
@@ -105,7 +112,7 @@ class SocialSnap_Rating {
 
 		// Only do this if we are on one of our plugin pages
 		if ( strpos( get_current_screen()->base, 'socialsnap' ) !== false ) {
-			return false;  
+			return false;
 		} else {
 			return $old;
 		}
@@ -128,4 +135,4 @@ class SocialSnap_Rating {
 		return $text;
 	}
 }
-new SocialSnap_Rating;
+new SocialSnap_Rating();

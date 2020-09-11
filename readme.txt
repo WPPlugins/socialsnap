@@ -256,6 +256,13 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.10 =
+- Added: Option to display share buttons on archive pages for custom post types.
+- Added: Reset share count flag.
+- Fixed: All networks button not working.
+- Fixed: Wrong link shared when using shortcodes.
+- Improved: Security.
+
 = 1.1.9 =
 - Added: Option to display share buttons on archive pages.
 - Added: Char count for custom Pinterest Description field.
@@ -283,19 +290,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Fixed: Floating Sidebar buttons share wrong page.
 - Fixed: Quick Edit option to disable sharing not working.
 - Improved: Accessibility.
-
-= 1.1.8.1 =
-- Fixed: Quick Editor option to Disable share counts not working on pages.
-
-= 1.1.8 =
-- Added: Migration support: Social Pug - migrate settings and share counts.
-- Improved: Yoast SEO compatibility.
-- Improved: WooCommerce compatibility.
-- Improved: WordPress Multisite.
-- Improved: Print styles.
-- Improved: Accessibility.
-- Fixed: Revolution Slider compatibility.
-- Fixed: Click To Tweet formatting not working.
-- Fixed: Minor CSS issues.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

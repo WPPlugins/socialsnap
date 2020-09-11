@@ -9,7 +9,7 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Fields {
 
 	/**
@@ -26,9 +26,9 @@ class SocialSnap_Fields {
 			return;
 		}
 
-		$field_type			= $field['type'];
-		$field_class 		= 'SocialSnap_Field_' . $field_type;
-		$field_class_file 	= SOCIALSNAP_PLUGIN_DIR . 'includes/admin/settings/fields/field_' . $field_type . '.php';
+		$field_type       = $field['type'];
+		$field_class      = 'SocialSnap_Field_' . $field_type;
+		$field_class_file = SOCIALSNAP_PLUGIN_DIR . 'includes/admin/settings/fields/field_' . $field_type . '.php';
 
 		do_action( 'socialsnap_settings_field_class' );
 
@@ -48,7 +48,7 @@ class SocialSnap_Fields {
 	 * @since 1.0.0
 	 */
 	public static function saved_value( $options, $field ) {
-		
+
 		$saved_options = get_option( $options );
 
 		if ( isset( $saved_options[ $field['id'] ] ) ) {
@@ -59,26 +59,30 @@ class SocialSnap_Fields {
 			return '';
 		}
 	}
-	
+
 
 	/**
 	 * Returns data attributes if the field has dependency on other fields.
 	 *
-	 * @var 
+	 * @var
 	 * @since 1.0.0
 	 * @return boolean, true if the field is a subgroup
 	 */
-	public static function dependency_builder( $dependency ) {
+	public static function dependency_builder( $dependency, $echo = true ) {
 
 		// No dependency
 		if ( ! isset( $dependency ) || empty( $dependency ) ) {
 			return false;
 		}
 
-		$output  = isset( $dependency['element'] ) 	? ' data-dependency-mother="' . $dependency['element'] . '" ' 			: '';
-		$output .= isset( $dependency['value'] ) 	? ' data-dependency-value=\''.json_encode( $dependency['value'] ).'\' ' : '';
+		$output  = isset( $dependency['element'] ) ? ' data-dependency-mother="' . esc_attr( $dependency['element'] ) . '" ' : '';
+		$output .= isset( $dependency['value'] ) ? ' data-dependency-value=\'' . esc_attr( wp_json_encode( $dependency['value'] ) ) . '\' ' : '';
 
-		return $output;
+		if ( $echo ) {
+			echo $output; // phpcs:ignore
+		} else {
+			return $output;
+		}
 	}
 
 }

@@ -7,19 +7,19 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_title {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
-	 */	
-	function __construct( $value ) {
-		$this->field 		= $value['type'];
-		$this->name 		= $value['name'];
-		$this->id 			= $value['id'];
-		$this->dependency 	= isset( $value['dependency'] )  ? $value['dependency'] : '';
+	 */
+	public function __construct( $value ) {
+		$this->field      = $value['type'];
+		$this->name       = $value['name'];
+		$this->id         = $value['id'];
+		$this->dependency = isset( $value['dependency'] ) ? $value['dependency'] : '';
 	}
 
 	/**
@@ -27,11 +27,11 @@ class SocialSnap_Field_title {
 	 *
 	 * @since 1.0.0
 	 */
-	public function render() { 
+	public function render() {
 		ob_start();
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-settings-title"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
-			<?php echo $this->name; ?>
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-settings-title"<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+			<?php echo wp_kses_post( $this->name ); ?>
 		</div>
 		<?php
 		return ob_get_clean();

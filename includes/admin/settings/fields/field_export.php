@@ -7,19 +7,19 @@
  * @since      1.0.0
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_export {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.0
 	 */
-	function __construct( $value ) {
-		$this->field 		= $value['type'];
-		$this->description	= $value['desc'];
-		$this->name 		= $value['name'];
-		$this->id 			= $value['id'];
+	public function __construct( $value ) {
+		$this->field       = $value['type'];
+		$this->description = $value['desc'];
+		$this->name        = $value['name'];
+		$this->id          = $value['id'];
 	}
 
 	/**
@@ -29,20 +29,20 @@ class SocialSnap_Field_export {
 	 */
 	public function render() {
 
-		ob_start(); 
+		ob_start();
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-export-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>">
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-field-wrapper ss-export-element ss-clearfix ss-field-spacing" id="<?php echo esc_attr( $this->id ); ?>">
 
 			<div class="ss-field-title">
-				<?php echo $this->name; ?>
+				<?php echo wp_kses_post( $this->name ); ?>
 
 				<?php if ( $this->description ) { ?>
-					<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
+					<i class="ss-tooltip ss-question-mark" data-title="<?php echo esc_attr( $this->description ); ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); // phpcs:ignore ?></i>
 				<?php } ?>	
 			</div>
 
 			<div class="ss-field-element ss-clearfix">
-				<a href="<?php echo admin_url( 'admin.php?page=socialsnap-settings&ss_export_settings=true' ); ?>" class="ss-button ss-small-button" id="ss-export-settings">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=socialsnap-settings&ss_export_settings=true' ) ); ?>" class="ss-button ss-small-button" id="ss-export-settings">
 					<?php esc_html_e( 'Export Settings', 'socialsnap' ); ?>
 				</a>
 			</div>

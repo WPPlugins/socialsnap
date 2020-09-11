@@ -7,15 +7,15 @@
  * @since      1.0.9
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 class SocialSnap_Field_button {
-	
+
 	/**
 	 * Primary class constructor.
 	 *
 	 * @since 1.0.9
 	 */
-	function __construct( $value ) {
+	public function __construct( $value ) {
 		$this->field       = $value['type'];
 		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->name        = isset( $value['name'] ) ? $value['name'] : '';
@@ -24,7 +24,7 @@ class SocialSnap_Field_button {
 		$this->href        = isset( $value['href'] ) ? $value['href'] : '#';
 		$this->text        = isset( $value['text'] ) ? $value['text'] : __( 'Button', 'socialsnap' );
 		$this->confirm     = isset( $value['confirm'] ) ? $value['confirm'] : '';
-		$this->dependency = isset( $value['dependency'] )  ? $value['dependency'] : '';
+		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 	}
 
 	/**
@@ -34,27 +34,33 @@ class SocialSnap_Field_button {
 	 */
 	public function render() {
 
-		ob_start(); 
+		ob_start();
 		?>
-		<div id="<?php echo $this->id; ?>_wrapper" class="ss-field-wrapper ss-button-element ss-clearfix ss-field-spacing" id="<?php echo $this->id; ?>"<?php echo SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
+		<div id="<?php echo esc_attr( $this->id ); ?>_wrapper" class="ss-field-wrapper ss-button-element ss-clearfix ss-field-spacing" id="<?php echo esc_attr( $this->id ); ?>"<?php SocialSnap_Fields::dependency_builder( $this->dependency ); ?>>
 
 			<?php if ( ! empty( $this->name ) || ! empty( $this->description ) ) { ?>
 				<div class="ss-field-title">
-					<?php echo $this->name; ?>
+					<?php echo wp_kses_post( $this->name ); ?>
 
 					<?php if ( $this->description ) { ?>
-						<i class="ss-tooltip ss-question-mark" data-title="<?php echo $this->description; ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); ?></i>
+						<i class="ss-tooltip ss-question-mark" data-title="<?php echo esc_attr( $this->description ); ?>"><?php echo socialsnap()->icons->get_svg( 'info' ); // phpcs:ignore ?></i>
 					<?php } ?>
 				</div>
 			<?php } ?>
-			
+
 			<div class="ss-field-element ss-clearfix">
 				<a 
 					href="<?php echo esc_url( $this->href ); ?>"
 					class="ss-button ss-small-button"
 					id="ss-settings-button-<?php echo esc_attr( $this->id ); ?>"
-					<?php if ( $this->action ) { echo ' data-action="' . esc_attr( $this->action ) . '"'; } ?>
-					<?php if ( $this->confirm ) { echo ' data-confirm="' . esc_attr( $this->confirm ) . '"'; } ?>
+					<?php
+					if ( $this->action ) {
+						echo ' data-action="' . esc_attr( $this->action ) . '"'; }
+					?>
+					<?php
+					if ( $this->confirm ) {
+						echo ' data-confirm="' . esc_attr( $this->confirm ) . '"'; }
+					?>
 					>
 					<?php echo esc_html( $this->text ); ?>	
 				</a>

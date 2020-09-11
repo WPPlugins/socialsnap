@@ -7,7 +7,7 @@
  * @since      1.0.9
  * @license    GPL-3.0+
  * @copyright  Copyright (c) 2019, Social Snap LLC
-*/
+ */
 
 // Check if Social Warfare was installed & settings exist in database.
 $sw_options = get_option( 'social_warfare_settings' );
@@ -25,7 +25,7 @@ class SocialSnap_SW_Compatibility {
 	 * @var array
 	 */
 	private $options = array();
-	
+
 	/**
 	 * Primary class constructor.
 	 *
@@ -62,21 +62,21 @@ class SocialSnap_SW_Compatibility {
 	 */
 	public function add_to_settings( $fields ) {
 
-		$fields['ss_sw_migrate'] = array(	
+		$fields['ss_sw_migrate'] = array(
 			'id'      => 'ss_sw_migrate',
 			'name'    => __( 'Social Warfare', 'socialsnap' ),
 			'desc'    => __( 'Import Social Warfare settings', 'socialsnap' ),
 			'text'    => __( 'Import Settings', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_sw_migrate' ,
+			'action'  => 'socialsnap_sw_migrate',
 			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare settings? This will overwrite current plugin settings and individual post settings. Please make a full backup of your website before you start the migration process.', 'socialsnap' ),
 		);
 
-		$fields['ss_sw_migrate_shares'] = array(	
+		$fields['ss_sw_migrate_shares'] = array(
 			'id'      => 'ss_sw_migrate_shares',
 			'text'    => __( 'Import Share Counts', 'socialsnap' ),
 			'type'    => 'button',
-			'action'  => 'socialsnap_sw_migrate_shares' ,
+			'action'  => 'socialsnap_sw_migrate_shares',
 			'confirm' => esc_html__( 'Are you sure you want to import Social Warfare share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process.', 'socialsnap' ),
 		);
 
@@ -93,9 +93,11 @@ class SocialSnap_SW_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		$this->import_settings();
@@ -138,20 +140,20 @@ class SocialSnap_SW_Compatibility {
 		$sw_settings = $this->options;
 
 		// Social Share networks.
-		if ( isset( $sw_settings['order_of_icons' ] ) && ! empty( $sw_settings['order_of_icons'] ) ) {
+		if ( isset( $sw_settings['order_of_icons'] ) && ! empty( $sw_settings['order_of_icons'] ) ) {
 
 			$ss_networks       = array();
 			$ss_share_networks = socialsnap_get_social_share_networks();
 
 			foreach ( $sw_settings['order_of_icons'] as $network ) {
-				
+
 				if ( 'email' === $network ) {
 					$network = 'envelope';
 				}
 
 				if ( array_key_exists( $network, $ss_share_networks ) ) {
 
-					$ss_networks[ $network ] = array( 
+					$ss_networks[ $network ] = array(
 						'text'               => socialsnap_get_network_name( $network ),
 						'desktop_visibility' => 'on',
 						'mobile_visibility'  => 'on',
@@ -162,8 +164,8 @@ class SocialSnap_SW_Compatibility {
 			}
 
 			if ( ! empty( $ss_networks ) ) {
-				$ss_networks['order'] = isset( $ss_networks['order'] ) ? trim( $ss_networks['order'], ',' ) : '';
-				$ss_settings['ss_social_share_networks'] = $ss_networks;		
+				$ss_networks['order']                    = isset( $ss_networks['order'] ) ? trim( $ss_networks['order'], ',' ) : '';
+				$ss_settings['ss_social_share_networks'] = $ss_networks;
 			}
 		}
 
@@ -233,14 +235,13 @@ class SocialSnap_SW_Compatibility {
 				if ( 'off' !== $sw_settings['float_mobile'] ) {
 					$ss_settings['ss_ss_sidebar_hide_on_mobile']        = true;
 					$ss_settings['ss_ss_sticky_bar_enabled']            = true;
-					$ss_settings['ss_ss_sticky_bar_position']           = $sw_settings['float_mobile'];	
+					$ss_settings['ss_ss_sticky_bar_position']           = $sw_settings['float_mobile'];
 					$ss_settings['ss_ss_sticky_bar_style']              = 'as-inline';
 					$ss_settings['ss_ss_sticky_bar_visibility']         = 'ss-hide-on-desktop';
 					$ss_settings['ss_ss_sticky_bar_entrance_animation'] = $sw_settings['transition'];
 				}
-
 			} else {
-				$ss_settings['ss_ss_sticky_bar_enabled'] = true;
+				$ss_settings['ss_ss_sticky_bar_enabled']  = true;
 				$ss_settings['ss_ss_sticky_bar_position'] = $position;
 			}
 		}
@@ -258,7 +259,7 @@ class SocialSnap_SW_Compatibility {
 
 			// Sticky bar counts.
 			$ss_settings['ss_ss_sticky_bar_share_count'] = $value;
-		
+
 			// Inline content counts.
 			if ( $value ) {
 				if ( 'none' === $ss_settings['ss_ss_inline_content_button_label'] ) {
@@ -292,7 +293,7 @@ class SocialSnap_SW_Compatibility {
 		if ( isset( $sw_settings['minimum_shares'] ) && $sw_settings['minimum_shares'] ) {
 
 			$value = intval( $sw_settings['minimum_shares'] );
-			
+
 			$ss_settings['ss_ss_sidebar_min_count']        = $value;
 			$ss_settings['ss_ss_inline_content_min_count'] = $value;
 			$ss_settings['ss_ss_hub_min_count']            = $value;
@@ -303,11 +304,11 @@ class SocialSnap_SW_Compatibility {
 		if ( isset( $sw_settings['pinit_toggle'] ) && $sw_settings['pinit_toggle'] ) {
 
 			$ss_settings['ss_ss_on_media_enabled'] = true;
-			$ss_settings['ss_ss_on_media_type'] = 'pin_it';
+			$ss_settings['ss_ss_on_media_type']    = 'pin_it';
 
 			// Pinit position.
 			if ( isset( $sw_settings['pinit_location_vertical'], $sw_settings['pinit_location_horizontal'] ) ) {
-				
+
 				if ( 'middle' !== $sw_settings['pinit_location_vertical'] && 'center' !== $sw_settings['pinit_location_horizontal'] ) {
 					$ss_settings['ss_ss_on_media_position'] = $sw_settings['pinit_location_vertical'] . '-' . $sw_settings['pinit_location_horizontal'];
 				} else {
@@ -317,18 +318,18 @@ class SocialSnap_SW_Compatibility {
 
 			// Min width & height.
 			if ( isset( $sw_settings['pinit_min_width'], $sw_settings['pinit_min_height'] ) ) {
-				$ss_settings['ss_ss_on_media_minwidth'] = $sw_settings['pinit_min_width'];
-				$ss_settings['ss_ss_on_media_minheight'] = $sw_settings['pinit_min_height'];				
+				$ss_settings['ss_ss_on_media_minwidth']  = $sw_settings['pinit_min_width'];
+				$ss_settings['ss_ss_on_media_minheight'] = $sw_settings['pinit_min_height'];
 			}
 		}
 
 		// Pinterest image & description source.
-		if ( isset( $sw_settings['pinit_image_source' ] ) ) {
+		if ( isset( $sw_settings['pinit_image_source'] ) ) {
 			$ss_settings['ss_ss_pinterest_image_src'] = $sw_settings['pinit_image_source'];
 		}
 
 		if ( isset( $sw_settings['pinit_image_description'] ) ) {
-			$ss_settings['ss_ss_pinterest_description_src'] = $sw_settings['pinit_image_description'];	
+			$ss_settings['ss_ss_pinterest_description_src'] = $sw_settings['pinit_image_description'];
 		}
 
 		// Social Meta tags.
@@ -374,7 +375,7 @@ class SocialSnap_SW_Compatibility {
 			$ss_settings['ss_share_recovery'] = (bool) $sw_settings['recover_shares'];
 
 			// URL Format.
-			$formats = array(
+			$formats                                 = array(
 				'unchanged'      => 'unaltered',
 				'default'        => 'plain',
 				'day_and_name'   => 'day-name',
@@ -382,54 +383,54 @@ class SocialSnap_SW_Compatibility {
 				'numeric'        => 'numeric',
 				'post_name'      => 'post-name',
 				'custom'         => 'custom',
- 			);
- 			$ss_settings['ss_share_recovery_format'] = $formats[ $sw_settings['recovery_format'] ];
+			);
+			$ss_settings['ss_share_recovery_format'] = $formats[ $sw_settings['recovery_format'] ];
 
- 			if ( isset( $sw_settings['recovery_permalink'] ) ) {
- 				$ss_settings['ss_share_recovery_custom_format'] = $sw_settings['recovery_permalink'];
- 			}
+			if ( isset( $sw_settings['recovery_permalink'] ) ) {
+				$ss_settings['ss_share_recovery_custom_format'] = $sw_settings['recovery_permalink'];
+			}
 
- 			// Protocol.
- 			if ( isset( $sw_settings['recovery_protocol'] ) ) {
+			// Protocol.
+			if ( isset( $sw_settings['recovery_protocol'] ) ) {
 
- 				$protocol = $sw_settings['recovery_protocol'];
+				$protocol = $sw_settings['recovery_protocol'];
 
- 				if ( 'unchanged' === $protocol ) {
- 					$protocol = 'unaltered';
- 				}
+				if ( 'unchanged' === $protocol ) {
+					$protocol = 'unaltered';
+				}
 
- 				$ss_settings['ss_share_recovery_protocol'] = $protocol;
- 			}
+				$ss_settings['ss_share_recovery_protocol'] = $protocol;
+			}
 
- 			// Prefix.
- 			if ( isset( $sw_settings['recovery_prefix'] ) ) {
+			// Prefix.
+			if ( isset( $sw_settings['recovery_prefix'] ) ) {
 
- 				$prefix = $sw_settings['recovery_prefix'];
+				$prefix = $sw_settings['recovery_prefix'];
 
- 				if ( 'unchanged' === $prefix ) {
- 					$prefix = 'unaltered';
- 				} elseif ( 'nonwww' === $prefix ) {
- 					$prefix = 'non-www';
- 				}
+				if ( 'unchanged' === $prefix ) {
+					$prefix = 'unaltered';
+				} elseif ( 'nonwww' === $prefix ) {
+					$prefix = 'non-www';
+				}
 
- 				$ss_settings['ss_share_recovery_www'] = $prefix;
- 			}
+				$ss_settings['ss_share_recovery_www'] = $prefix;
+			}
 
- 			// Domain.
- 			if ( isset( $sw_settings['former_domain'] ) && $sw_settings['former_domain'] && isset( $sw_settings['current_domain'] ) && $sw_settings['current_domain'] ) {
+			// Domain.
+			if ( isset( $sw_settings['former_domain'] ) && $sw_settings['former_domain'] && isset( $sw_settings['current_domain'] ) && $sw_settings['current_domain'] ) {
 
- 				$ss_settings['ss_share_recovery_domain']         = true;
- 				$ss_settings['ss_share_recovery_prev_domain']    = $sw_settings['former_domain'];
- 				$ss_settings['ss_share_recovery_current_domain'] = $sw_settings['current_domain'];
- 			} else {
- 				$ss_settings['ss_share_recovery_domain']         = false;
- 			}
+				$ss_settings['ss_share_recovery_domain']         = true;
+				$ss_settings['ss_share_recovery_prev_domain']    = $sw_settings['former_domain'];
+				$ss_settings['ss_share_recovery_current_domain'] = $sw_settings['current_domain'];
+			} else {
+				$ss_settings['ss_share_recovery_domain'] = false;
+			}
 
- 			// Subdomain.
- 			if ( isset( $sw_settings['recovery_subdomain'] ) && $sw_settings['recovery_subdomain'] ) {
- 				$ss_settings['ss_share_recovery_subdomain']     = 'old';
- 				$ss_settings['ss_share_recovery_subdomain_old'] = $sw_settings['recovery_subdomain'];
- 			}
+			// Subdomain.
+			if ( isset( $sw_settings['recovery_subdomain'] ) && $sw_settings['recovery_subdomain'] ) {
+				$ss_settings['ss_share_recovery_subdomain']     = 'old';
+				$ss_settings['ss_share_recovery_subdomain_old'] = $sw_settings['recovery_subdomain'];
+			}
 		}
 
 		update_option( SOCIALSNAP_SETTINGS, $ss_settings );
@@ -440,7 +441,7 @@ class SocialSnap_SW_Compatibility {
 	 *
 	 * @since 1.1.6
 	 */
-	function click_to_tweet_shortcode( $atts ) {
+	public function click_to_tweet_shortcode( $atts ) {
 
 		$shortcode = '[ss_click_to_tweet';
 
@@ -502,9 +503,11 @@ class SocialSnap_SW_Compatibility {
 		check_ajax_referer( 'socialsnap-admin' );
 
 		if ( ! current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-			wp_send_json_error( array(
-				'message' => __( 'Error. Access denied.', 'socialsnap' )
-			) );
+			wp_send_json_error(
+				array(
+					'message' => __( 'Error. Access denied.', 'socialsnap' ),
+				)
+			);
 		}
 
 		// Map SWF meta keys with SS meta keys.
@@ -538,7 +541,7 @@ class SocialSnap_SW_Compatibility {
 			);
 		}
 
-		if ( ! empty( $swp_networks ) ) {			
+		if ( ! empty( $swp_networks ) ) {
 			foreach ( $swp_networks as $network ) {
 
 				if ( 'email' === $network ) {

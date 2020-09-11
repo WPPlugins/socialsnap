@@ -18,20 +18,20 @@ class SocialSnap_Click_To_Tweet {
 	public function __construct() {
 
 		// Add settings from the Click to Tweet settings panel.
-		add_filter( 'socialsnap_ctt_settings', 			array( $this, 'get_default_settings' ), 10, 1 );
+		add_filter( 'socialsnap_ctt_settings', array( $this, 'get_default_settings' ), 10, 1 );
 
 		// Register a shortcode for Click to Tweet.
-		add_shortcode( 'ss_click_to_tweet', 			array( $this, 'register_shortcodes' ) );
+		add_shortcode( 'ss_click_to_tweet', array( $this, 'register_shortcodes' ) );
 
 		// Add live preview.
-		add_action( 'socialsnap_live_preview', 			array( $this, 'preview_settings' ) );
+		add_action( 'socialsnap_live_preview', array( $this, 'preview_settings' ) );
 
 		// Add support for block editor.
-		add_action( 'plugins_loaded', 					array( $this, 'block_editor_support' ) );
-		
+		add_action( 'plugins_loaded', array( $this, 'block_editor_support' ) );
+
 		// Add record to DB on CTT click.
-		add_action( 'wp_ajax_ss_ctt_clicked', 			array( $this, 'add_to_stats_db' ) );
-		add_action( 'wp_ajax_nopriv_ss_ctt_clicked', 	array( $this, 'add_to_stats_db' ) );
+		add_action( 'wp_ajax_ss_ctt_clicked', array( $this, 'add_to_stats_db' ) );
+		add_action( 'wp_ajax_nopriv_ss_ctt_clicked', array( $this, 'add_to_stats_db' ) );
 	}
 
 	/**
@@ -45,20 +45,24 @@ class SocialSnap_Click_To_Tweet {
 			return;
 		}
 
-		register_block_type( 'socialsnap/click-to-tweet', array(
-			'render_callback' => array( $this, 'block_editor_click_to_tweet' ),
-		) );
+		register_block_type(
+			'socialsnap/click-to-tweet',
+			array(
+				'render_callback' => array( $this, 'block_editor_click_to_tweet' ),
+			)
+		);
 	}
 
 	/**
 	 * Click to Tweet Block block editor support.
 	 *
+	 * @param array $attributes Block attributes.
 	 * @since 1.0.0
 	 */
 	public function block_editor_click_to_tweet( $attributes ) {
 
 		ob_start();
-		
+
 		$shortcode = '[ss_click_to_tweet';
 
 		if ( isset( $attributes['content'] ) && '' !== $attributes['content'] ) {
@@ -91,22 +95,23 @@ class SocialSnap_Click_To_Tweet {
 	/**
 	 * Register shortcode for click to tweet module.
 	 *
+	 * @param array $atts Shortcode attributes.
 	 * @since 1.0.0
 	 */
 	public function register_shortcodes( $atts ) {
 
-		// Default Settings
+		// Default Settings.
 		$ctt = array(
-			'tweet'				=> '',
-			'content'			=> __( 'Enter Tweet Content here...', 'socialsnap' ),
-			'style'				=> 'default',
-			'link'				=> '',
-			'via'				=> '',
-			'related'			=> '',
-			'hide_on_mobile'	=> '',
+			'tweet'          => '',
+			'content'        => __( 'Enter Tweet Content here...', 'socialsnap' ),
+			'style'          => 'default',
+			'link'           => '',
+			'via'            => '',
+			'related'        => '',
+			'hide_on_mobile' => '',
 		);
 
-		// Apply settings from settings panel
+		// Apply settings from settings panel.
 		$ctt = apply_filters( 'socialsnap_ctt_settings', $ctt );
 
 		$ctt = shortcode_atts( $ctt, $atts );
@@ -150,13 +155,13 @@ class SocialSnap_Click_To_Tweet {
 
 		ob_start();
 		?>
-		<div class="ss-ctt-wrapper ss-ctt-style-<?php echo $ctt['style'] . $ctt['hide_on_mobile']; ?>" data-ss-post-id="<?php the_ID(); ?>" data-nonce="<?php echo wp_create_nonce( 'socialsnap-ctt-add-to-db' ); ?>">
-			
-			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-tweet" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank"><?php echo html_entity_decode( $ctt['content'] ); ?></a>
+		<div class="ss-ctt-wrapper ss-ctt-style-<?php echo esc_attr( $ctt['style'] . $ctt['hide_on_mobile'] ); ?>" data-ss-post-id="<?php the_ID(); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'socialsnap-ctt-add-to-db' ) ); ?>">
 
-			<a href="<?php echo $tweet_url; ?>" class="ss-ctt-link" data-title="<?php _e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank">
-				<span><?php _e( 'Click to Tweet', 'socialsnap' ); ?></span>
-				<?php echo socialsnap()->icons->get_svg( 'twitter' ); ?>
+			<a href="<?php echo esc_url( $tweet_url ); ?>" class="ss-ctt-tweet" data-title="<?php esc_html_e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank"><?php echo wp_kses( html_entity_decode( $ctt['content'] ), socialsnap_get_allowed_html_tags( 'post' ) ); ?></a>
+
+			<a href="<?php echo esc_url( $tweet_url ); ?>" class="ss-ctt-link" data-title="<?php esc_html_e( 'Click to Tweet', 'socialsnap' ); ?>" rel="nofollow noopener" target="_blank">
+				<span><?php esc_html_e( 'Click to Tweet', 'socialsnap' ); ?></span>
+				<?php echo socialsnap()->icons->get_svg( 'twitter' ); // phpcs:ignore ?>
 			</a>
 
 		</div><!-- END .ss-ctt-wrapper -->
@@ -168,42 +173,43 @@ class SocialSnap_Click_To_Tweet {
 	/**
 	 * Get default settings from the Settings Panel.
 	 *
+	 * @param array $settings Array of settings.
 	 * @since 1.0.0
 	 */
 	public function get_default_settings( $settings ) {
 
-		// Use Twitter username from Social Identity for 'via' parameter
-		$username 	= socialsnap_settings( 'ss_twitter_username' );
-		$via 		= socialsnap_settings( 'ss_ctt_include_via' );
+		// Use Twitter username from Social Identity for 'via' parameter.
+		$username = socialsnap_settings( 'ss_twitter_username' );
+		$via      = socialsnap_settings( 'ss_ctt_include_via' );
 		if ( '' !== $username && $via ) {
 			$settings['via'] = $username;
 		}
 
-		// Include link to this post
+		// Include link to this post.
 		$settings['link'] = socialsnap_settings( 'ss_ctt_include_link' ) ? true : '';
 
-		// Hide on mobile
+		// Hide on mobile.
 		$settings['hide_on_mobile'] = socialsnap_settings( 'ss_ctt_hide_mobile' );
 
-		// Related
-		$accounts 	= socialsnap_settings( 'ss_ctt_related' );
-		$related 	= '';
+		// Related.
+		$accounts = socialsnap_settings( 'ss_ctt_related' );
+		$related  = '';
 		for ( $i = 0; $i < 2; $i++ ) {
 
-			if ( isset( $accounts[$i] ) ) {
-			
-				if ( isset( $accounts[$i]['username'] ) && '' !== $accounts[$i]['username'] ) {
-			
-					$accounts[$i]['username'] = str_replace( '@', '', $accounts[$i]['username'] );
-					$related .= $accounts[$i]['username'];
+			if ( isset( $accounts[ $i ] ) ) {
 
-					if ( isset( $accounts[$i]['desc'] ) && '' !== $accounts[$i]['desc'] ) {
-						$related .= ':' . $accounts[$i]['desc'];
+				if ( isset( $accounts[ $i ]['username'] ) && '' !== $accounts[ $i ]['username'] ) {
+
+					$accounts[ $i ]['username'] = str_replace( '@', '', $accounts[ $i ]['username'] );
+					$related                   .= $accounts[ $i ]['username'];
+
+					if ( isset( $accounts[ $i ]['desc'] ) && '' !== $accounts[ $i ]['desc'] ) {
+						$related .= ':' . $accounts[ $i ]['desc'];
 					}
 
 					$related .= ',';
 				}
-			}			
+			}
 		}
 		$related = rtrim( $related, ',' );
 		if ( '' != $related ) {
@@ -217,25 +223,23 @@ class SocialSnap_Click_To_Tweet {
 	 * Add a record to Social Snap DB when vistior clicks a Click to Tweet element.
 	 *
 	 * @since 1.0.0
-	 * @param array $settings
-	 * @return array
 	 */
 	public function add_to_stats_db() {
 
-		// Security check
+		// Security check.
 		check_ajax_referer( 'socialsnap-nonce' );
 
-		// Data is required
+		// Data is required.
 		if ( ! isset( $_POST['ss_click_data'] ) ) {
 			wp_send_json_error();
 		}
 
-		// Format data
+		// Format data.
 		$click_data = str_replace( '\\', '', $_POST['ss_click_data'] );
 		$click_data = json_decode( $click_data, true );
 
-		$click_data['type'] 	= 'ctt';
-		$click_data['network']	= 'ctt';
+		$click_data['type']    = 'ctt';
+		$click_data['network'] = 'ctt';
 
 		// Add to Stats DB. This function will validate and sanitize data.
 		$ctt_count = socialsnap_add_to_stats_db( $click_data );
@@ -248,11 +252,12 @@ class SocialSnap_Click_To_Tweet {
 	 *
 	 * @since 1.0.0
 	 */
-	public function preview_settings() { ?>
+	public function preview_settings() {
+		?>
 
-		<?php 
+		<?php
 		$content = __( 'Social Snap allows you to create beautiful Click to Tweet boxes in several different styles. #awesome', 'socialsnap' );
-		$style 	 = socialsnap_settings( 'ss_ctt_preview_style', 'default' );
+		$style   = socialsnap_settings( 'ss_ctt_preview_style', 'default' );
 		?>
 
 		<div class="ss-preview-screen ss-preview-ctt">
@@ -260,9 +265,9 @@ class SocialSnap_Click_To_Tweet {
 			<div class="ss-ctt-preview-shortcode">
 				<?php echo do_shortcode( '[ss_click_to_tweet content="' . $content . '" style="' . $style . '"]' ); ?>
 			</div>
-			
+
 		</div>
 		<?php
 	}
 }
-new SocialSnap_Click_To_Tweet;
+new SocialSnap_Click_To_Tweet();
