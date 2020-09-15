@@ -1045,7 +1045,7 @@ function socialsnap_settings_upgrade_button( $title = '' ) {
 	?>
 
 	<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" class="<?php echo esc_attr( $class ); ?>" target="_blank"<?php echo esc_html( $atts ); ?>>
-		<?php esc_html_e( 'Upgrade', 'socialsnap' ); ?>	
+		<?php echo esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade', 'socialsnap' ) ) ); ?>	
 	</a>
 
 	<?php
@@ -1070,7 +1070,7 @@ function socialsnap_upgrade_link() {
  */
 function socialsnap_settings_require_upgrade( $settings ) {
 
-	$return = isset( $settings['pro'] ) && $settings['pro'] && ! class_exists( 'SocialSnap_Pro' );
+	$return = isset( $settings['pro'] ) && $settings['pro'] && ! socialsnap()->pro;
 
 	return $return;
 }

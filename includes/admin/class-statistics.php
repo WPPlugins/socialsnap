@@ -56,7 +56,7 @@ class SocialSnap_Statistics extends SocialSnap_Admin_Page {
 
 		<div id="ss-statistics" class="ss-page-wrapper ss-clearfix">
 
-			<?php if ( ! class_exists( 'SocialSnap_Pro' ) ) { ?>
+			<?php if ( ! socialsnap()->pro ) { ?>
 				<div class="ss-statistics-placeholder">
 					<img src="<?php echo esc_url( SOCIALSNAP_PLUGIN_URL ); ?>/assets/images/statistics.jpg"/>
 
@@ -84,7 +84,7 @@ class SocialSnap_Statistics extends SocialSnap_Admin_Page {
 						</div>
 
 						<div class="ss-upgrade-button">
-							<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank" class="ss-button"><?php esc_html_e( 'Upgrade Social Snap Now', 'socialsnap' ); ?></a>
+							<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank" class="ss-button"><?php echo esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Social Snap Now', 'socialsnap' ) ) ); ?></a>
 						</div>
 					</div>
 				</div><!-- END .ss-upgrade-popup -->

@@ -154,7 +154,7 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 					} elseif ( in_array( $addon, $addons_list['upgrade'] ) ) {
 						$status        = 'upgrade';
 						$status_label  = __( 'Not Installed', 'socialsnap' );
-						$button_label  = __( 'Upgrade Now', 'socialsnap' );
+						$button_label  = apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Now', 'socialsnap' ) );
 						$button_action = 'upgrade';
 						$button_url    = socialsnap_upgrade_link();
 					} elseif ( ! isset( $plugins[ $plugin_basename ] ) ) {
@@ -299,7 +299,7 @@ class SocialSnap_Addons extends SocialSnap_Admin_Page {
 
 		if ( ! socialsnap()->pro ) {
 
-			$message = '<p><strong>' . esc_html__( 'Social Snap Addons are a PRO feature.', 'socialsnap' ) . '</strong>' . esc_html__( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ) . '<br/><a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-upgrade-button" target="_blank">' . esc_html__( 'Upgrade Now', 'socialsnap' ) . '</a></p>';
+			$message = '<p><strong>' . esc_html__( 'Social Snap Addons are a PRO feature.', 'socialsnap' ) . '</strong>' . esc_html__( 'Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features.', 'socialsnap' ) . '<br/><a href="' . socialsnap_upgrade_link() . '" class="ss-button ss-small-button ss-upgrade-button" target="_blank">' . esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Now', 'socialsnap' ) ) ) . '</a></p>';
 
 			socialsnap_print_notice(
 				array(

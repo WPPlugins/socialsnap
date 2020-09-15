@@ -66,7 +66,7 @@ class SocialSnap_Field_social_share_networks {
 						esc_html_e( 'Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!', 'socialsnap' );
 						?>
 
-						<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank"><?php esc_html_e( 'Upgrade Now.', 'socialsnap' ); ?></a>
+						<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank"><?php echo esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Now', 'socialsnap' ) ) ); ?></a>
 					</div><!-- END .ss-pro-notice -->
 				<?php } ?>
 

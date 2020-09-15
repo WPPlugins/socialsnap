@@ -207,7 +207,7 @@ class SocialSnap_Field_social_follow_networks {
 								<?php esc_html_e( 'Enter your profile URL (including http://).', 'socialsnap' ); ?>
 							</label><br/>
 
-							<input type="text" name="<?php echo esc_attr( $this->id ); ?>[<?php echo esc_attr( $network_id ); ?>][profile][url]" id="<?php echo esc_attr( $this->id ); ?>_<?php echo esc_attr( $network_id ); ?>_profile_url" placeholder="'http://'" value="<?php echo ( isset( $this->value[ $network_id ]['profile']['url'] ) ? esc_attr( $this->value[ $network_id ]['profile']['url'] ) : '' ); ?>"<?php echo esc_html( $readonly_field ); ?> class="ss-follow-username-profile"/>
+							<input type="text" name="<?php echo esc_attr( $this->id ); ?>[<?php echo esc_attr( $network_id ); ?>][profile][url]" id="<?php echo esc_attr( $this->id ); ?>_<?php echo esc_attr( $network_id ); ?>_profile_url" placeholder="http://" value="<?php echo ( isset( $this->value[ $network_id ]['profile']['url'] ) ? esc_attr( $this->value[ $network_id ]['profile']['url'] ) : '' ); ?>"<?php echo esc_html( $readonly_field ); ?> class="ss-follow-username-profile"/>
 
 							<?php if ( $readonly_field && '' !== $readonly_field ) { ?>
 								<small><?php esc_html_e( 'Profile URL obtained automatically.', 'socialsnap' ); ?></small>

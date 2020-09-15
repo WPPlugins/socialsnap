@@ -37,8 +37,7 @@ class SocialSnap_Field_info {
 				<h4><?php echo wp_kses_post( $this->name ); ?></h4>
 				<?php echo wp_kses_post( $this->description ); ?>
 				<br/>
-				<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php esc_html_e( 'Upgrade Now', 'socialsnap' ); ?></a>
-				<?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); // phpcs:ignore ?>
+				<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" class="ss-button ss-small-button ss-upgrade-button" target="_blank"><?php echo socialsnap()->icons->get_svg( 'socialsnap-icon' ); // phpcs:ignore ?><?php echo esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Now', 'socialsnap' ) ) ); ?></a>
 			</div><!-- END .ss-info-field -->
 
 		</div>

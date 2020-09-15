@@ -141,44 +141,48 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/functions.php:1048
+#: includes/functions.php:1048, pro/socialsnap-pro.php:279
 msgid "Upgrade"
 msgstr ""
 
-#: pro/socialsnap-pro.php:176
+#: pro/socialsnap-pro.php:195
 msgid "Remove “Powered by Social Snap” link"
 msgstr ""
 
-#: pro/socialsnap-pro.php:184, includes/admin/settings/config-settings.php:148
+#: pro/socialsnap-pro.php:203, includes/admin/settings/config-settings.php:148
 msgid "Sidebar Position"
 msgstr ""
 
-#: pro/socialsnap-pro.php:187, includes/admin/settings/config-settings.php:770
+#: pro/socialsnap-pro.php:206, includes/admin/settings/config-settings.php:770
 msgid "Top Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:188
+#: pro/socialsnap-pro.php:207
 msgid "Center Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:189, includes/admin/settings/config-settings.php:773
+#: pro/socialsnap-pro.php:208, includes/admin/settings/config-settings.php:773
 msgid "Bottom Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:190, includes/admin/settings/config-settings.php:771
+#: pro/socialsnap-pro.php:209, includes/admin/settings/config-settings.php:771
 msgid "Top Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:191
+#: pro/socialsnap-pro.php:210
 msgid "Center Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:192, includes/admin/settings/config-settings.php:774
+#: pro/socialsnap-pro.php:211, includes/admin/settings/config-settings.php:774
 msgid "Bottom Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:238
+#: pro/socialsnap-pro.php:257
 msgid "Browse plugin documentation, reference materials and tutorials."
+msgstr ""
+
+#: pro/socialsnap-pro.php:279, includes/admin/class-addons.php:168, pro/includes/admin/class-addons.php:131, pro/includes/admin/class-addons.php:189, pro/includes/admin/class-addons.php:248
+msgid "Activate"
 msgstr ""
 
 #: includes/admin/class-addons.php:35, includes/admin/class-admin-page.php:105
@@ -201,7 +205,7 @@ msgstr ""
 msgid "Not Installed"
 msgstr ""
 
-#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:263, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:40
+#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:263, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:40, includes/admin/settings/fields/field_social_share_networks.php:69
 msgid "Upgrade Now"
 msgstr ""
 
@@ -215,10 +219,6 @@ msgstr ""
 
 #: includes/admin/class-addons.php:167, pro/includes/admin/class-addons.php:130, pro/includes/admin/class-addons.php:188
 msgid "Inactive"
-msgstr ""
-
-#: includes/admin/class-addons.php:168, pro/includes/admin/class-addons.php:131, pro/includes/admin/class-addons.php:189, pro/includes/admin/class-addons.php:248
-msgid "Activate"
 msgstr ""
 
 #: includes/admin/class-addons.php:163
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Are you sure you want to import Social Pug share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process."
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1515, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
+#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1519, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
 msgid "Error. Access denied."
 msgstr ""
 
@@ -743,49 +743,49 @@ msgstr ""
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:468
+#: includes/share/class-social-share.php:472
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:477, includes/share/class-social-share.php:478
+#: includes/share/class-social-share.php:481, includes/share/class-social-share.php:482
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:478
+#: includes/share/class-social-share.php:482
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:783
+#: includes/share/class-social-share.php:787
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:868
+#: includes/share/class-social-share.php:872
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:1150
+#: includes/share/class-social-share.php:1154
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1559
+#: includes/share/class-social-share.php:1563
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1560
+#: includes/share/class-social-share.php:1564
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1575, includes/share/class-social-share.php:1570
+#: includes/share/class-social-share.php:1579, includes/share/class-social-share.php:1574
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1576
+#: includes/share/class-social-share.php:1580
 msgid "Never expires."
 msgstr ""
 
-#: includes/share/class-social-share.php:1571
+#: includes/share/class-social-share.php:1575
 msgid "Expires on "
 msgstr ""
 
@@ -2226,105 +2226,105 @@ msgstr ""
 msgid "Please enter and activate your license key for Social Snap to get access to Addons."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:25, pro/includes/admin/class-license.php:60
+#: pro/includes/admin/class-license-page.php:25, pro/includes/admin/class-license-page.php:57
 msgid "License"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:59
+#: pro/includes/admin/class-license-page.php:56
 msgid "Social Snap License"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:89
+#: pro/includes/admin/class-license-page.php:86
 msgid "License Key"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:94
+#: pro/includes/admin/class-license-page.php:91
 msgid "Enter your Social Snap license key here..."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:100
+#: pro/includes/admin/class-license-page.php:97
 msgid "Deactivate Key"
 msgstr ""
 
 #. translators: %s is license type
-#: pro/includes/admin/class-license.php:109
+#: pro/includes/admin/class-license-page.php:106
 msgid "Your license key type is %s."
 msgstr ""
 
 #. translators: %1$s open anchor tag, %2$s close anchor tag.
-#: pro/includes/admin/class-license.php:118
+#: pro/includes/admin/class-license-page.php:115
 msgid "If your license has been upgraded or is incorrect, %1$sclick here to force a refresh%2$s."
 msgstr ""
 
 #. translators: %1$s open anchor tag, %2$s close anchor tag.
-#: pro/includes/admin/class-license.php:127
+#: pro/includes/admin/class-license-page.php:124
 msgid "To access your license keys, log in to your %1$sSocial Snap account%2$s."
 msgstr ""
 
 #. translators: %s - plugin settings page URL.
-#: pro/includes/admin/class-license.php:254
-msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social Snap to enable automatic updates."
+#: pro/includes/admin/class-license-page.php:251
+msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social Snap to enable automatic updates and unlock premium features."
 msgstr ""
 
 #. translators: %1$s is admin url, %2$s is upgrade url.
 #. translators: %1$s is admin url, %2$s is upgrade url.
-#: pro/includes/admin/class-license.php:278, pro/includes/admin/class-license.php:649
+#: pro/includes/admin/class-license-page.php:275, pro/includes/admin/class-license.php:444
 msgid "Your license key for Social Snap has expired. Please <a href=\"%1$s\">enter a valid license key</a> or <a href=\"%2$s\" target=\"_blank\">purchase a new subscription</a>."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:300
+#: pro/includes/admin/class-license-page.php:297
 msgid "Your license key for Social Snap has been disabled. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:309
+#: pro/includes/admin/class-license-page.php:306
 msgid "Your license key for Social Snap is invalid. The key no longer exists or the user associated with the key has been deleted. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:327, pro/includes/admin/class-license.php:346, pro/includes/admin/class-license.php:365
+#: pro/includes/admin/class-license-page.php:324, pro/includes/admin/class-license-page.php:343, pro/includes/admin/class-license-page.php:362, pro/includes/admin/class-license.php:110, pro/includes/admin/class-license.php:129, pro/includes/admin/class-license.php:148
 msgid "Please enter a license key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:421
+#: pro/includes/admin/class-license-page.php:418, pro/includes/admin/class-license.php:204
 msgid "License activated successfully!"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:488
+#: pro/includes/admin/class-license-page.php:485, pro/includes/admin/class-license.php:271
 msgid "You have deactivated the key from this site successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:539
+#: pro/includes/admin/class-license-page.php:536, pro/includes/admin/class-license.php:322
 msgid "Your license key has been refreshed successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:595
+#: pro/includes/admin/class-license-page.php:604, pro/includes/admin/class-license.php:390
 msgid "You entered an invalid license for this product."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:599
+#: pro/includes/admin/class-license-page.php:608, pro/includes/admin/class-license.php:394
 msgid "Your license key has expired."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:603
+#: pro/includes/admin/class-license-page.php:612, pro/includes/admin/class-license.php:398
 msgid "Your license key is inactive."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:608
+#: pro/includes/admin/class-license-page.php:617, pro/includes/admin/class-license.php:403
 msgid "Your license key has beed disabled."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:612
+#: pro/includes/admin/class-license-page.php:621, pro/includes/admin/class-license.php:407
 msgid "Your license key is not active for this URL."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:616
+#: pro/includes/admin/class-license-page.php:625, pro/includes/admin/class-license.php:411
 msgid "The key you entered belongs to a bundle, please use the product specific license key."
 msgstr ""
 
-#: pro/includes/admin/class-license.php:620
+#: pro/includes/admin/class-license-page.php:629, pro/includes/admin/class-license.php:415
 msgid "Your license key has reached its activation limit"
 msgstr ""
 
-#: pro/includes/admin/class-license.php:624
+#: pro/includes/admin/class-license-page.php:633, pro/includes/admin/class-license.php:419
 msgid "There was an error with this license key"
 msgstr ""
 
@@ -2934,10 +2934,6 @@ msgstr ""
 
 #: includes/admin/settings/fields/field_social_share_networks.php:66
 msgid "Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!"
-msgstr ""
-
-#: includes/admin/settings/fields/field_social_share_networks.php:69
-msgid "Upgrade Now."
 msgstr ""
 
 #: includes/admin/settings/fields/field_social_share_networks.php:128

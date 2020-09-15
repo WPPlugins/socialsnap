@@ -24,7 +24,7 @@ class SocialSnap_Field_editor_textarea {
 		$this->rows        = isset( $value['rows'] ) ? $value['rows'] : 6;
 		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->code        = isset( $value['code'] ) ? ' code-style' : '';
-		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
+		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . esc_attr( $value['placeholder'] ) . '"' : '';
 		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 		$this->countchar   = isset( $value['countchar'] ) ? $value['countchar'] : false;
 		$this->ctt         = isset( $value['ctt'] ) ? $value['ctt'] : false;
@@ -71,7 +71,7 @@ class SocialSnap_Field_editor_textarea {
 			</div>
 
 			<div class="ss-right-section">
-				<textarea <?php echo esc_attr( $this->placeholder ); ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" rows="<?php echo esc_attr( $this->rows ); ?>"<?php echo esc_html( $additional_params ); ?>><?php echo wp_kses_post( $this->value ); ?></textarea>
+				<textarea <?php echo $this->placeholder; // phpcs:ignore ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" rows="<?php echo esc_attr( $this->rows ); ?>"<?php echo esc_html( $additional_params ); ?>><?php echo wp_kses_post( $this->value ); ?></textarea>
 
 				<?php if ( $this->countchar ) { ?>
 				<div class="ss-count-char" data-count="<?php echo esc_attr( $this->countchar ); ?>"><strong><?php echo esc_attr( $this->countchar ); ?></strong> <?php esc_html_e( 'characters remaining' ); ?></div>

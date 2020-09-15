@@ -2,7 +2,7 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 5.5
+Tested up to: 5.5.1
 Stable tag: trunk
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
@@ -256,6 +256,11 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.11 =
+- Fixed: Metabox fields not displaying properly.
+- Fixed: Settings panel not loading correctly.
+- Fixed: Design compatibility with WordPress 5.5.
+
 = 1.1.10 =
 - Added: Option to display share buttons on archive pages for custom post types.
 - Added: Reset share count flag.
@@ -284,11 +289,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Improved: Accessibility.
 - Fixed: WPML Translations not working.
 - Fixed: Follow widget not working with some page builders.
-
-= 1.1.8.2 =
-- Fixed: Click to Tweet displays HTML tags.
-- Fixed: Floating Sidebar buttons share wrong page.
-- Fixed: Quick Edit option to disable sharing not working.
-- Improved: Accessibility.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

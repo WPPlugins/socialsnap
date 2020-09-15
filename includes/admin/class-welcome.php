@@ -260,7 +260,7 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 							<span class="ss-per-year">per year</span>
 						</div>
 
-						<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank" class="ss-button ss-upgrade-button"><?php esc_html_e( 'Upgrade Now', 'socialsnap' ); ?></a>
+						<a href="<?php echo esc_url( socialsnap_upgrade_link() ); ?>" target="_blank" class="ss-button ss-upgrade-button"><?php echo esc_html( apply_filters( 'socialsnap_upgrade_button_text', __( 'Upgrade Now', 'socialsnap' ) ) ); ?></a>
 					</div>
 
 				</div><!-- END .ss-row -->

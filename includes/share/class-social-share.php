@@ -413,10 +413,14 @@ class SocialSnap_Social_Share {
 
 							$additional_data = apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class      = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
+
+							$allowed_protocols   = wp_allowed_protocols();
+							$allowed_protocols[] = 'viber';
+							$allowed_protocols[] = 'fb-messenger';
 							?>
 
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo esc_html( $additional_data ); ?> rel="nofollow noopener">
+								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, $allowed_protocols ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo esc_html( $additional_data ); ?> rel="nofollow noopener">
 									<span><?php echo socialsnap()->icons->get_svg( $id ); // phpcs:ignore ?></span>
 									<span><?php echo esc_html( $name ); ?></span>
 								</a>

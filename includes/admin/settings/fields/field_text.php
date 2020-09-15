@@ -24,7 +24,7 @@ class SocialSnap_Field_text {
 		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->readonly    = isset( $value['readonly'] ) ? ' readonly' : '';
 		$this->value_type  = isset( $value['value_type'] ) ? $value['value_type'] : 'text';
-		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
+		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . esc_attr( $value['placeholder'] ) . '"' : '';
 		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 		$this->pro         = isset( $value['pro'] ) ? $value['pro'] : false;
 		$this->pro_info    = isset( $value['pro_info'] ) ? $value['pro_info'] : '';
@@ -70,7 +70,7 @@ class SocialSnap_Field_text {
 			<?php if ( $is_pro ) { ?>
 
 				<div class="ss-field-element ss-clearfix">
-					<input type="<?php echo esc_attr( $this->value_type ); ?>" <?php echo esc_html( $this->placeholder ); ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $this->value ); ?>" <?php echo esc_html( $additional_params ); ?><?php echo esc_html( $this->readonly ); ?> />
+					<input type="<?php echo esc_attr( $this->value_type ); ?>" <?php echo $this->placeholder; // phpcs:ignore ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $this->value ); ?>" <?php echo esc_html( $additional_params ); ?><?php echo esc_html( $this->readonly ); ?> />
 				</div>
 			<?php } ?>
 		</div>

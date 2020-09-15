@@ -23,7 +23,7 @@ class SocialSnap_Field_editor_text {
 		$this->value       = isset( $value['value'] ) ? $value['value'] : '';
 		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->value_type  = isset( $value['value_type'] ) ? $value['value_type'] : 'text';
-		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
+		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . esc_attr( $value['placeholder'] ) . '"' : '';
 		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 		$this->countchar   = isset( $value['countchar'] ) ? $value['countchar'] : false;
 	}
@@ -62,7 +62,7 @@ class SocialSnap_Field_editor_text {
 			</div>
 
 			<div class="ss-right-section">
-				<input type="<?php echo esc_attr( $this->value_type ); ?>" <?php echo esc_html( $this->placeholder ); ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $this->value ); ?>" <?php echo esc_html( $additional_params ); ?>/>
+				<input type="<?php echo esc_attr( $this->value_type ); ?>" <?php echo $this->placeholder; // phpcs:ignore ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $this->value ); ?>" <?php echo esc_html( $additional_params ); ?>/>
 
 				<?php if ( $this->countchar ) { ?>
 				<div class="ss-count-char" data-count="<?php echo esc_attr( $this->countchar ); ?>"><strong><?php echo esc_html( $this->countchar ); ?></strong> <?php esc_html_e( 'characters remaining' ); ?></div>

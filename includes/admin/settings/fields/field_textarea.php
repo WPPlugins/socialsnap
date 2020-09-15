@@ -24,7 +24,7 @@ class SocialSnap_Field_textarea {
 		$this->rows        = isset( $value['rows'] ) ? $value['rows'] : 6;
 		$this->description = isset( $value['desc'] ) ? $value['desc'] : '';
 		$this->code        = isset( $value['code'] ) ? ' code-style' : '';
-		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . $value['placeholder'] . '"' : '';
+		$this->placeholder = isset( $value['placeholder'] ) ? 'placeholder="' . esc_attr( $value['placeholder'] ) . '"' : '';
 		$this->dependency  = isset( $value['dependency'] ) ? $value['dependency'] : '';
 	}
 
@@ -49,7 +49,7 @@ class SocialSnap_Field_textarea {
 			</div>
 
 			<div class="ss-field-element ss-clearfix">
-				<textarea <?php echo esc_html( $this->placeholder ); ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" rows="<?php echo esc_attr( $this->rows ); ?>"><?php echo wp_kses( $this->value, socialsnap_get_allowed_html_tags( 'post' ) ); ?></textarea>
+				<textarea <?php echo $this->placeholder; // phpcs:ignore ?> name="<?php echo esc_attr( $this->id ); ?>" id="<?php echo esc_attr( $this->id ); ?>" rows="<?php echo esc_attr( $this->rows ); ?>"><?php echo wp_kses( $this->value, socialsnap_get_allowed_html_tags( 'post' ) ); ?></textarea>
 			</div>
 		</div>
 		<?php

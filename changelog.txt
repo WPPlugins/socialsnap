@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.11 =
+- Fixed: Metabox fields not displaying properly.
+- Fixed: Settings panel not loading correctly.
+- Fixed: Design compatibility with WordPress 5.5.
+
 = 1.1.10 =
 - Added: Option to display share buttons on archive pages for custom post types.
 - Added: Reset share count flag.

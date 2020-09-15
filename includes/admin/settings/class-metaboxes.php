@@ -273,7 +273,7 @@ class SocialSnap_Metabox {
 
 		$output .= '</div><!-- END .ss-metabox-wrapper -->';
 
-		echo wp_kses( apply_filters( 'socialsnap_metabox_output', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
+		echo $output; // phpcs:ignore
 	}
 
 	/**
@@ -317,9 +317,9 @@ class SocialSnap_Metabox {
 			}
 		}
 
-		$output .= '<input type="hidden" name="' . $this->metabox['id'] . '_noncename" id="' . $this->metabox['id'] . '_noncename" value="' . wp_create_nonce( 'socialsnap-metaboxes' ) . '" />';
+		$output .= '<input type="hidden" name="' . esc_attr( $this->metabox['id'] ) . '_noncename" id="' . esc_attr( $this->metabox['id'] ) . '_noncename" value="' . esc_attr( wp_create_nonce( 'socialsnap-metaboxes' ) ) . '" />';
 
-		echo wp_kses( apply_filters( 'socialsnap_metabox_block_editor_output', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
+		echo $output; // phpcs:ignore
 	}
 }
 
