@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 1.1.13 =
+- Fixed: HTML Error Duplicate ID: "ss-close-share-networks-modal".
+
+= 1.1.12 =
+- Added: Disconnect Facebook Authorization for social share provider.
+- Fixed: Share counts not incrementing.
+- Fixed: Copy button not working and not displaying properly.
+
 = 1.1.11 =
 - Fixed: Metabox fields not displaying properly.
 - Fixed: Settings panel not loading correctly.

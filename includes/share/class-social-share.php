@@ -145,28 +145,32 @@ class SocialSnap_Social_Share {
 		}
 
 		// Facebook App authorized for share count.
-		if ( isset( $_GET['ss_network_authorized'], $_GET['access_token'], $_GET['expires_in'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) { // phpcs:ignore
+		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) {
 
-			if ( 'never' !== sanitize_text_field( $_GET['expires_in'] ) ) {
+			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) ) {
+				if ( 'never' !== sanitize_text_field( $_GET['expires_in'] ) ) {
 
-				set_site_transient(
-					'ss_facebook_token',
-					array(
-						'access_token' => sanitize_text_field( $_GET['access_token'] ),
-						'expires_in'   => time() + intval( $_GET['expires_in'] ),
-					),
-					intval( $_GET['expires_in'] ) + MONTH_IN_SECONDS
-				);
+					set_site_transient(
+						'ss_facebook_token',
+						array(
+							'access_token' => sanitize_text_field( $_GET['access_token'] ),
+							'expires_in'   => time() + intval( $_GET['expires_in'] ),
+						),
+						intval( $_GET['expires_in'] ) + MONTH_IN_SECONDS
+					);
 
-			} else {
+				} else {
 
-				set_site_transient(
-					'ss_facebook_token',
-					array(
-						'access_token' => sanitize_text_field( $_GET['access_token'] ),
-						'expires_in'   => 'never',
-					)
-				);
+					set_site_transient(
+						'ss_facebook_token',
+						array(
+							'access_token' => sanitize_text_field( $_GET['access_token'] ),
+							'expires_in'   => 'never',
+						)
+					);
+				}
+			} elseif ( isset( $_GET['disconnect'] ) ) {
+				delete_site_transient( 'ss_facebook_token' );
 			}
 		}
 	}
@@ -179,10 +183,12 @@ class SocialSnap_Social_Share {
 	public function redirect() {
 
 		// Redirect to the same page without the authorization parameters.
-		if ( isset( $_GET['ss_network_authorized'], $_GET['access_token'], $_GET['expires_in'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) { // phpcs:ignore
+		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) { // phpcs:ignore
 
-			wp_safe_redirect( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) );
-			exit;
+			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) || isset( $_GET['disconnect'] ) ) {
+				wp_safe_redirect( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) );
+				exit;
+			}
 		}
 	}
 
@@ -203,7 +209,6 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
-		add_filter( 'socialsnap_ss_button_data', array( $this, 'add_share_button_api_data' ), 10, 6 );
 		add_filter( 'socialsnap_display_position_classes', array( $this, 'get_display_position_classes' ), 10, 3 );
 
 		// All networks popup.
@@ -383,7 +388,7 @@ class SocialSnap_Social_Share {
 
 				<div class="ss-popup-heading">
 					<span><?php esc_html_e( 'Share via', 'socialsnap' ); ?></span>
-					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow noopener">
+					<a href="#" class="ss-close-modal" rel="nofollow noopener">
 						<?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?>
 					</a>
 				</div><!-- END .ss-popup-heading -->
@@ -411,16 +416,13 @@ class SocialSnap_Social_Share {
 								)
 							);
 
-							$additional_data = apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $id, $post_id, 'popup' );
+							$additional_data = $this->get_button_data( $share_url, $permalink, $id, $post_id, 'popup' );
 							$icon_class      = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $id . '-color', $id, $post_id );
 
-							$allowed_protocols   = wp_allowed_protocols();
-							$allowed_protocols[] = 'viber';
-							$allowed_protocols[] = 'fb-messenger';
 							?>
 
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, $allowed_protocols ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo esc_html( $additional_data ); ?> rel="nofollow noopener">
+								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?> rel="nofollow noopener">
 									<span><?php echo socialsnap()->icons->get_svg( $id ); // phpcs:ignore ?></span>
 									<span><?php echo esc_html( $name ); ?></span>
 								</a>
@@ -470,7 +472,7 @@ class SocialSnap_Social_Share {
 
 				<div class="ss-popup-heading">
 					<span><?php esc_html_e( 'Copy link', 'socialsnap' ); ?></span>
-					<a href="#" id="ss-close-share-networks-modal" class="ss-close-modal" rel="nofollow noopener">
+					<a href="#" id="" class="ss-close-modal" rel="nofollow noopener">
 						<?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?>
 					</a>
 				</div><!-- END .ss-popup-heading -->
@@ -492,7 +494,9 @@ class SocialSnap_Social_Share {
 		<?php
 		$output = ob_get_clean();
 
-		echo wp_kses( apply_filters( 'socialsnap_copy_popup', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
+		echo $output;
+		
+		// echo wp_kses( apply_filters( 'socialsnap_copy_popup', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
 
 	/**
@@ -782,7 +786,7 @@ class SocialSnap_Social_Share {
 					?>
 					<ul class="ss-social-icons-container ss-on-media-pinit">
 						<li>
-							<div data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button">
+							<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button">
 								<span class="ss-on-media-content">
 									<?php echo socialsnap()->icons->get_svg( 'pinterest' ); // phpcs:ignore ?><?php echo esc_html( apply_filters( 'socialsnap_pinit_text', __( 'Save', 'socialsnap' ) ) ); ?>
 								</span>
@@ -1019,7 +1023,8 @@ class SocialSnap_Social_Share {
 						'location'  => $location,
 					)
 				);
-				$additional_data = apply_filters( 'socialsnap_ss_button_data', '', $share_url, $permalink, $network, $data['post_id'], $location );
+				
+				$additional_data = $this->get_button_data( $share_url, $permalink, $network, $data['post_id'], $location );
 
 				// Share URL not valid, go to next network.
 				if ( ! $share_url ) {
@@ -1032,12 +1037,12 @@ class SocialSnap_Social_Share {
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-ss-on-media-button ss-' . esc_attr( $network ) . '-color ss-on-media', $network, $data['post_id'] ); ?>
 
-						<div data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo esc_html( $additional_data ); ?>>
+						<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?>>
 					<?php } else { ?>
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $network . '-color', $network, $data['post_id'] ); ?>
 
-						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo esc_html( $additional_data ); ?>>
+						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; ?>>
 					<?php } ?>
 
 						<span class="ss-share-network-content">
@@ -1241,26 +1246,38 @@ class SocialSnap_Social_Share {
 	 * @param string $location Location name.
 	 * @since 1.0.0
 	 */
-	public function add_share_button_api_data( $data, $url, $permalink, $network, $post_id, $location ) {
+	public function get_button_data( $url, $permalink, $network, $post_id, $location ) {
 
-		$data .= ' data-ss-ss-network-id="' . esc_attr( $network ) . '"';
-		$data .= ' data-ss-ss-post-id="' . esc_attr( $post_id ) . '"';
-		$data .= ' data-ss-ss-location="' . esc_attr( $location ) . '"';
-		$data .= ' data-ss-ss-permalink="' . esc_url( $permalink ) . '"';
-
+		$data = array(
+			'data-ss-ss-network-id' => $network,
+			'data-ss-ss-post-id'    => $post_id,
+			'data-ss-ss-location'   => $location,
+			'data-ss-ss-permalink'  => $permalink,
+		);
+		
 		if ( 'heart' === $network ) {
-			$data .= ' data-ss-ss-type="like"';
+			$data['data-ss-ss-type'] = 'like';
 		} else {
-			$data .= ' data-ss-ss-type="share"';
+			$data['data-ss-ss-type'] = 'share';
 		}
 
 		$with_api = socialsnap_get_social_share_networks_with_api();
 
 		if ( in_array( $network, $with_api ) ) {
-			$data .= ' data-has-api="true"';
+			$data['data-has-api'] = 'true';
+		}
+		
+		$data = apply_filters( 'socialsnap_ss_button_data', $data, $url, $permalink, $network, $post_id, $location );
+		
+		$return = '';
+
+		if ( ! empty( $data ) ) {
+			foreach ( $data as $key => $value ) {
+				$return .= ' ' . esc_html( $key ) . '="' . esc_attr( $value ) . '"';
+			}
 		}
 
-		return $data;
+		return $return;
 	}
 
 	/**
@@ -1569,15 +1586,23 @@ class SocialSnap_Social_Share {
 					),
 				),
 			);
+			
+			$disconnect_url = add_query_arg(
+				array(
+					'ss_network_authorized' => 'facebook_shares',
+					'disconnect'            => true,
+				),
+				admin_url( 'admin.php' )
+			);
 
 			if ( 'never' !== $facebook_token['expires_in'] && time() < intval( $facebook_token['expires_in'] ) ) {
 				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
-				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Expires on ', 'socialsnap' ) . gmdate( 'F j, Y', $facebook_token['expires_in'] ) . '.';
+				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Expires on', 'socialsnap' ) . ' ' . gmdate( 'F j, Y', $facebook_token['expires_in'] ) . '.<a href="' . esc_url( $disconnect_url ) . '" class="ss-disconnect-authenticated-user">' . __( 'Disconnect?', 'socialsnap' ) . '</a>';
 
 				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
 			} elseif ( 'never' === $facebook_token['expires_in'] ) {
 				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
-				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Never expires.', 'socialsnap' );
+				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Never expires.', 'socialsnap' ) . '<a href="' . esc_url( $disconnect_url ) . '" class="ss-disconnect-authenticated-user">' . __( 'Disconnect?', 'socialsnap' ) . '</a>';
 
 				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
 			}

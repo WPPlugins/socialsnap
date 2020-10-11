@@ -228,7 +228,7 @@ function socialsnap_get_share_url( $network, $args = array() ) {
 			break;
 
 		case 'copy':
-			$url = $encoded_permalink;
+			$url = $args['permalink'];
 			break;
 
 		default:

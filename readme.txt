@@ -256,6 +256,14 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.13 =
+- Fixed: HTML Error Duplicate ID: "ss-close-share-networks-modal".
+
+= 1.1.12 =
+- Added: Disconnect Facebook Authorization for social share provider.
+- Fixed: Share counts not incrementing.
+- Fixed: Copy button not working and not displaying properly.
+
 = 1.1.11 =
 - Fixed: Metabox fields not displaying properly.
 - Fixed: Settings panel not loading correctly.
@@ -267,27 +275,5 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Fixed: All networks button not working.
 - Fixed: Wrong link shared when using shortcodes.
 - Improved: Security.
-
-= 1.1.9 =
-- Added: Option to display share buttons on archive pages.
-- Added: Char count for custom Pinterest Description field.
-- Improved: Icons are displayed as an SVG instead of using font.
-- Improved: Compatibility with Oxygen page builder. 
-- Improved: Share & Follow count caching.
-- Fixed: Inline buttons on archive/posts page displaying wrong title & link.
-- Fixed: Inline buttons shortcode displaying on pages where buttons are disabled.
-- Fixed: API calls made to networks not used on a page.
-- Fixed: Click to Tweet block not displaying new lines.
-- Fixed: Copy button - custom share target not working.
-- Fixed: Follow buttons block displaying out of the container.
-- Fixed: Quick edit for disabling share buttons in conflict with Divi Builder.
-
-= 1.1.8.3 =
-- Added: Filter for "Powered by" link.
-- Improved: Share buttons shortcode can specify shared text.
-- Improved: PHP Compatibility.
-- Improved: Accessibility.
-- Fixed: WPML Translations not working.
-- Fixed: Follow widget not working with some page builders.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

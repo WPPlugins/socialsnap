@@ -591,3 +591,12 @@ function socialsnap_reset_share_counts() {
 	}
 }
 add_action( 'wp', 'socialsnap_reset_share_counts' );
+
+function socialsnap_get_allowed_protocols() {
+
+	$allowed_protocols   = wp_allowed_protocols();
+	$allowed_protocols[] = 'viber';
+	$allowed_protocols[] = 'fb-messenger';
+	
+	return $allowed_protocols;
+}

@@ -549,7 +549,7 @@ msgstr ""
 msgid "Are you sure you want to import Social Pug share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process."
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1519, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
+#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1536, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
 msgid "Error. Access denied."
 msgstr ""
 
@@ -739,54 +739,58 @@ msgstr[1] ""
 msgid "Please configure at least one network to show a preview."
 msgstr ""
 
-#: includes/share/class-social-share.php:385
+#: includes/share/class-social-share.php:390
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:472
+#: includes/share/class-social-share.php:474
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:481, includes/share/class-social-share.php:482
+#: includes/share/class-social-share.php:483, includes/share/class-social-share.php:484
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:482
+#: includes/share/class-social-share.php:484
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:787
+#: includes/share/class-social-share.php:791
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:872
+#: includes/share/class-social-share.php:876
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:1154
+#: includes/share/class-social-share.php:1159
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1563
+#: includes/share/class-social-share.php:1580
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1564
+#: includes/share/class-social-share.php:1581
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1579, includes/share/class-social-share.php:1574
+#: includes/share/class-social-share.php:1604, includes/share/class-social-share.php:1599
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1580
+#: includes/share/class-social-share.php:1605
 msgid "Never expires."
 msgstr ""
 
-#: includes/share/class-social-share.php:1575
-msgid "Expires on "
+#: includes/share/class-social-share.php:1605, includes/share/class-social-share.php:1600, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
+msgid "Disconnect?"
+msgstr ""
+
+#: includes/share/class-social-share.php:1600
+msgid "Expires on"
 msgstr ""
 
 #: pro/includes/class-analytics-tracking.php:43
@@ -2878,10 +2882,6 @@ msgstr ""
 
 #: includes/admin/settings/fields/field_social_follow_networks.php:138
 msgid "Connected as %1$s."
-msgstr ""
-
-#: includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
-msgid "Disconnect?"
 msgstr ""
 
 #: includes/admin/settings/fields/field_social_follow_networks.php:190
