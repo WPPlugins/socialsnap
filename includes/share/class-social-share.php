@@ -319,7 +319,7 @@ class SocialSnap_Social_Share {
 					break;
 
 				default:
-					if ( post_type_exists( $key ) && is_singular( $key ) && ! socialsnap_is_homepage() ) {
+					if ( post_type_exists( $key ) && $key === get_post_type( get_the_ID() ) && is_singular( $key ) && ! socialsnap_is_homepage() ) {
 						return true;
 					} elseif ( is_tax( $key ) ) {
 						return true;
@@ -472,7 +472,7 @@ class SocialSnap_Social_Share {
 
 				<div class="ss-popup-heading">
 					<span><?php esc_html_e( 'Copy link', 'socialsnap' ); ?></span>
-					<a href="#" id="" class="ss-close-modal" rel="nofollow noopener">
+					<a href="#" class="ss-close-modal" rel="nofollow noopener">
 						<?php echo socialsnap()->icons->get_svg( 'close' ); // phpcs:ignore ?>
 					</a>
 				</div><!-- END .ss-popup-heading -->
@@ -682,8 +682,21 @@ class SocialSnap_Social_Share {
 	 */
 	public function filter_content_on_media_share( $content, $args = array() ) {
 
-		// Get all imgs from content.
-		preg_match_all( '/<img [^>]*>/s', $content, $images_array );
+		$prep_content = $content;
+		$skip_classes = array();
+
+		if ( defined( 'ZB_T20_URL') ) {
+			// Twenty20 Image Before-After compatibility.
+			$skip_classes[] = 'twenty20';
+		}
+
+		$skip_classes = apply_filters( 'socialsnap_on_media_skip_classes', $skip_classes );
+
+		// Skip divs with classes. Plugins compatibility.
+		$prep_content = socialsnap_strip_tags_by_class( $skip_classes, $prep_content );
+
+		// Get all imgs from prepped content.
+		preg_match_all( '/<img [^>]*>/s', $prep_content, $images_array );
 
 		if ( ! is_array( $images_array ) || empty( $images_array ) ) {
 			return $content;
@@ -698,10 +711,12 @@ class SocialSnap_Social_Share {
 			}
 
 			if ( false !== strpos( $image, 'rev-slide' ) ) {
+				// Revolution slide compatibility.
 				continue;
 			}
 
 			if ( false !== strpos( $image, 'mv-create-image' ) ) {
+				// Create by Mediavine compatibility.
 				continue;
 			}
 
@@ -713,7 +728,7 @@ class SocialSnap_Social_Share {
 			} elseif ( isset( $image_src[0] ) ) {
 				$image_src = $image_src[0];
 			} else {
-				return $content;
+				continue;
 			}
 
 			// Get classes from img.
@@ -736,7 +751,7 @@ class SocialSnap_Social_Share {
 			$icons = ob_get_clean();
 
 			if ( ! $icons ) {
-				return $content;
+				continue;
 			}
 
 			$replacement = '<div class="' . $image_class . '"><span class="' . $image_wrap_class . '">' . $image_processed . $icons . '</span></div>';

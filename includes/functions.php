@@ -497,13 +497,13 @@ function socialsnap_get_social_follow_networks() {
 function socialsnap_get_network_color( $network ) {
 
 	$colors = array(
-		'facebook'  => '#3b5998',
+		'facebook'  => '#1877f2',
 		'twitter'   => '#1da1f2',
 		'ctt'       => '#1da1f2',
 		'google'    => '#ea4335',
 		'envelope'  => '#323b43',
 		'pinterest' => '#bd081c',
-		'linkedin'  => '#0077b5',
+		'linkedin'  => '#2867b2',
 		'tumblr'    => '#36465d',
 		'copy'      => '#323b43',
 		'other'     => '#323b43',
@@ -1440,4 +1440,26 @@ function socialsnap_get_attachment_id_by_url( $url ) {
 	}
 
 	return (int) $post_id;
+}
+
+/**
+ * Remove div with classname from text.
+ * 
+ * @param  [type] $selectors [description]
+ * @param  [type] $text      [description]
+ * @return [type]            [description]
+ */
+function socialsnap_strip_tags_by_class( $selectors, $text ) {
+
+	$selectors = (array) $selectors;
+
+	if ( empty( $selectors ) ) {
+		return $text;
+	}
+
+	$selectors = implode( '|', $selectors );
+
+	$regex = '#<(\w+)\s[^>]*(class)\s*=\s*[\'"](' . $selectors . ')[\'"][^>]*>.*</\\1>#isU';
+	
+	return ( preg_replace( $regex, '', $text ) );
 }

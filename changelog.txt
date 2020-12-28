@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 1.1.14 =
+- Updated: Facebook and Linkedin branding - updated icons and colors to match the branding guides.
+- Fixed: Compatiblity with Twenty20 plugin.
+- Fixed: Empty ID attribute appearing in popup modal.
+- Fixed: Share buttons not displaying on selected custom post type.
+
 = 1.1.13 =
 - Fixed: HTML Error Duplicate ID: "ss-close-share-networks-modal".
 

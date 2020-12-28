@@ -275,7 +275,7 @@ class SocialSnap_Social_Follow {
 
 							<span class="ss-follow-network-count">
 								<span class="ss-follow-network-count-number"><?php echo esc_html( socialsnap_format_number( $count ) ); ?></span>
-								<span class="ss-follow-network-count-label"><?php echo esc_html( _n( 'Follower', 'Followers', $count, 'socialsnap' ) ); ?></span>
+								<span class="ss-follow-network-count-label"><?php echo esc_html( apply_filters( 'socialsnap_follower_count_label', _n( 'Follower', 'Followers', $count, 'socialsnap' ), $count, $network_id ) ); ?></span>
 							</span>
 
 						<?php } ?>
@@ -337,10 +337,13 @@ class SocialSnap_Social_Follow {
 					$cache = isset( $network_settings['manual_followers'] ) ? (int) $network_settings['manual_followers'] : false;
 				}
 			} elseif ( is_wp_error( $cache ) ) {
+
 				// Check if we have some previously stored value.
 				$c = get_option( 'socialsnap_follow_count_' . $network . '_' . $network_settings['profile']['username'] );
 				if ( $c ) {
 					$cache = $c;
+				} else {
+					$cache = 0;
 				}
 			}
 

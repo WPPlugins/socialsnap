@@ -120,7 +120,7 @@ class SocialSnap_Field_dropdown {
 							if ( is_array( $this->value ) && ! empty( $this->value ) ) {
 								foreach ( $this->value as $value ) {
 									if ( isset( $options[ $value ] ) ) {
-										echo '<div class="ss-dropdown-single-value">' . esc_hrml( $options[ $value ] ) . '<a href="#" class="ss-ss-remove">' . socialsnap()->icons->get_svg( 'close' ) . '</i></a><input type="hidden" name="' . esc_attr( $this->id ) . '[]" value="' . esc_attr( $value ) . '" /></div>'; // phpcs:ignore
+										echo '<div class="ss-dropdown-single-value">' . esc_html( $options[ $value ] ) . '<a href="#" class="ss-ss-remove">' . socialsnap()->icons->get_svg( 'close' ) . '</i></a><input type="hidden" name="' . esc_attr( $this->id ) . '[]" value="' . esc_attr( $value ) . '" /></div>'; // phpcs:ignore
 									}
 								}
 							}
