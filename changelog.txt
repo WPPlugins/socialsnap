@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.16 =
+- Fixed: On media buttons bug on lazy loaded images.
+- Fixed: jQuery deprecated error.
+- Fixed: Follow networks not updating username and link.
+
 = 1.1.15 =
 - Fixed: Google Analytics click tracking.
 - Fixed: Compatibility issue - data attributes stripped.

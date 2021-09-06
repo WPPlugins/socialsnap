@@ -549,7 +549,7 @@ msgstr ""
 msgid "Are you sure you want to import Social Pug share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process."
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1551, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
+#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1576, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
 msgid "Error. Access denied."
 msgstr ""
 
@@ -755,41 +755,41 @@ msgstr ""
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:806
+#: includes/share/class-social-share.php:831
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:891
+#: includes/share/class-social-share.php:916
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:1174
+#: includes/share/class-social-share.php:1199
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1595
+#: includes/share/class-social-share.php:1620
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1596
+#: includes/share/class-social-share.php:1621
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1619, includes/share/class-social-share.php:1614
+#: includes/share/class-social-share.php:1644, includes/share/class-social-share.php:1639
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1620
+#: includes/share/class-social-share.php:1645
 msgid "Never expires."
 msgstr ""
 
-#: includes/share/class-social-share.php:1620, includes/share/class-social-share.php:1615, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
+#: includes/share/class-social-share.php:1645, includes/share/class-social-share.php:1640, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
 msgid "Disconnect?"
 msgstr ""
 
-#: includes/share/class-social-share.php:1615
+#: includes/share/class-social-share.php:1640
 msgid "Expires on"
 msgstr ""
 
@@ -833,31 +833,31 @@ msgstr ""
 msgid "This tag indicates the campaign that the URL is a part of."
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:196
+#: pro/includes/class-bitly-shortening.php:215
 msgid "Missing URLs to cache"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:200
+#: pro/includes/class-bitly-shortening.php:219
 msgid "Missing Bitly Access Token."
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:269
+#: pro/includes/class-bitly-shortening.php:288
 msgid "Failed to decode JSON"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:339
+#: pro/includes/class-bitly-shortening.php:358
 msgid "Bitly URL Shortener"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:345, includes/admin/settings/fields/field_social_follow_networks.php:179, pro/includes/admin/settings/fields/field_bitly_authorize.php:62
+#: pro/includes/class-bitly-shortening.php:364, includes/admin/settings/fields/field_social_follow_networks.php:179, pro/includes/admin/settings/fields/field_bitly_authorize.php:62
 msgid "Authorize"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:378
+#: pro/includes/class-bitly-shortening.php:397
 msgid "Note: "
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:379
+#: pro/includes/class-bitly-shortening.php:398
 msgid "Bitly authorization and URL shortening will not work on localhost."
 msgstr ""
 

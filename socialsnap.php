@@ -5,7 +5,7 @@
  * Description: Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap
  * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.1.15
+ * Version:     1.1.16
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var sting
 		 */
-		public $version = '1.1.15';
+		public $version = '1.1.16';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
@@ -205,7 +205,8 @@ if ( class_exists( 'SocialSnap' ) ) {
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-db-stats.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/icon-functions.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/class-social-share.php';
-			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/functions-social-share.php';
+			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/functions.php';
+			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/share/actions.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/follow/class-follow.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/follow/class-follow-widget.php';
 			require_once SOCIALSNAP_PLUGIN_DIR . 'includes/class-click-to-tweet.php';

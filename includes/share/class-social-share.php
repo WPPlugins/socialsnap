@@ -239,9 +239,9 @@ class SocialSnap_Social_Share {
 					if ( ! is_admin() ) {
 
 						if ( is_singular() || socialsnap_settings( 'ss_ss_inline_content_full_content' ) ) {
-							add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 1000 );
+							add_filter( 'the_content', array( $this, 'filter_content_inline_content_share' ), 100 );
 						} else {
-							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 1000 );
+							add_filter( 'the_excerpt', array( $this, 'filter_content_inline_content_share' ), 100 );
 						}
 
 						add_action( 'woocommerce_share', array( $this, 'inline_content_woocommerce_product' ) );
@@ -727,7 +727,18 @@ class SocialSnap_Social_Share {
 				$image_src = $image_src[1];
 			} elseif ( isset( $image_src[0] ) ) {
 				$image_src = $image_src[0];
-			} else {
+			}
+
+			preg_match( '@data-src="([^"]+)"@', $image, $image_data_src );
+
+			// Check for image src.
+			if ( isset( $image_data_src[1] ) ) {
+				$image_src = $image_data_src[1];
+			} elseif ( isset( $image_data_src[0] ) ) {
+				$image_src = $image_data_src[0];
+			}
+
+			if ( ! isset( $image_src ) || empty( $image_src ) ) {
 				continue;
 			}
 
@@ -788,20 +799,34 @@ class SocialSnap_Social_Share {
 
 			<?php
 			if ( 'pin_it' === $args['type'] || is_admin() ) {
+				
+				$title = '';
+				
+				if ( $image_src ) {
+					$attachment_id = (int) socialsnap_get_attachment_id_by_url( $image_src );
+					$attachment = get_post( $attachment_id );
+					
+					if ( $attachment && isset( $attachment->post_content ) ) {
+						$title = $attachment->post_content;
+					}
+				}
+				
+				$title = apply_filters( 'socialsnap_on_media_pin_it_title', $title, $image_src );
 
 				$share_url = is_admin() ? '#' : socialsnap_get_share_url(
 					'pinterest',
 					array(
 						'image'    => $image_src,
 						'location' => 'on_media',
+						'title'    => $title,
 					)
 				);
-
+				
 				if ( $share_url ) {
 					?>
 					<ul class="ss-social-icons-container ss-on-media-pinit">
 						<li>
-							<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button">
+							<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="ss-pinterest-color ss-pinit-button ss-ss-on-media-button" data-ss-ss-location="on_media" data-ss-ss-network-id="pinterest" data-ss-ss-type="share">
 								<span class="ss-on-media-content">
 									<?php echo socialsnap()->icons->get_svg( 'pinterest' ); // phpcs:ignore ?><?php echo esc_html( apply_filters( 'socialsnap_pinit_text', __( 'Save', 'socialsnap' ) ) ); ?>
 								</span>
