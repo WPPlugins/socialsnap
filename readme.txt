@@ -256,6 +256,11 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.17 =
+- Fixed: Cookies do not contain the "secure" attribute.
+- Fixed: Compatibility with "Before After Image Slider & Gallery" plugin.
+- Fixed: Attachments not saving custom Social Snap settings.
+
 = 1.1.16 =
 - Fixed: On media buttons bug on lazy loaded images.
 - Fixed: jQuery deprecated error.
@@ -272,5 +277,8 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 - Fixed: Compatiblity with Twenty20 plugin.
 - Fixed: Empty ID attribute appearing in popup modal.
 - Fixed: Share buttons not displaying on selected custom post type.
+
+= 1.1.13 =
+- Fixed: HTML Error Duplicate ID: "ss-close-share-networks-modal".
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

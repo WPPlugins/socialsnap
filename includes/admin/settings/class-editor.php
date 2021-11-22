@@ -148,21 +148,21 @@ class SocialSnap_Admin_Editor {
 				SOCIALSNAP_VERSION,
 				true
 			);
+			
+			// Localize variables to be used in plugin JavaScript files.
+			$localize = array(
+				'l10n' => array(
+					'upload_title' => esc_html__( 'Choose or upload a file', 'socialsnap' ),
+					'use_file'     => esc_html__( 'Use this file', 'socialsnap' ),
+				),
+			);
+
+			wp_localize_script(
+				'socialsnap-editor-js',
+				'socialsnap_editor',
+				$localize
+			);
 		}
-
-		// Localize variables to be used in plugin JavaScript files.
-		$localize = array(
-			'l10n' => array(
-				'upload_title' => esc_html__( 'Choose or upload a file', 'socialsnap' ),
-				'use_file'     => esc_html__( 'Use this file', 'socialsnap' ),
-			),
-		);
-
-		wp_localize_script(
-			'socialsnap-editor-js',
-			'socialsnap_editor',
-			$localize
-		);
 	}
 
 	/**

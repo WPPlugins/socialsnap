@@ -1462,7 +1462,7 @@ function socialsnap_strip_tags_by_class( $selectors, $text ) {
 
 	$selectors = implode( '|', $selectors );
 
-	$regex = '#<(\w+)\s[^>]*(class)\s*=\s*[\'"](' . $selectors . ')[\'"][^>]*>.*</\\1>#isU';
+	$regex = '#<(\w+)\s[^>]*(class)\s*=\s*[\'"]\s*(' . $selectors . ')[\s*\'"][^>]*>.*</\\1>#isU';
 	
 	return ( preg_replace( $regex, '', $text ) );
 }

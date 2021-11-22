@@ -40,12 +40,13 @@ class SocialSnap_Metabox {
 	 * @since  1.1.1
 	 */
 	public function register() {
-
+		
 		// Add metaboxes.
 		add_action( 'add_meta_boxes', array( $this, 'add_metaboxes' ), 5, 2 );
 
 		// Save metaboxes.
 		add_action( 'save_post', array( $this, 'save_metaboxes' ) );
+		add_action( 'edit_attachment', array( $this, 'save_metaboxes' ) );
 	}
 
 	/**
@@ -65,6 +66,8 @@ class SocialSnap_Metabox {
 					null,
 					SOCIALSNAP_VERSION
 				);
+				
+				wp_enqueue_media();
 
 				wp_enqueue_script(
 					'socialsnap-editor-js',
@@ -72,6 +75,20 @@ class SocialSnap_Metabox {
 					array( 'jquery' ),
 					SOCIALSNAP_VERSION,
 					true
+				);
+				
+				// Localize variables to be used in plugin JavaScript files.
+				$localize = array(
+					'l10n' => array(
+						'upload_title' => esc_html__( 'Choose or upload a file', 'socialsnap' ),
+						'use_file'     => esc_html__( 'Use this file', 'socialsnap' ),
+					),
+				);
+
+				wp_localize_script(
+					'socialsnap-editor-js',
+					'socialsnap_editor',
+					$localize
 				);
 			}
 		}
@@ -83,7 +100,7 @@ class SocialSnap_Metabox {
 	 * @since 1.0.0
 	 */
 	public function add_metaboxes( $post_type, $post ) {
-
+		
 		if ( ! function_exists( 'add_meta_box' ) ) {
 			return;
 		}

@@ -688,6 +688,7 @@ class SocialSnap_Social_Share {
 		if ( defined( 'ZB_T20_URL') ) {
 			// Twenty20 Image Before-After compatibility.
 			$skip_classes[] = 'twenty20';
+			$skip_classes[] = 'bafg-twentytwenty-container';
 		}
 
 		$skip_classes = apply_filters( 'socialsnap_on_media_skip_classes', $skip_classes );
@@ -792,6 +793,18 @@ class SocialSnap_Social_Share {
 		$class = array_merge( $class, (array) $args['class'] );
 		$class = apply_filters( 'socialsnap_display_position_classes', $class, 'on_media' );
 		$class = implode( ' ', $class );
+		
+		$title = '';
+		$attachment_id = '';
+
+		if ( $image_src ) {
+			$attachment_id = (int) socialsnap_get_attachment_id_by_url( $image_src );
+			$attachment = get_post( $attachment_id );
+			
+			if ( $attachment && isset( $attachment->post_content ) ) {
+				$title = $attachment->post_content;
+			}
+		}
 
 		ob_start();
 		?>
@@ -799,17 +812,6 @@ class SocialSnap_Social_Share {
 
 			<?php
 			if ( 'pin_it' === $args['type'] || is_admin() ) {
-				
-				$title = '';
-				
-				if ( $image_src ) {
-					$attachment_id = (int) socialsnap_get_attachment_id_by_url( $image_src );
-					$attachment = get_post( $attachment_id );
-					
-					if ( $attachment && isset( $attachment->post_content ) ) {
-						$title = $attachment->post_content;
-					}
-				}
 				
 				$title = apply_filters( 'socialsnap_on_media_pin_it_title', $title, $image_src );
 
@@ -838,6 +840,7 @@ class SocialSnap_Social_Share {
 			}
 
 			$args['image'] = $image_src;
+			$args['post_id'] = $attachment_id;
 
 			if ( 'share_buttons' === $args['type'] || is_admin() ) {
 				$this->render_social_icons( 'on_media', $args );
