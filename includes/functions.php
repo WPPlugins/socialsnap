@@ -88,7 +88,7 @@ function socialsnap_enqueue_assets() {
 	wp_enqueue_script( 'socialsnap-js' );
 
 }
-add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );
+// add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );
 
 /**
  * Build Share URL.
@@ -1447,7 +1447,7 @@ function socialsnap_get_attachment_id_by_url( $url ) {
 
 /**
  * Remove div with classname from text.
- * 
+ *
  * @param  [type] $selectors [description]
  * @param  [type] $text      [description]
  * @return [type]            [description]
@@ -1463,6 +1463,6 @@ function socialsnap_strip_tags_by_class( $selectors, $text ) {
 	$selectors = implode( '|', $selectors );
 
 	$regex = '#<(\w+)\s[^>]*(class)\s*=\s*[\'"]\s*(' . $selectors . ')[\s*\'"][^>]*>.*</\\1>#isU';
-	
+
 	return ( preg_replace( $regex, '', $text ) );
 }

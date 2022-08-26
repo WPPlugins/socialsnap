@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.1.18 =
+- Added: Share Text option for Share Button Block.
+- Added: Filter for All Networks popup.
+- Fixed: Assets loading on pages not using Social Snap.
+
 = 1.1.17 =
 - Fixed: Cookies do not contain the "secure" attribute.
 - Fixed: Compatibility with "Before After Image Slider & Gallery" plugin.

@@ -153,6 +153,9 @@ class SocialSnap_Click_To_Tweet {
 			$ctt['related']
 		);
 
+		// Enqueue assets.
+		socialsnap_enqueue_assets();
+
 		ob_start();
 		?>
 		<div class="ss-ctt-wrapper ss-ctt-style-<?php echo esc_attr( $ctt['style'] . $ctt['hide_on_mobile'] ); ?>" data-ss-post-id="<?php the_ID(); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'socialsnap-ctt-add-to-db' ) ); ?>">

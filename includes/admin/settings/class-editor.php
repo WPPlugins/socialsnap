@@ -19,7 +19,6 @@ class SocialSnap_Admin_Editor {
 	 */
 	public $fields;
 
-
 	/**
 	 * Primary class constructor.
 	 *

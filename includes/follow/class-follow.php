@@ -219,6 +219,9 @@ class SocialSnap_Social_Follow {
 		$class = apply_filters( 'socialsnap_follow_networks_shortcode_class', $class );
 		$class = implode( ' ', $class );
 
+		// Enqueue assets.
+		socialsnap_enqueue_assets();
+
 		ob_start();
 
 		?>

@@ -375,7 +375,7 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
-		$all_networks = socialsnap_get_social_share_networks();
+		$all_networks = apply_filters( 'socialsnap_all_networks_popup_networks', socialsnap_get_social_share_networks() );
 		$post_id      = socialsnap_get_current_post_id();
 		$post_title   = socialsnap_get_current_page_title();
 		$current_link = socialsnap_get_current_url();
@@ -495,7 +495,7 @@ class SocialSnap_Social_Share {
 		$output = ob_get_clean();
 
 		echo $output;
-		
+
 		// echo wp_kses( apply_filters( 'socialsnap_copy_popup', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
 
@@ -534,25 +534,32 @@ class SocialSnap_Social_Share {
 
 		ob_start();
 		?>
-		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>"<?php echo $attributes; // phpcs:ignore ?>>
+		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>" style="display: none;"<?php echo $attributes; // phpcs:ignore ?>>
 
-			<?php
-			$params = array(
-				'post_id' => $this->post_id,
-			);
+			<div class="ss-floating-bar__inner">
+				<?php
+				$params = array(
+					'post_id' => $this->post_id,
+				);
 
-			$this->render_share_count( 'sidebar', $params );
-			$this->render_social_icons( 'sidebar', $params );
-			$this->render_view_count( 'sidebar', $params );
-			?>
+				$this->render_share_count( 'sidebar', $params );
+				$this->render_social_icons( 'sidebar', $params );
+				$this->render_view_count( 'sidebar', $params );
+				?>
 
-			<span class="ss-hide-floating-bar">
-				<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 370.814 370.814"><path d="M292.92 24.848L268.781 0 77.895 185.401l190.886 185.413 24.139-24.853-165.282-160.56"/></svg>
-			</span>
+				<span class="ss-hide-floating-bar">					
+					<svg width="5" height="8" viewBox="0 0 5 8" fill="none">
+						<path d="M4.25 0.75L0.75 4L4.25 7.25" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</span>
+			</div>
 
 		</div><!-- END #ss-floating-bar -->
 		<?php
 		$output = ob_get_clean();
+
+		$this->add_inline_styles( 'sidebar' );
+
 		echo wp_kses( apply_filters( 'socialsnap_social_share_sidebar', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
 
@@ -685,7 +692,7 @@ class SocialSnap_Social_Share {
 		$prep_content = $content;
 		$skip_classes = array();
 
-		if ( defined( 'ZB_T20_URL') ) {
+		if ( defined( 'ZB_T20_URL' ) ) {
 			// Twenty20 Image Before-After compatibility.
 			$skip_classes[] = 'twenty20';
 			$skip_classes[] = 'bafg-twentytwenty-container';
@@ -793,14 +800,14 @@ class SocialSnap_Social_Share {
 		$class = array_merge( $class, (array) $args['class'] );
 		$class = apply_filters( 'socialsnap_display_position_classes', $class, 'on_media' );
 		$class = implode( ' ', $class );
-		
-		$title = '';
+
+		$title         = '';
 		$attachment_id = '';
 
 		if ( $image_src ) {
 			$attachment_id = (int) socialsnap_get_attachment_id_by_url( $image_src );
-			$attachment = get_post( $attachment_id );
-			
+			$attachment    = get_post( $attachment_id );
+
 			if ( $attachment && isset( $attachment->post_content ) ) {
 				$title = $attachment->post_content;
 			}
@@ -812,7 +819,7 @@ class SocialSnap_Social_Share {
 
 			<?php
 			if ( 'pin_it' === $args['type'] || is_admin() ) {
-				
+
 				$title = apply_filters( 'socialsnap_on_media_pin_it_title', $title, $image_src );
 
 				$share_url = is_admin() ? '#' : socialsnap_get_share_url(
@@ -823,8 +830,11 @@ class SocialSnap_Social_Share {
 						'title'    => $title,
 					)
 				);
-				
+
 				if ( $share_url ) {
+
+					// Enqueue assets.
+					socialsnap_enqueue_assets();
 					?>
 					<ul class="ss-social-icons-container ss-on-media-pinit">
 						<li>
@@ -839,7 +849,7 @@ class SocialSnap_Social_Share {
 				}
 			}
 
-			$args['image'] = $image_src;
+			$args['image']   = $image_src;
 			$args['post_id'] = $attachment_id;
 
 			if ( 'share_buttons' === $args['type'] || is_admin() ) {
@@ -1007,6 +1017,9 @@ class SocialSnap_Social_Share {
 			return;
 		}
 
+		// Enqueue assets.
+		socialsnap_enqueue_assets();
+
 		// Mobile only social networks.
 		$mobile_only_networks = socialsnap_get_mobile_only_social_share_networks();
 		$container_class      = is_admin() ? ' ' . $location : '';
@@ -1055,8 +1068,8 @@ class SocialSnap_Social_Share {
 					$hide_class[] = 'ss-hide-on-mobile';
 				}
 
-				$hide_class      = implode( ' ', $hide_class );
-				$share_url       = is_admin() ? '#' : socialsnap_get_share_url(
+				$hide_class = implode( ' ', $hide_class );
+				$share_url  = is_admin() ? '#' : socialsnap_get_share_url(
 					$network,
 					array(
 						'image'     => $data['image'],
@@ -1066,7 +1079,7 @@ class SocialSnap_Social_Share {
 						'location'  => $location,
 					)
 				);
-				
+
 				$additional_data = $this->get_button_data( $share_url, $permalink, $network, $data['post_id'], $location );
 
 				// Share URL not valid, go to next network.
@@ -1237,12 +1250,14 @@ class SocialSnap_Social_Share {
 
 		$location_class = str_replace( '_', '-', $location );
 
-		$class[] = 'ss-' . $settings['position'] . '-' . $location_class;
+		if ( 'sidebar' !== $location ) {
+			$class[] = 'ss-' . $settings['position'] . '-' . $location_class;
+		}
 
 		if ( 'sidebar' === $location_class ) {
-			if ( in_array( $settings['position'], array( 'left-top', 'left-bottom' ) ) ) {
+			if ( strpos( $settings['position'], 'left' ) !== false ) {
 				$class[] = 'ss-left-sidebar';
-			} elseif ( in_array( $settings['position'], array( 'right-top', 'right-bottom' ) ) ) {
+			} elseif ( strpos( $settings['position'], 'right' ) !== false ) {
 				$class[] = 'ss-right-sidebar';
 			}
 		}
@@ -1297,7 +1312,7 @@ class SocialSnap_Social_Share {
 			'data-ss-ss-location'   => $location,
 			'data-ss-ss-permalink'  => $permalink,
 		);
-		
+
 		if ( 'heart' === $network ) {
 			$data['data-ss-ss-type'] = 'like';
 		} else {
@@ -1309,9 +1324,9 @@ class SocialSnap_Social_Share {
 		if ( in_array( $network, $with_api ) ) {
 			$data['data-has-api'] = 'true';
 		}
-		
+
 		$data = apply_filters( 'socialsnap_ss_button_data', $data, $url, $permalink, $network, $post_id, $location );
-		
+
 		$return = '';
 
 		if ( ! empty( $data ) ) {
@@ -1629,7 +1644,7 @@ class SocialSnap_Social_Share {
 					),
 				),
 			);
-			
+
 			$disconnect_url = add_query_arg(
 				array(
 					'ss_network_authorized' => 'facebook_shares',
@@ -1695,6 +1710,49 @@ class SocialSnap_Social_Share {
 	 */
 	public function add_displayed_networks( $networks = array() ) {
 		$this->networks_displayed = array_unique( array_merge( $this->networks_displayed, (array) $networks ) );
+	}
+
+	public function add_inline_styles( $position ) {
+
+		$style = array();
+		$css   = array();
+
+		if ( 'sidebar' === $position ) {
+
+			$sidebar_position     = socialsnap_settings( 'ss_ss_sidebar_position' );
+			$sidebar_with_spacing = socialsnap_settings( 'ss_ss_sidebar_button_spacing' );
+			$sidebar_btn_shape    = socialsnap_settings( 'ss_ss_sidebar_button_shape' );
+
+			// Spacing.
+			if ( 'circle' === $sidebar_btn_shape ) {
+				$spacing = 18;
+			} elseif ( $sidebar_with_spacing ) {
+				$spacing = 6;
+			} else {
+				$spacing = 0;
+			}
+
+			// Horizontal alignment.
+			$style[':root'][] = "--ss-fsidebar-spacing: ${spacing}px";
+
+			if ( strpos( $sidebar_position, 'left' ) !== false ) {
+				$style['#ss-floating-bar'][] = 'left: 0;';
+			} elseif ( strpos( $sidebar_position, 'right' ) !== false ) {
+				$style['#ss-floating-bar'][] = 'right: 0;';
+			}
+		}
+
+		$style = apply_filters( 'socialsnap_inline_styles', $style, $position );
+
+		if ( is_array( $style ) && ! empty( $style ) ) {
+			foreach ( $style as $selector => $styling ) {
+				$css[] = $selector . '{' . implode( '; ', $styling ) . '}';
+			}
+		}
+
+		$css = implode( ' ', $css );
+
+		wp_add_inline_style( 'socialsnap-styles', $css );
 	}
 }
 
