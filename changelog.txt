@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.1.19 =
+- Fixed: Showing HTML in footer.
+
 = 1.1.18 =
 - Added: Share Text option for Share Button Block.
 - Added: Filter for All Networks popup.
