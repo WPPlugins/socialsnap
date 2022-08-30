@@ -49,11 +49,11 @@ $config = array(
 						'desc'    => esc_html__( 'Choose a method to retrieve Facebook share counts.', 'socialsnap' ),
 						'type'    => 'dropdown',
 						'options' => array(
-							'authorize'   => __( 'Social Snap App', 'socialsnap' ),
+							// 'authorize'   => __( 'Social Snap App', 'socialsnap' ),
 							'token'       => __( 'Facebook Graph API', 'socialsnap' ),
 							'sharedcount' => __( 'SharedCount.com', 'socialsnap' ),
 						),
-						'default' => 'authorize',
+						'default' => 'token',
 					),
 					'ss_ss_facebook_authorize_app'      => array(
 						'id'         => 'ss_ss_facebook_authorize_app',

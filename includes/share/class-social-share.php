@@ -379,7 +379,7 @@ class SocialSnap_Social_Share {
 		$post_id      = socialsnap_get_current_post_id();
 		$post_title   = socialsnap_get_current_page_title();
 		$current_link = socialsnap_get_current_url();
-		
+
 		socialsnap_enqueue_assets();
 
 		ob_start();
@@ -451,6 +451,10 @@ class SocialSnap_Social_Share {
 	 * @since 1.1.6
 	 */
 	public function render_copy_popup() {
+
+		if ( ! in_array( 'copy', $this->networks_displayed, true ) ) {
+			return;
+		}
 
 		$post_id = socialsnap_get_current_post_id();
 

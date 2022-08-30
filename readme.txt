@@ -256,6 +256,10 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.1.20 =
+- Fixed: Showing HTML in footer.
+- Fixed: Widgets styling not working.
+
 = 1.1.19 =
 - Fixed: Showing HTML in footer.
 

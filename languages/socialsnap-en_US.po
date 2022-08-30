@@ -27,7 +27,7 @@ msgctxt "Widget"
 msgid "Social Snap: Click to Tweet"
 msgstr ""
 
-#: includes/class-click-to-tweet-widget.php:119, includes/follow/class-follow-widget.php:146, pro/includes/share/class-top-posts-widget.php:225
+#: includes/class-click-to-tweet-widget.php:119, includes/follow/class-follow-widget.php:146, pro/includes/share/class-top-posts-widget.php:227
 msgctxt "Widget"
 msgid "Title:"
 msgstr ""
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Are you sure you want to import Social Pug share counts? Share counts will be imported only if they are greater than counts stored by Social Snap. Please make a full backup of your website before you start the import process."
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1598, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
+#: includes/compatibility/class-dpsp-compatibility.php:95, includes/compatibility/class-dpsp-compatibility.php:762, includes/compatibility/class-fsb-compatibility.php:77, includes/compatibility/class-mashshare-compatibility.php:96, includes/compatibility/class-mashshare-compatibility.php:297, includes/compatibility/class-sw-compatibility.php:98, includes/compatibility/class-sw-compatibility.php:508, includes/share/class-social-share.php:1602, includes/admin/settings/class-settings.php:212, includes/admin/settings/class-settings.php:275, includes/admin/settings/class-settings.php:307
 msgid "Error. Access denied."
 msgstr ""
 
@@ -743,53 +743,53 @@ msgstr ""
 msgid "Share via"
 msgstr ""
 
-#: includes/share/class-social-share.php:478
+#: includes/share/class-social-share.php:482
 msgid "Copy link"
 msgstr ""
 
-#: includes/share/class-social-share.php:487, includes/share/class-social-share.php:488
+#: includes/share/class-social-share.php:491, includes/share/class-social-share.php:492
 msgid "Copy"
 msgstr ""
 
-#: includes/share/class-social-share.php:488
+#: includes/share/class-social-share.php:492
 msgid "Copied"
 msgstr ""
 
-#: includes/share/class-social-share.php:847
+#: includes/share/class-social-share.php:851
 msgid "Save"
 msgstr ""
 
-#: includes/share/class-social-share.php:933
+#: includes/share/class-social-share.php:937
 msgid "Share"
 msgid_plural "Shares"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/share/class-social-share.php:1219
+#: includes/share/class-social-share.php:1223
 msgid "More Networks"
 msgstr ""
 
-#: includes/share/class-social-share.php:1642
+#: includes/share/class-social-share.php:1646
 msgid "Authorization expired. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1643
+#: includes/share/class-social-share.php:1647
 msgid "Please authorize again."
 msgstr ""
 
-#: includes/share/class-social-share.php:1666, includes/share/class-social-share.php:1661
+#: includes/share/class-social-share.php:1670, includes/share/class-social-share.php:1665
 msgid "Authorized. "
 msgstr ""
 
-#: includes/share/class-social-share.php:1667
+#: includes/share/class-social-share.php:1671
 msgid "Never expires."
 msgstr ""
 
-#: includes/share/class-social-share.php:1667, includes/share/class-social-share.php:1662, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
+#: includes/share/class-social-share.php:1671, includes/share/class-social-share.php:1666, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
 msgid "Disconnect?"
 msgstr ""
 
-#: includes/share/class-social-share.php:1662
+#: includes/share/class-social-share.php:1666
 msgid "Expires on"
 msgstr ""
 
@@ -2710,122 +2710,122 @@ msgctxt "Widget"
 msgid "Social Snap: Popular Posts"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:235
+#: pro/includes/share/class-top-posts-widget.php:237
 msgctxt "Widget"
 msgid "Number of posts to show:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:243
+#: pro/includes/share/class-top-posts-widget.php:245
 msgctxt "Widget"
 msgid "Select which post type to display:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:251
+#: pro/includes/share/class-top-posts-widget.php:253
 msgctxt "Widget"
 msgid "Posts"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:252
+#: pro/includes/share/class-top-posts-widget.php:254
 msgctxt "Widget"
 msgid "Pages"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:266
+#: pro/includes/share/class-top-posts-widget.php:268
 msgctxt "Widget"
 msgid "Select how to base post rankings:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:270
+#: pro/includes/share/class-top-posts-widget.php:272
 msgctxt "Widget"
 msgid "Posts with most shares"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:271
+#: pro/includes/share/class-top-posts-widget.php:273
 msgctxt "Widget"
 msgid "Posts with most views"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:272
+#: pro/includes/share/class-top-posts-widget.php:274
 msgctxt "Widget"
 msgid "Posts with most likes"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:278
+#: pro/includes/share/class-top-posts-widget.php:280
 msgctxt "Widget"
 msgid "Display posts published:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:282
+#: pro/includes/share/class-top-posts-widget.php:284
 msgctxt "Widget"
 msgid "Past Day"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:283
+#: pro/includes/share/class-top-posts-widget.php:285
 msgctxt "Widget"
 msgid "Past Week"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:284
+#: pro/includes/share/class-top-posts-widget.php:286
 msgctxt "Widget"
 msgid "Past Month"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:285
+#: pro/includes/share/class-top-posts-widget.php:287
 msgctxt "Widget"
 msgid "Past Year"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:286
+#: pro/includes/share/class-top-posts-widget.php:288
 msgctxt "Widget"
 msgid "Anytime"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:292
+#: pro/includes/share/class-top-posts-widget.php:294
 msgctxt "Widget"
 msgid "Thumbnail shape:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:296
+#: pro/includes/share/class-top-posts-widget.php:298
 msgctxt "Widget"
 msgid "Square thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:297
+#: pro/includes/share/class-top-posts-widget.php:299
 msgctxt "Widget"
 msgid "Circle thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:303
+#: pro/includes/share/class-top-posts-widget.php:305
 msgctxt "Widget"
 msgid "Thumbnail size:"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:307
+#: pro/includes/share/class-top-posts-widget.php:309
 msgctxt "Widget"
 msgid "Default Thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:308
+#: pro/includes/share/class-top-posts-widget.php:310
 msgctxt "Widget"
 msgid "Medium thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:309
+#: pro/includes/share/class-top-posts-widget.php:311
 msgctxt "Widget"
 msgid "Large thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:316
+#: pro/includes/share/class-top-posts-widget.php:318
 msgctxt "Widget"
 msgid "Display thumbnails"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:320
+#: pro/includes/share/class-top-posts-widget.php:322
 msgctxt "Widget"
 msgid "Display ranking numbers"
 msgstr ""
 
-#: pro/includes/share/class-top-posts-widget.php:324
+#: pro/includes/share/class-top-posts-widget.php:326
 msgctxt "Widget"
 msgid "Display total share/view count"
 msgstr ""
