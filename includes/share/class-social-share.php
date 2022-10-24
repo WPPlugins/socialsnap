@@ -542,7 +542,7 @@ class SocialSnap_Social_Share {
 
 		ob_start();
 		?>
-		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>" style="display: none;"<?php echo $attributes; // phpcs:ignore ?>>
+		<div id="ss-floating-bar" class="<?php echo esc_attr( $class ); ?>" <?php echo $attributes; // phpcs:ignore ?>>
 
 			<div class="ss-floating-bar__inner">
 				<?php

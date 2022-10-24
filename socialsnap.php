@@ -5,7 +5,7 @@
  * Description: Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap
  * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.1.20
+ * Version:     1.2
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var string
 		 */
-		public $version = '1.1.20';
+		public $version = '1.2';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.

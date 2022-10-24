@@ -256,32 +256,15 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.2 =
+- Fixed: CLS issue with on media buttons.
+- Fixed: Floating bar not displaying when enabled.
+
 = 1.1.20 =
 - Fixed: Showing HTML in footer.
 - Fixed: Widgets styling not working.
 
 = 1.1.19 =
 - Fixed: Showing HTML in footer.
-
-= 1.1.18 =
-- Added: Share Text option for Share Button Block.
-- Added: Filter for All Networks popup.
-- Fixed: Assets loading on pages not using Social Snap.
-
-= 1.1.17 =
-- Fixed: Cookies do not contain the "secure" attribute.
-- Fixed: Compatibility with "Before After Image Slider & Gallery" plugin.
-- Fixed: Attachments not saving custom Social Snap settings.
-
-= 1.1.16 =
-- Fixed: On media buttons bug on lazy loaded images.
-- Fixed: jQuery deprecated error.
-- Fixed: Follow networks not updating username and link.
-
-= 1.1.15 =
-- Fixed: Google Analytics click tracking.
-- Fixed: Compatibility issue - data attributes stripped.
-- Improved: Click to Tweet shortcode allows HTML tags.
-- Improved: Copy button auto-selecting the link.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).

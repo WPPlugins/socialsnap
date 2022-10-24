@@ -53,7 +53,7 @@ $config = array(
 							'token'       => __( 'Facebook Graph API', 'socialsnap' ),
 							'sharedcount' => __( 'SharedCount.com', 'socialsnap' ),
 						),
-						'default' => 'token',
+						'default' => 'authorize',
 					),
 					'ss_ss_facebook_authorize_app'      => array(
 						'id'         => 'ss_ss_facebook_authorize_app',
