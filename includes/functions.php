@@ -57,35 +57,38 @@ function socialsnap_enqueue_assets() {
 		SOCIALSNAP_PLUGIN_URL . 'assets/css/socialsnap.css',
 		null,
 		SOCIALSNAP_VERSION
-	);
+	);	
+	
+	if ( ! is_admin() ) {
+		
+		// Enqueue frontend scripts
+		wp_register_script(
+			'socialsnap-js',
+			SOCIALSNAP_PLUGIN_URL . 'assets/js/socialsnap.js',
+			array( 'jquery' ),
+			SOCIALSNAP_VERSION,
+			true
+		);
 
-	// Enqueue frontend scripts
-	wp_register_script(
-		'socialsnap-js',
-		SOCIALSNAP_PLUGIN_URL . 'assets/js/socialsnap.js',
-		array( 'jquery' ),
-		SOCIALSNAP_VERSION,
-		true
-	);
+		wp_enqueue_script( 'socialsnap-js' );
 
-	// Localize variables to be used in plugin JavaScript files.
-	$strings = array(
-		'ajaxurl'         => admin_url( 'admin-ajax.php' ),
-		'on_media_width'  => socialsnap_settings( 'ss_ss_on_media_minwidth' ),
-		'on_media_height' => socialsnap_settings( 'ss_ss_on_media_minheight' ),
-		'nonce'           => wp_create_nonce( 'socialsnap-nonce' ),
-		'post_id'         => socialsnap_get_current_post_id(),
-	);
+		// Localize variables to be used in plugin JavaScript files.
+		$strings = array(
+			'ajaxurl'         => admin_url( 'admin-ajax.php' ),
+			'on_media_width'  => socialsnap_settings( 'ss_ss_on_media_minwidth' ),
+			'on_media_height' => socialsnap_settings( 'ss_ss_on_media_minheight' ),
+			'nonce'           => wp_create_nonce( 'socialsnap-nonce' ),
+			'post_id'         => socialsnap_get_current_post_id(),
+		);
 
-	$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
+		$strings = apply_filters( 'socialsnap_js_localized_strings', $strings );
 
-	wp_localize_script(
-		'socialsnap-js',
-		'socialsnap_script',
-		$strings
-	);
-
-	wp_enqueue_script( 'socialsnap-js' );
+		wp_localize_script(
+			'socialsnap-js',
+			'socialsnap_script',
+			$strings
+		);
+	}
 
 }
 // add_action( 'wp_enqueue_scripts', 'socialsnap_enqueue_assets' );

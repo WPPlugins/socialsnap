@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 1.3 =
+- Fixed: Custom query args not included in share link.
+- Fixed: On media buttons add white space below image.
+- Fixed: Twitter share popup height.
+
 = 1.2 =
 - Fixed: CLS issue with on media buttons.
 - Fixed: Floating bar not displaying when enabled.

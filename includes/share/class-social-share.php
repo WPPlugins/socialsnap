@@ -380,7 +380,9 @@ class SocialSnap_Social_Share {
 		$post_title   = socialsnap_get_current_page_title();
 		$current_link = socialsnap_get_current_url();
 
-		socialsnap_enqueue_assets();
+		if ( ! is_admin() ) {
+			socialsnap_enqueue_assets();
+		}
 
 		ob_start();
 		?>
@@ -548,6 +550,7 @@ class SocialSnap_Social_Share {
 				<?php
 				$params = array(
 					'post_id' => $this->post_id,
+					'permalink' => socialsnap_get_current_url(),
 				);
 
 				$this->render_share_count( 'sidebar', $params );
@@ -611,6 +614,7 @@ class SocialSnap_Social_Share {
 					'inline_content',
 					array(
 						'post_id' => get_the_ID(),
+						'permalink' => socialsnap_get_current_url(),
 						'options' => $options,
 					)
 				);
@@ -620,6 +624,7 @@ class SocialSnap_Social_Share {
 					'inline_content',
 					array(
 						'post_id' => get_the_ID(),
+						'permalink' => socialsnap_get_current_url(),
 						'options' => $options,
 					)
 				);
@@ -1759,8 +1764,12 @@ class SocialSnap_Social_Share {
 		}
 
 		$css = implode( ' ', $css );
+		
+		if ( ! is_admin() ) {
+			echo "<style>$css</style>";
+		}
 
-		wp_add_inline_style( 'socialsnap-styles', $css );
+		// wp_add_inline_style( 'socialsnap-styles', $css );
 	}
 }
 
