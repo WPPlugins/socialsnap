@@ -1,4 +1,4 @@
-# Copyright (C) 2022 Social Snap
+# Copyright (C) 2023 Social Snap
 # This file is distributed under the same license as the Social Snap package.
 msgid ""
 msgstr ""
@@ -141,47 +141,43 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/functions.php:1051, pro/socialsnap-pro.php:287
+#: includes/functions.php:1051, pro/socialsnap-pro.php:261
 msgid "Upgrade"
 msgstr ""
 
-#: pro/socialsnap-pro.php:203
-msgid "Remove “Powered by Social Snap” link"
-msgstr ""
-
-#: pro/socialsnap-pro.php:211, includes/admin/settings/config-settings.php:148
+#: pro/socialsnap-pro.php:199, includes/admin/settings/config-settings.php:148
 msgid "Sidebar Position"
 msgstr ""
 
-#: pro/socialsnap-pro.php:214, includes/admin/settings/config-settings.php:770
+#: pro/socialsnap-pro.php:202, includes/admin/settings/config-settings.php:770
 msgid "Top Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:215
+#: pro/socialsnap-pro.php:203
 msgid "Center Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:216, includes/admin/settings/config-settings.php:773
+#: pro/socialsnap-pro.php:204, includes/admin/settings/config-settings.php:773
 msgid "Bottom Left"
 msgstr ""
 
-#: pro/socialsnap-pro.php:217, includes/admin/settings/config-settings.php:771
+#: pro/socialsnap-pro.php:205, includes/admin/settings/config-settings.php:771
 msgid "Top Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:218
+#: pro/socialsnap-pro.php:206
 msgid "Center Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:219, includes/admin/settings/config-settings.php:774
+#: pro/socialsnap-pro.php:207, includes/admin/settings/config-settings.php:774
 msgid "Bottom Right"
 msgstr ""
 
-#: pro/socialsnap-pro.php:265
+#: pro/socialsnap-pro.php:239
 msgid "Browse plugin documentation, reference materials and tutorials."
 msgstr ""
 
-#: pro/socialsnap-pro.php:287, includes/admin/class-addons.php:168, pro/includes/admin/class-addons.php:131, pro/includes/admin/class-addons.php:189, pro/includes/admin/class-addons.php:248
+#: pro/socialsnap-pro.php:261, includes/admin/class-addons.php:168, pro/includes/admin/class-addons.php:131, pro/includes/admin/class-addons.php:189, pro/includes/admin/class-addons.php:248
 msgid "Activate"
 msgstr ""
 
@@ -461,7 +457,7 @@ msgstr ""
 msgid "See Premium Features"
 msgstr ""
 
-#: includes/admin/class-welcome.php:229, includes/admin/settings/config-settings.php:1340
+#: includes/admin/class-welcome.php:229, includes/admin/settings/config-settings.php:1347
 msgid "Go Premium"
 msgstr ""
 
@@ -485,11 +481,11 @@ msgstr ""
 msgid "Top Posts Widget"
 msgstr ""
 
-#: includes/admin/class-welcome.php:244, includes/admin/settings/config-settings.php:1291
+#: includes/admin/class-welcome.php:244, includes/admin/settings/config-settings.php:1298
 msgid "Social Login"
 msgstr ""
 
-#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1307
+#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1314
 msgid "Boost Old Posts"
 msgstr ""
 
@@ -533,7 +529,7 @@ msgstr ""
 msgid "Import Social Pug settings"
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:65, includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-mashshare-compatibility.php:66, includes/compatibility/class-sw-compatibility.php:69, includes/admin/settings/config-settings.php:1271, includes/admin/settings/fields/field_import.php:47
+#: includes/compatibility/class-dpsp-compatibility.php:65, includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-mashshare-compatibility.php:66, includes/compatibility/class-sw-compatibility.php:69, includes/admin/settings/config-settings.php:1278, includes/admin/settings/fields/field_import.php:47
 msgid "Import Settings"
 msgstr ""
 
@@ -905,7 +901,7 @@ msgstr ""
 msgid "Enter your Facebook Profile/Page link."
 msgstr ""
 
-#: pro/includes/class-meta-tags.php:591, includes/admin/settings/config-settings.php:99, includes/admin/settings/config-settings.php:990, includes/admin/settings/config-settings.php:1283, includes/admin/settings/config-settings.php:1299, includes/admin/settings/config-settings.php:1314, includes/admin/settings/config-settings.php:1329, pro/includes/share/class-social-share-pro.php:1734, pro/includes/share/class-social-share-pro.php:2453
+#: pro/includes/class-meta-tags.php:591, includes/admin/settings/config-settings.php:99, includes/admin/settings/config-settings.php:990, includes/admin/settings/config-settings.php:1290, includes/admin/settings/config-settings.php:1306, includes/admin/settings/config-settings.php:1321, includes/admin/settings/config-settings.php:1336, pro/includes/share/class-social-share-pro.php:1734, pro/includes/share/class-social-share-pro.php:2453
 msgid "Note:"
 msgstr ""
 
@@ -2070,7 +2066,7 @@ msgstr ""
 msgid "Enter your Twitter @username. This is used for Twitter share functionality (via @username)."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1171, includes/admin/settings/config-settings.php:1205, includes/admin/settings/config-settings.php:1211, includes/admin/settings/config-settings.php:1237
+#: includes/admin/settings/config-settings.php:1171, includes/admin/settings/config-settings.php:1205, includes/admin/settings/config-settings.php:1211, includes/admin/settings/config-settings.php:1244
 msgid "Advanced"
 msgstr ""
 
@@ -2114,91 +2110,95 @@ msgstr ""
 msgid "Plugin Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1215
+#: includes/admin/settings/config-settings.php:1216
+msgid "Remove “Powered by Social Snap” link"
+msgstr ""
+
+#: includes/admin/settings/config-settings.php:1222
 msgid "Hide plugin announcements and update details."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1221
+#: includes/admin/settings/config-settings.php:1228
 msgid "Remove Social Snap related data on plugin deletion"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1227
+#: includes/admin/settings/config-settings.php:1234
 msgid "Warning: "
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1228
+#: includes/admin/settings/config-settings.php:1235
 msgid "This will remove all stored data."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1236
+#: includes/admin/settings/config-settings.php:1243
 msgid "GDPR Compliance"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1241
+#: includes/admin/settings/config-settings.php:1248
 msgid "Disable User Cookies"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1242
+#: includes/admin/settings/config-settings.php:1249
 msgid "Check this to disable user cookies. This will cause innacurate view counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1248
+#: includes/admin/settings/config-settings.php:1255
 msgid "Disable User Data"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1249
+#: includes/admin/settings/config-settings.php:1256
 msgid "Check this to disable storing the user IP address. This will cause innacurate click share counts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1260
+#: includes/admin/settings/config-settings.php:1267
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1265, includes/admin/settings/fields/field_export.php:46
+#: includes/admin/settings/config-settings.php:1272, includes/admin/settings/fields/field_export.php:46
 msgid "Export Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1277
+#: includes/admin/settings/config-settings.php:1284
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1278
+#: includes/admin/settings/config-settings.php:1285
 msgid "Reset Social Snap settings to default values."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1284
+#: includes/admin/settings/config-settings.php:1291
 msgid "The export contains plugin settings only."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1293
+#: includes/admin/settings/config-settings.php:1300
 msgid "Allow your visitors to log in using their favorite social accounts."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1300
+#: includes/admin/settings/config-settings.php:1307
 msgid "Install Social Login from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1308
+#: includes/admin/settings/config-settings.php:1315
 msgid "Revive your old posts by automatically sharing them on Twitter and LinkedIn."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1315
+#: includes/admin/settings/config-settings.php:1322
 msgid "Install Boost Old Posts from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1322
+#: includes/admin/settings/config-settings.php:1329
 msgid "Social Auto-Poster"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1323
+#: includes/admin/settings/config-settings.php:1330
 msgid "Automatically share your new posts to Twitter and LinkedIn."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1330
+#: includes/admin/settings/config-settings.php:1337
 msgid "Install Social Auto-Poster from %1$sAddons%2$s."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1341
+#: includes/admin/settings/config-settings.php:1348
 msgid "Get access to 40+ networks, automatic counters and more awesome features."
 msgstr ""
 

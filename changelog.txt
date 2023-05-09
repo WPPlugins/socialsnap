@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 1.3.1 =
+- Added: Translation option for follow links.
+- Added: Compatibility with Bricks Builder.
+- Fixed: On media buttons break image height.
+- Fixed: "Powered By" link was enabled by default.
+
 = 1.3 =
 - Fixed: Custom query args not included in share link.
 - Fixed: On media buttons add white space below image.

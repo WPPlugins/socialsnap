@@ -1209,7 +1209,14 @@ $config = array(
 				'id'          => 'ss_plugin_data',
 				'name'        => __( 'Plugin Data', 'socialsnap' ),
 				'parent_name' => __( 'Advanced', 'socialsnap' ),
+				'type'        => 'subgroup',
 				'fields'      => array(
+					'ss_remove_signature' => array(
+						'id'      => 'ss_remove_signature',
+						'name'    => esc_html__( 'Remove “Powered by Social Snap” link', 'socialsnap' ),
+						'type'    => 'toggle',
+						'default' => true,
+					),
 					'ss_remove_notices'          => array(
 						'id'      => 'ss_remove_notices',
 						'name'    => esc_html__( 'Hide plugin announcements and update details.', 'socialsnap' ),

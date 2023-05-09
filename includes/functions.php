@@ -1085,6 +1085,10 @@ function socialsnap_settings_require_upgrade( $settings ) {
  */
 function socialsnap_signature() {
 
+	if ( socialsnap_settings( 'ss_remove_signature' ) ) {
+		return;
+	}
+
 	$url = add_query_arg(
 		array(
 			'utm_source'   => 'WordPress',
