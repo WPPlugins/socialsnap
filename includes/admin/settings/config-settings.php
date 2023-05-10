@@ -97,6 +97,7 @@ $config = array(
 					'ss_ss_fb_setup_note'               => array(
 						'id'   => 'ss_ss_fb_setup_note',
 						'name' => esc_html__( 'Note:', 'socialsnap' ),
+						// translators: %1$s is the opening anchor tag, %2$s is the closing anchor tag.
 						'desc' => sprintf( __( 'Follow our %1$sstep-by-step tutorial%2$s on how to set up Facebook Share Provider.', 'socialsnap' ), '<a href="https://socialsnap.com/help/features/how-to-setup-facebook-share-provider/">', '</a>' ),
 						'type' => 'note',
 					),
@@ -1211,7 +1212,7 @@ $config = array(
 				'parent_name' => __( 'Advanced', 'socialsnap' ),
 				'type'        => 'subgroup',
 				'fields'      => array(
-					'ss_remove_signature' => array(
+					'ss_remove_signature'        => array(
 						'id'      => 'ss_remove_signature',
 						'name'    => esc_html__( 'Remove “Powered by Social Snap” link', 'socialsnap' ),
 						'type'    => 'toggle',
@@ -1304,6 +1305,7 @@ $config = array(
 			'ss_social_login_note' => array(
 				'id'   => 'ss_social_login_note',
 				'name' => esc_html__( 'Note:', 'socialsnap' ),
+				// translators: %1$s and %2$s are opening and closing anchor tags.
 				'desc' => sprintf( __( 'Install Social Login from %1$sAddons%2$s.', 'socialsnap' ), '<a href="' . admin_url( 'admin.php?page=socialsnap-addons' ) . '">', '</a>' ),
 				'type' => 'note',
 			),
@@ -1319,6 +1321,7 @@ $config = array(
 			'ss_bop_note' => array(
 				'id'   => 'ss_bop_note',
 				'name' => esc_html__( 'Note:', 'socialsnap' ),
+				// translators: %1$s and %2$s are opening and closing anchor tags.
 				'desc' => sprintf( __( 'Install Boost Old Posts from %1$sAddons%2$s.', 'socialsnap' ), '<a href="' . admin_url( 'admin.php?page=socialsnap-addons' ) . '">', '</a>' ),
 				'type' => 'note',
 			),
@@ -1334,6 +1337,7 @@ $config = array(
 			'ss_bop_note' => array(
 				'id'   => 'ss_bop_note',
 				'name' => esc_html__( 'Note:', 'socialsnap' ),
+				// translators: %1$s and %2$s are opening and closing anchor tags.
 				'desc' => sprintf( __( 'Install Social Auto-Poster from %1$sAddons%2$s.', 'socialsnap' ), '<a href="' . admin_url( 'admin.php?page=socialsnap-addons' ) . '">', '</a>' ),
 				'type' => 'note',
 			),

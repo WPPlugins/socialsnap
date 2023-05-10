@@ -10,7 +10,9 @@
  */
 
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Update share network click counter for a post/page.
@@ -39,7 +41,7 @@ function socialsnap_update_share_count_click() {
 	}
 
 	// Parse data.
-	$click_data = str_replace( '\\', '', $_POST['ss_click_data'] );
+	$click_data = str_replace( '\\', '', sanitize_text_field( $_POST['ss_click_data'] ) );
 	$click_data = json_decode( $click_data, true );
 
 	// Sanitize data.

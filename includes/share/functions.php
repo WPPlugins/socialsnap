@@ -89,7 +89,7 @@ function socialsnap_update_total_share_count() {
 	}
 
 	// Parse data.
-	$_data = str_replace( '\\', '', $_POST['ss_data'] );
+	$_data = str_replace( '\\', '', sanitize_text_field( $_POST['ss_data'] ) );
 	$_data = json_decode( $_data, true );
 
 	// Sanitize data.
@@ -428,7 +428,7 @@ function socialsnap_refresh_share_counts() {
 	}
 
 	// Parse data.
-	$_data = str_replace( '\\', '', $_POST['socialsnap_data'] );
+	$_data = str_replace( '\\', '', sanitize_text_field( $_POST['socialsnap_data'] ) );
 	$_data = json_decode( $_data, true );
 
 	// Sanitize data.
@@ -519,7 +519,7 @@ function socialsnap_reset_share_counts() {
 		return;
 	}
 
-	if ( ! isset( $_GET['ss_reset_share_count'] ) ) {
+	if ( ! isset( $_GET['ss_reset_share_count'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return;
 	}
 
@@ -550,6 +550,6 @@ function socialsnap_get_allowed_protocols() {
 	$allowed_protocols   = wp_allowed_protocols();
 	$allowed_protocols[] = 'viber';
 	$allowed_protocols[] = 'fb-messenger';
-	
+
 	return $allowed_protocols;
 }

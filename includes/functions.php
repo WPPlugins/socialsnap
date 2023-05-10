@@ -57,10 +57,10 @@ function socialsnap_enqueue_assets() {
 		SOCIALSNAP_PLUGIN_URL . 'assets/css/socialsnap.css',
 		null,
 		SOCIALSNAP_VERSION
-	);	
-	
+	);
+
 	if ( ! is_admin() ) {
-		
+
 		// Enqueue frontend scripts
 		wp_register_script(
 			'socialsnap-js',
@@ -337,11 +337,11 @@ function socialsnap_get_current_url( $post_id = '' ) {
 		if ( isset( $_SERVER['HTTP_HOST'] ) ) {
 			// build the URL in the address bar.
 			$permalink  = is_ssl() ? 'https://' : 'http://';
-			$permalink .= $_SERVER['HTTP_HOST'];
-			$permalink .= $_SERVER['REQUEST_URI'];
+			$permalink .= sanitize_text_field( $_SERVER['HTTP_HOST'] );
+			$permalink .= sanitize_text_field( $_SERVER['REQUEST_URI'] );
 		} else {
 			global $wp;
-			$permalink = add_query_arg( $wp->query_string, '', esc_url( home_url( '/' ) ) );
+			$permalink = esc_url( add_query_arg( $wp->query_string, '', esc_url( home_url( '/' ) ) ) );
 		}
 	} else {
 		$permalink = get_permalink( $post_id );
@@ -868,11 +868,11 @@ function socialsnap_get_ip() {
 	$ip = '127.0.0.1';
 
 	if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-		$ip = $_SERVER['HTTP_CLIENT_IP'];
+		$ip = sanitize_text_field( $_SERVER['HTTP_CLIENT_IP'] );
 	} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-		$ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
+		$ip = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] );
 	} elseif ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-		$ip = $_SERVER['REMOTE_ADDR'];
+		$ip = sanitize_text_field( $_SERVER['REMOTE_ADDR'] );
 	}
 	// Fix potential CSV returned from $_SERVER variables
 	$ip_array = array_map( 'trim', explode( ',', $ip ) );

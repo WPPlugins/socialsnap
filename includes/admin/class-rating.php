@@ -128,7 +128,9 @@ class SocialSnap_Rating {
 		// Only do this if we are on one of our plugin pages
 		if ( strpos( get_current_screen()->base, 'socialsnap' ) !== false ) {
 
-			$url  = 'https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post';
+			$url = 'https://wordpress.org/support/plugin/socialsnap/reviews/?filter=5#new-post';
+
+			// translators: %s = review link.
 			$text = sprintf( __( 'If you like <strong>Social Snap</strong> please leave us a <a href="%s" target="_blank" rel="noopener">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating to help us spread the word. Thank you!', 'socialsnap' ), $url );
 		}
 

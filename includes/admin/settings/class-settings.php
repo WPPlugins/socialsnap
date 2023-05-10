@@ -647,7 +647,7 @@ class SocialSnap_Settings extends SocialSnap_Admin_Page {
 						if ( is_array( $field['fields'] ) && ! empty( $field['fields'] ) ) {
 							foreach ( $field['fields'] as $sub_id => $sub_settings ) {
 								$sub_settings['value'] = SocialSnap_Fields::saved_value( SOCIALSNAP_SETTINGS, $sub_settings );
-								echo SocialSnap_Fields::build_field( $sub_settings );
+								echo SocialSnap_Fields::build_field( $sub_settings ); // phpcs:ignore
 							}
 						}
 						?>

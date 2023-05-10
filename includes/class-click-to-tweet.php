@@ -238,7 +238,7 @@ class SocialSnap_Click_To_Tweet {
 		}
 
 		// Format data.
-		$click_data = str_replace( '\\', '', $_POST['ss_click_data'] );
+		$click_data = str_replace( '\\', '', sanitize_text_field( $_POST['ss_click_data'] ) );
 		$click_data = json_decode( $click_data, true );
 
 		$click_data['type']    = 'ctt';

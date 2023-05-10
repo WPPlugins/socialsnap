@@ -448,6 +448,7 @@ class SocialSnap_DPSP_Compatibility {
 				if ( 'top' === $dpsp_settings_position ) {
 					$dpsp_settings_position = 'above';
 				} elseif ( 'both' === $dpsp_settings_position ) {
+					$dpsp_settings_position = 'both';
 				} else {
 					$dpsp_settings_position = 'below';
 				}

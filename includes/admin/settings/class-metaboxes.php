@@ -40,7 +40,7 @@ class SocialSnap_Metabox {
 	 * @since  1.1.1
 	 */
 	public function register() {
-		
+
 		// Add metaboxes.
 		add_action( 'add_meta_boxes', array( $this, 'add_metaboxes' ), 5, 2 );
 
@@ -66,7 +66,7 @@ class SocialSnap_Metabox {
 					null,
 					SOCIALSNAP_VERSION
 				);
-				
+
 				wp_enqueue_media();
 
 				wp_enqueue_script(
@@ -76,7 +76,7 @@ class SocialSnap_Metabox {
 					SOCIALSNAP_VERSION,
 					true
 				);
-				
+
 				// Localize variables to be used in plugin JavaScript files.
 				$localize = array(
 					'l10n' => array(
@@ -100,7 +100,7 @@ class SocialSnap_Metabox {
 	 * @since 1.0.0
 	 */
 	public function add_metaboxes( $post_type, $post ) {
-		
+
 		if ( ! function_exists( 'add_meta_box' ) ) {
 			return;
 		}

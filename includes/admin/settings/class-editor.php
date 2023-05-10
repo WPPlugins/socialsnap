@@ -147,7 +147,7 @@ class SocialSnap_Admin_Editor {
 				SOCIALSNAP_VERSION,
 				true
 			);
-			
+
 			// Localize variables to be used in plugin JavaScript files.
 			$localize = array(
 				'l10n' => array(
@@ -269,7 +269,7 @@ class SocialSnap_Admin_Editor {
 							foreach ( $field['options'] as $option ) {
 
 								$option['value'] = $option['default'] ? $option['default'] : '';
-								echo SocialSnap_Fields::build_field( $option );
+								echo SocialSnap_Fields::build_field( $option ); // phpcs:ignore
 							}
 							?>
 

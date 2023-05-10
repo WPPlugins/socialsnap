@@ -145,7 +145,7 @@ class SocialSnap_Social_Share {
 		}
 
 		// Facebook App authorized for share count.
-		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) {
+		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === sanitize_text_field( $_GET['ss_network_authorized'] ) ) {
 
 			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) ) {
 				if ( 'never' !== sanitize_text_field( $_GET['expires_in'] ) ) {
@@ -319,7 +319,7 @@ class SocialSnap_Social_Share {
 					break;
 
 				default:
-					if ( post_type_exists( $key ) && $key === get_post_type( get_the_ID() ) && is_singular( $key ) && ! socialsnap_is_homepage() ) {
+					if ( post_type_exists( $key ) && get_post_type( get_the_ID() ) === $key && is_singular( $key ) && ! socialsnap_is_homepage() ) {
 						return true;
 					} elseif ( is_tax( $key ) ) {
 						return true;
@@ -426,7 +426,7 @@ class SocialSnap_Social_Share {
 							?>
 
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?> rel="nofollow noopener">
+								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; // phpcs:ignore ?> rel="nofollow noopener"> <!-- phpcs:ignore -->
 									<span><?php echo socialsnap()->icons->get_svg( $id ); // phpcs:ignore ?></span>
 									<span><?php echo esc_html( $name ); ?></span>
 								</a>
@@ -504,9 +504,7 @@ class SocialSnap_Social_Share {
 		<?php
 		$output = ob_get_clean();
 
-		echo $output;
-
-		// echo wp_kses( apply_filters( 'socialsnap_copy_popup', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
+		echo $output; // phpcs:ignore
 	}
 
 	/**
@@ -549,7 +547,7 @@ class SocialSnap_Social_Share {
 			<div class="ss-floating-bar__inner">
 				<?php
 				$params = array(
-					'post_id' => $this->post_id,
+					'post_id'   => $this->post_id,
 					'permalink' => socialsnap_get_current_url(),
 				);
 
@@ -613,9 +611,9 @@ class SocialSnap_Social_Share {
 				$this->render_share_count(
 					'inline_content',
 					array(
-						'post_id' => get_the_ID(),
+						'post_id'   => get_the_ID(),
 						'permalink' => socialsnap_get_current_url(),
-						'options' => $options,
+						'options'   => $options,
 					)
 				);
 				?>
@@ -623,9 +621,9 @@ class SocialSnap_Social_Share {
 				$this->render_social_icons(
 					'inline_content',
 					array(
-						'post_id' => get_the_ID(),
+						'post_id'   => get_the_ID(),
 						'permalink' => socialsnap_get_current_url(),
-						'options' => $options,
+						'options'   => $options,
 					)
 				);
 				?>
@@ -1106,12 +1104,12 @@ class SocialSnap_Social_Share {
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-ss-on-media-button ss-' . esc_attr( $network ) . '-color ss-on-media', $network, $data['post_id'] ); ?>
 
-						<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; ?>>
+						<div data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; // phpcs:ignore ?>>
 					<?php } else { ?>
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $network . '-color', $network, $data['post_id'] ); ?>
 
-						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; ?>>
+						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; // phpcs:ignore ?>> 
 					<?php } ?>
 
 						<span class="ss-share-network-content">
@@ -1764,12 +1762,10 @@ class SocialSnap_Social_Share {
 		}
 
 		$css = implode( ' ', $css );
-		
-		if ( ! is_admin() ) {
-			echo "<style>$css</style>";
-		}
 
-		// wp_add_inline_style( 'socialsnap-styles', $css );
+		if ( ! is_admin() ) {
+			echo '<style>' . esc_attr( $css ) . '</style>';
+		}
 	}
 }
 

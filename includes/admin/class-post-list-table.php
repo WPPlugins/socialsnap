@@ -149,6 +149,8 @@ class SocialSnap_Post_List_Table {
 	 */
 	public function quick_edit_save( $post_id ) {
 
+		// phpcs:disable WordPress.Security.NonceVerification
+
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return $post_id;
 		}

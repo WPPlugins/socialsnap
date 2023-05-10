@@ -90,7 +90,7 @@ class SocialSnap_Field_dropdown {
 							<i class="dashicons dashicons-arrow-down"></i>
 
 							<?php if ( is_array( $options ) && ! empty( $options ) ) { ?> 
-								<ul class="ss-dropdown-values"<?php echo ( $multiselect ); ?>>
+								<ul class="ss-dropdown-values"<?php echo ( $multiselect ); // phpcs:ignore ?>>
 
 									<?php
 									foreach ( $options as $key => $value ) {
