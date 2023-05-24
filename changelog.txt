@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.3.3 =
+- Fixed: Custom style not working.
+
 = 1.3.2 =
 - Improved: Security.
 

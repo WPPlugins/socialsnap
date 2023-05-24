@@ -277,7 +277,7 @@ class SocialSnap_Social_Share {
 			return false;
 		}
 
-		if ( get_post_meta( get_the_ID(), 'ss_social_share_disable', true ) ) {
+		if ( get_post_meta( socialsnap_get_current_post_id(), 'ss_social_share_disable', true ) ) {
 			return false;
 		}
 
@@ -319,7 +319,8 @@ class SocialSnap_Social_Share {
 					break;
 
 				default:
-					if ( post_type_exists( $key ) && get_post_type( get_the_ID() ) === $key && is_singular( $key ) && ! socialsnap_is_homepage() ) {
+				
+					if ( post_type_exists( $key ) && get_post_type( socialsnap_get_current_post_id() ) === $key && is_singular( $key ) && ! socialsnap_is_homepage() ) {
 						return true;
 					} elseif ( is_tax( $key ) ) {
 						return true;
@@ -1764,7 +1765,7 @@ class SocialSnap_Social_Share {
 		$css = implode( ' ', $css );
 
 		if ( ! is_admin() ) {
-			echo '<style>' . esc_attr( $css ) . '</style>';
+			echo '<style>' . $css . '</style>'; // phpcs:ignore
 		}
 	}
 }
