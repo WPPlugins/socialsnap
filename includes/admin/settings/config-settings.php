@@ -25,7 +25,7 @@ $config = array(
 								'mobile_visibility'  => 'on',
 							),
 							'twitter'  => array(
-								'text'               => __( 'Twitter', 'socialsnap' ),
+								'text'               => __( 'X (Twitter)', 'socialsnap' ),
 								'desktop_visibility' => 'on',
 								'mobile_visibility'  => 'on',
 							),
@@ -1152,13 +1152,13 @@ $config = array(
 		'fields' => array(
 			'ss_social_identity_twitter' => array(
 				'id'          => 'ss_social_identity_twitter',
-				'name'        => __( 'Twitter', 'socialsnap' ),
+				'name'        => __( 'X (Twitter)', 'socialsnap' ),
 				'parent_name' => __( 'Social Identity', 'socialsnap' ),
 				'desc'        => __( 'Enter your Twitter info here.', 'socialsnap' ),
 				'fields'      => array(
 					'ss_twitter_username' => array(
 						'id'          => 'ss_twitter_username',
-						'name'        => esc_html__( 'Twitter Username', 'socialsnap' ),
+						'name'        => esc_html__( 'X (Twitter) Username', 'socialsnap' ),
 						'desc'        => __( 'Enter your Twitter @username. This is used for Twitter share functionality (via @username).', 'socialsnap' ),
 						'type'        => 'text',
 						'placeholder' => '@username',

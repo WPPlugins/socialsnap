@@ -2,13 +2,13 @@
 Contributors: socialsnap
 Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
 Requires at least: 4.6
-Tested up to: 6.2
-Stable tag: 1.3.3
+Tested up to: 6.3
+Stable tag: 1.3.4
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-The best social sharing plugin. Share buttons for Facebook, Twitter, LinkedIn and more. Click to Tweet and more.
+The best social sharing plugin. Share buttons for Facebook, X (Twitter), LinkedIn and more. Click to Tweet and more.
 
 == Description ==
 
@@ -26,7 +26,7 @@ Social Snap is loading asynchronously and it's using vector icons that won't slo
 Easily add beautiful and highly customizable **social share buttons**. Choose from most popular social networks and actions.
 
 * Facebook Share Buttons
-* Twitter Share Buttons
+* X (Twitter) Share Buttons
 * LinkedIn Share Buttons
 * Mix Share Buttons
 * Email - Makes it easy to share via Gmail, Yahoo or any other email app
@@ -42,7 +42,7 @@ Easily add beautiful and highly customizable **social share buttons**. Choose fr
 Grow your social following with **social follow buttons** and fan counters. Easily allow users to follow your brand across your preferred social media channel.
 
 * Facebook
-* Twitter
+* X (Twitter)
 * Pinterest
 * Tumblr
 * Mix
@@ -81,12 +81,12 @@ We understand all sites have their own style so we made it easy to customize you
 
 = Click to Tweet Boxes =
 
-A simple way to add "Click to Tweet" share boxes across any post, page or sidebar. No need to style it or mess with any code, it just simply works. Let your visitors share your content on Twitter with just one click.
+A simple way to add "Click to Tweet" share boxes across any post, page or sidebar. No need to style it or mess with any code, it just simply works. Let your visitors share your content on X (Twitter) with just one click.
 
 * 6 Beautifully Designed Styles
 * Optionally append page link at the end of the tweet
 * Optionally append via @username at the end of the tweet
-* Add up to two accounts that Twitter will suggest to the user to follow after he's Tweeted
+* Add up to two accounts that X (Twitter) will suggest to the user to follow after he's Tweeted
 
 = Lightweight & Fast Loading =
 
@@ -171,7 +171,7 @@ Absolutely not. Our user-friendly interface and intuitive design make Social Sna
 You can choose from the most popular share buttons, including:
 
 * Facebook Share Buttons
-* Twitter Share Buttons
+* X (Twitter) Share Buttons
 * LinkedIn Share Buttons
 * Email Share
 * Print Button
@@ -214,7 +214,7 @@ You can get access to additional features, addons and premium support by <a href
 = Which social share buttons are included in Social Snap PRO? =
 
 * Facebook Share
-* Twitter Share
+* X (Twitter) Share
 * LinkedIn Share
 * Pinterest Share
 * Tumblr Share
@@ -255,6 +255,9 @@ Yes, Social Snap has full translation and localization support via the "socialsn
 If Social Snap is not available in your language, yet, you can <a href="https://translate.wordpress.org/projects/wp-plugins/socialsnap">help translate it</a>.
 
 == Changelog ==
+
+= 1.3.4 =
+- Updated: X (Twitter) logo.
 
 = 1.3.3 =
 - Fixed: Custom style not working.

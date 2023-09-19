@@ -196,10 +196,16 @@ class SocialSnap_Welcome extends SocialSnap_Admin_Page {
 				<div class="ss-row ss-clearfix">
 					<div class="ss-col-6">
 						<div class="ss-feature-icon">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 18.88"><g id="Layer_2" data-name="Layer 2"><g id="Layer_1-2" data-name="Layer 1"><path class="cls-1" d="M2.07,1.31A12.4,12.4,0,0,0,11.33,6c-.25-1-.1-3.57,1.83-4.7a4.57,4.57,0,0,1,5.9.59A10,10,0,0,0,21.91.83a4.28,4.28,0,0,1-2,2.42,8.37,8.37,0,0,0,2.55-.61,9,9,0,0,1-2.28,2.29C21.1,12.63,11.87,22.75.5,16.36a9,9,0,0,0,6.65-1.92,5.06,5.06,0,0,1-4.65-3A2.78,2.78,0,0,0,5,11.26,4.93,4.93,0,0,1,1.12,6.69a2.8,2.8,0,0,0,2.27.63A4.5,4.5,0,0,1,2.07,1.31Z"/></g></g></svg>
+                            <svg viewBox="0 0 24 24" fill='#d06a5d' stroke="#FFF">
+                                <g>
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </g>
+                            </svg>
+                            
+
 						</div>
 						<h5><?php esc_html_e( 'Click to Tweet Boxes', 'socialsnap' ); ?></h5>
-						<p><?php esc_html_e( 'An effective tool for increasing your site engagement and getting more shares on Twitter. ', 'socialsnap' ); ?></p>
+						<p><?php esc_html_e( 'An effective tool for increasing your site engagement and getting more shares on X (Twitter). ', 'socialsnap' ); ?></p>
 					</div>
 
 					<div class="ss-col-6">

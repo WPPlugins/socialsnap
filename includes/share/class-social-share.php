@@ -427,7 +427,7 @@ class SocialSnap_Social_Share {
 							?>
 
 							<div class="ss-popup-network ss-popup-<?php echo esc_attr( $id ); ?>">
-								<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; // phpcs:ignore ?> rel="nofollow noopener"> <!-- phpcs:ignore -->
+								<a href="#" aria-label="<?php echo esc_attr( $name ); ?>" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" data-id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" <?php echo $additional_data; // phpcs:ignore ?> rel="nofollow noopener"> <!-- phpcs:ignore -->
 									<span><?php echo socialsnap()->icons->get_svg( $id ); // phpcs:ignore ?></span>
 									<span><?php echo esc_html( $name ); ?></span>
 								</a>
@@ -1110,7 +1110,7 @@ class SocialSnap_Social_Share {
 
 						<?php $icon_class = apply_filters( 'socialsnap_social_share_button_class', 'ss-' . $network . '-color', $network, $data['post_id'] ); ?>
 
-						<a href="#" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; // phpcs:ignore ?>> 
+						<a href="#" aria-label="<?php echo esc_attr( $network_settings['text'] ); ?>" data-ss-ss-link="<?php echo esc_url( $share_url, socialsnap_get_allowed_protocols() ); ?>" class="<?php echo esc_attr( $icon_class ); ?>" rel="nofollow noopener" <?php echo $additional_data; // phpcs:ignore ?>> 
 					<?php } ?>
 
 						<span class="ss-share-network-content">

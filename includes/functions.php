@@ -460,7 +460,7 @@ function socialsnap_get_social_share_networks() {
 
 	$networks = array(
 		'facebook' => 'Facebook',
-		'twitter'  => 'Twitter',
+		'twitter'  => 'X (Twitter)',
 		'linkedin' => 'LinkedIn',
 		'mix'      => 'Mix',
 		'envelope' => 'Email',
@@ -481,7 +481,7 @@ function socialsnap_get_social_follow_networks() {
 
 	$networks = array(
 		'facebook'  => 'Facebook',
-		'twitter'   => 'Twitter',
+		'twitter'   => 'X (Twitter)',
 		'pinterest' => 'Pinterest',
 		'instagram' => 'Instagram',
 		'tumblr'    => 'Tumblr',
@@ -501,7 +501,7 @@ function socialsnap_get_network_color( $network ) {
 
 	$colors = array(
 		'facebook'  => '#1877f2',
-		'twitter'   => '#1da1f2',
+		'twitter'   => '#000000',
 		'ctt'       => '#1da1f2',
 		'google'    => '#ea4335',
 		'envelope'  => '#323b43',

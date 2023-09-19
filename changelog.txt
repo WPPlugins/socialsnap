@@ -1,5 +1,8 @@
 == Changelog ==
 
+= 1.3.4 =
+- Updated: X (Twitter) logo.
+
 = 1.3.3 =
 - Fixed: Custom style not working.
 

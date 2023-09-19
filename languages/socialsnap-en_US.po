@@ -6,6 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2023-09-19 22:15+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -201,7 +202,7 @@ msgstr ""
 msgid "Not Installed"
 msgstr ""
 
-#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:263, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:40, includes/admin/settings/fields/field_social_share_networks.php:69
+#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:269, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:40, includes/admin/settings/fields/field_social_share_networks.php:69
 msgid "Upgrade Now"
 msgstr ""
 
@@ -378,7 +379,7 @@ msgstr ""
 msgid "Add social sharing buttons without slowing down your website."
 msgstr ""
 
-#: includes/admin/class-welcome.php:137, includes/admin/class-welcome.php:236
+#: includes/admin/class-welcome.php:137, includes/admin/class-welcome.php:242
 msgid "Share Counters"
 msgstr ""
 
@@ -434,91 +435,91 @@ msgstr ""
 msgid "Advanced caching and async loading makes everything run smooth."
 msgstr ""
 
-#: includes/admin/class-welcome.php:201
+#: includes/admin/class-welcome.php:207
 msgid "Click to Tweet Boxes"
 msgstr ""
 
-#: includes/admin/class-welcome.php:202
-msgid "An effective tool for increasing your site engagement and getting more shares on Twitter. "
+#: includes/admin/class-welcome.php:208
+msgid "An effective tool for increasing your site engagement and getting more shares on X (Twitter). "
 msgstr ""
 
-#: includes/admin/class-welcome.php:209
+#: includes/admin/class-welcome.php:215
 msgid "Social Follow Buttons"
 msgstr ""
 
-#: includes/admin/class-welcome.php:210
+#: includes/admin/class-welcome.php:216
 msgid "Get more followers and subscribers with beautifully designed follow buttons and counters."
 msgstr ""
 
-#: includes/admin/class-welcome.php:214
+#: includes/admin/class-welcome.php:220
 msgid "See All Features"
 msgstr ""
 
-#: includes/admin/class-welcome.php:214
+#: includes/admin/class-welcome.php:220
 msgid "See Premium Features"
 msgstr ""
 
-#: includes/admin/class-welcome.php:229, includes/admin/settings/config-settings.php:1351
+#: includes/admin/class-welcome.php:235, includes/admin/settings/config-settings.php:1351
 msgid "Go Premium"
 msgstr ""
 
-#: includes/admin/class-welcome.php:234
+#: includes/admin/class-welcome.php:240
 msgid "30+ Share Providers"
 msgstr ""
 
-#: includes/admin/class-welcome.php:235
+#: includes/admin/class-welcome.php:241
 msgid "More Share Positions"
 msgstr ""
 
-#: includes/admin/class-welcome.php:237
+#: includes/admin/class-welcome.php:243
 msgid "URL Shortening"
 msgstr ""
 
-#: includes/admin/class-welcome.php:238
+#: includes/admin/class-welcome.php:244
 msgid "Analytics"
 msgstr ""
 
-#: includes/admin/class-welcome.php:243
+#: includes/admin/class-welcome.php:249
 msgid "Top Posts Widget"
 msgstr ""
 
-#: includes/admin/class-welcome.php:244, includes/admin/settings/config-settings.php:1299
+#: includes/admin/class-welcome.php:250, includes/admin/settings/config-settings.php:1299
 msgid "Social Login"
 msgstr ""
 
-#: includes/admin/class-welcome.php:245, includes/admin/settings/config-settings.php:1316
+#: includes/admin/class-welcome.php:251, includes/admin/settings/config-settings.php:1316
 msgid "Boost Old Posts"
 msgstr ""
 
-#: includes/admin/class-welcome.php:246
+#: includes/admin/class-welcome.php:252
 msgid "Social Auto Poster"
 msgstr ""
 
-#: includes/admin/class-welcome.php:247
+#: includes/admin/class-welcome.php:253
 msgid "Social Meta Tags"
 msgstr ""
 
-#: includes/admin/class-welcome.php:256
+#: includes/admin/class-welcome.php:262
 msgid "Starting at"
 msgstr ""
 
-#: includes/admin/class-welcome.php:281
+#: includes/admin/class-welcome.php:287
 msgid "Stay in the loop!"
 msgstr ""
 
-#: includes/admin/class-welcome.php:283
+#: includes/admin/class-welcome.php:289
 msgid "Sign up to receive emails for the latest Social Snap updates, features, and news."
 msgstr ""
 
-#: includes/admin/class-welcome.php:287
+#: includes/admin/class-welcome.php:293
 msgid "Subscribe"
 msgstr ""
 
-#: includes/admin/class-welcome.php:366
+#: includes/admin/class-welcome.php:372
 msgid "Error. Please try again."
 msgstr ""
 
-#: includes/admin/class-welcome.php:373
+#: includes/admin/class-welcome.php:379
 msgid "Success."
 msgstr ""
 
@@ -1536,7 +1537,7 @@ msgid "Facebook"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:28, includes/admin/settings/config-settings.php:1155
-msgid "Twitter"
+msgid "X (Twitter)"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:33
@@ -2060,8 +2061,8 @@ msgstr ""
 msgid "Enter your Twitter info here."
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1161, pro/includes/admin/class-user-profile.php:38
-msgid "Twitter Username"
+#: includes/admin/settings/config-settings.php:1161
+msgid "X (Twitter) Username"
 msgstr ""
 
 #: includes/admin/settings/config-settings.php:1162
@@ -2272,7 +2273,6 @@ msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social 
 msgstr ""
 
 #. translators: %1$s is admin url, %2$s is upgrade url.
-#. translators: %1$s is admin url, %2$s is upgrade url.
 #: pro/includes/admin/class-license-page.php:275, pro/includes/admin/class-license.php:444
 msgid "Your license key for Social Snap has expired. Please <a href=\"%1$s\">enter a valid license key</a> or <a href=\"%2$s\" target=\"_blank\">purchase a new subscription</a>."
 msgstr ""
@@ -2335,6 +2335,10 @@ msgstr ""
 
 #: pro/includes/admin/class-user-profile.php:34
 msgid "Social Snap User Info"
+msgstr ""
+
+#: pro/includes/admin/class-user-profile.php:38
+msgid "Twitter Username"
 msgstr ""
 
 #: pro/includes/admin/class-user-profile.php:41
