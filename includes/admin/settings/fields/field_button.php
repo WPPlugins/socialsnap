@@ -9,6 +9,16 @@
  * @copyright  Copyright (c) 2019, Social Snap LLC
  */
 class SocialSnap_Field_button {
+	
+	public $field;
+	public $description;
+	public $name;
+	public $id;
+	public $action;
+	public $href;
+	public $text;
+	public $confirm;
+	public $dependency;
 
 	/**
 	 * Primary class constructor.

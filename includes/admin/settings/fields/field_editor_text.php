@@ -10,6 +10,17 @@
  */
 class SocialSnap_Field_editor_text {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $value_type;
+	public $placeholder;
+	public $dependency;
+	public $countchar;
+
 	/**
 	 * Primary class constructor.
 	 *

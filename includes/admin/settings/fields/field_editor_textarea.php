@@ -10,6 +10,19 @@
  */
 class SocialSnap_Field_editor_textarea {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $rows;
+	public $description;
+	public $code;
+	public $placeholder;
+	public $dependency;
+	public $countchar;
+	public $ctt;
+
 	/**
 	 * Primary class constructor.
 	 *

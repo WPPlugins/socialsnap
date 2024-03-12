@@ -10,6 +10,14 @@
  */
 class SocialSnap_Field_upload {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $dependency;
+
 	/**
 	 * Primary class constructor.
 	 *

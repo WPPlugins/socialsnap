@@ -10,6 +10,20 @@
  */
 class SocialSnap_Field_text {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $readonly;
+	public $value_type;
+	public $placeholder;
+	public $dependency;
+	public $pro;
+	public $pro_info;
+	public $min;
+
 	/**
 	 * Primary class constructor.
 	 *

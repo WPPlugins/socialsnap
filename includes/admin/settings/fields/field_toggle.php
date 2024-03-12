@@ -10,6 +10,16 @@
  */
 class SocialSnap_Field_toggle {
 
+	public $field;
+	public $name;
+	public $id;
+	public $pro;
+	public $pro_info;
+	public $default;
+	public $value;
+	public $description;
+	public $dependency;
+
 	/**
 	 * Primary class constructor.
 	 *

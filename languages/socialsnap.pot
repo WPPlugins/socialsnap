@@ -1,4 +1,4 @@
-# Copyright (C) 2023 Social Snap
+# Copyright (C) 2024 Social Snap
 # This file is distributed under the same license as the Social Snap package.
 msgid ""
 msgstr ""
@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-09-19 22:15+0000\n"
+"POT-Creation-Date: 2024-03-08 16:52+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -182,7 +182,7 @@ msgstr ""
 msgid "Activate"
 msgstr ""
 
-#: includes/admin/class-addons.php:35, includes/admin/class-admin-page.php:105
+#: includes/admin/class-addons.php:35, includes/admin/class-admin-page.php:113
 msgid "Available Addons"
 msgstr ""
 
@@ -202,7 +202,7 @@ msgstr ""
 msgid "Not Installed"
 msgstr ""
 
-#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:269, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:40, includes/admin/settings/fields/field_social_share_networks.php:69
+#: includes/admin/class-addons.php:144, includes/admin/class-addons.php:157, includes/admin/class-addons.php:302, includes/admin/class-welcome.php:269, includes/admin/settings/class-settings.php:778, pro/includes/admin/class-addons.php:227, includes/admin/settings/fields/field_info.php:46, includes/admin/settings/fields/field_social_share_networks.php:76
 msgid "Upgrade Now"
 msgstr ""
 
@@ -234,27 +234,27 @@ msgstr ""
 msgid "Please upgrade to Social Snap PRO plan to unlock Addons and more awesome features."
 msgstr ""
 
-#: includes/admin/class-admin-page.php:68
+#: includes/admin/class-admin-page.php:76
 msgid "Invalid email address. Please check."
 msgstr ""
 
-#: includes/admin/class-admin-page.php:69
+#: includes/admin/class-admin-page.php:77
 msgid "Thank you for subscribing!"
 msgstr ""
 
-#: includes/admin/class-admin-page.php:70
+#: includes/admin/class-admin-page.php:78
 msgid "Something went wrong. Please try again later."
 msgstr ""
 
-#: includes/admin/class-admin-page.php:71
+#: includes/admin/class-admin-page.php:79
 msgid "Uploaded File"
 msgstr ""
 
-#: includes/admin/class-admin-page.php:119
+#: includes/admin/class-admin-page.php:127
 msgid "License Activation"
 msgstr ""
 
-#: includes/admin/class-admin-page.php:115, includes/admin/class-statistics.php:26, includes/admin/class-statistics.php:43
+#: includes/admin/class-admin-page.php:123, includes/admin/class-statistics.php:26, includes/admin/class-statistics.php:43
 msgid "Statistics"
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 msgid "Import Social Pug settings"
 msgstr ""
 
-#: includes/compatibility/class-dpsp-compatibility.php:65, includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-mashshare-compatibility.php:66, includes/compatibility/class-sw-compatibility.php:69, includes/admin/settings/config-settings.php:1279, includes/admin/settings/fields/field_import.php:47
+#: includes/compatibility/class-dpsp-compatibility.php:65, includes/compatibility/class-fsb-compatibility.php:56, includes/compatibility/class-mashshare-compatibility.php:66, includes/compatibility/class-sw-compatibility.php:69, includes/admin/settings/config-settings.php:1279, includes/admin/settings/fields/field_import.php:52
 msgid "Import Settings"
 msgstr ""
 
@@ -723,7 +723,7 @@ msgstr ""
 
 #. translators: $1%s is network name
 #. translators: %s is network name
-#: includes/follow/class-follow.php:184, includes/admin/settings/fields/field_social_follow_networks.php:50
+#: includes/follow/class-follow.php:184, includes/admin/settings/fields/field_social_follow_networks.php:61
 msgid "Follow us on %1$s"
 msgstr ""
 
@@ -783,7 +783,7 @@ msgstr ""
 msgid "Never expires."
 msgstr ""
 
-#: includes/share/class-social-share.php:1675, includes/share/class-social-share.php:1670, includes/admin/settings/fields/field_social_follow_networks.php:162, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
+#: includes/share/class-social-share.php:1675, includes/share/class-social-share.php:1670, includes/admin/settings/fields/field_social_follow_networks.php:173, pro/includes/admin/settings/fields/field_bitly_authorize.php:59
 msgid "Disconnect?"
 msgstr ""
 
@@ -847,7 +847,7 @@ msgstr ""
 msgid "Bitly URL Shortener"
 msgstr ""
 
-#: pro/includes/class-bitly-shortening.php:364, includes/admin/settings/fields/field_social_follow_networks.php:179, pro/includes/admin/settings/fields/field_bitly_authorize.php:62
+#: pro/includes/class-bitly-shortening.php:364, includes/admin/settings/fields/field_social_follow_networks.php:190, pro/includes/admin/settings/fields/field_bitly_authorize.php:62
 msgid "Authorize"
 msgstr ""
 
@@ -1128,7 +1128,7 @@ msgstr ""
 msgid "Social Snap"
 msgstr ""
 
-#: includes/admin/settings/class-editor.php:154, includes/admin/settings/class-metaboxes.php:83, includes/admin/settings/fields/field_upload.php:64
+#: includes/admin/settings/class-editor.php:154, includes/admin/settings/class-metaboxes.php:83, includes/admin/settings/fields/field_upload.php:72
 msgid "Choose or upload a file"
 msgstr ""
 
@@ -2157,7 +2157,7 @@ msgstr ""
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/settings/config-settings.php:1273, includes/admin/settings/fields/field_export.php:46
+#: includes/admin/settings/config-settings.php:1273, includes/admin/settings/fields/field_export.php:51
 msgid "Export Settings"
 msgstr ""
 
@@ -2232,104 +2232,104 @@ msgstr ""
 msgid "Please enter and activate your license key for Social Snap to get access to Addons."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:25, pro/includes/admin/class-license-page.php:57
+#: pro/includes/admin/class-license-page.php:25, pro/includes/admin/class-license-page.php:55
 msgid "License"
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:56
+#: pro/includes/admin/class-license-page.php:54
 msgid "Social Snap License"
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:86
+#: pro/includes/admin/class-license-page.php:84
 msgid "License Key"
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:91
+#: pro/includes/admin/class-license-page.php:89
 msgid "Enter your Social Snap license key here..."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:97
+#: pro/includes/admin/class-license-page.php:95
 msgid "Deactivate Key"
 msgstr ""
 
 #. translators: %s is license type
-#: pro/includes/admin/class-license-page.php:106
+#: pro/includes/admin/class-license-page.php:104
 msgid "Your license key type is %s."
 msgstr ""
 
 #. translators: %1$s open anchor tag, %2$s close anchor tag.
-#: pro/includes/admin/class-license-page.php:115
+#: pro/includes/admin/class-license-page.php:113
 msgid "If your license has been upgraded or is incorrect, %1$sclick here to force a refresh%2$s."
 msgstr ""
 
 #. translators: %1$s open anchor tag, %2$s close anchor tag.
-#: pro/includes/admin/class-license-page.php:124
+#: pro/includes/admin/class-license-page.php:122
 msgid "To access your license keys, log in to your %1$sSocial Snap account%2$s."
 msgstr ""
 
 #. translators: %s - plugin settings page URL.
-#: pro/includes/admin/class-license-page.php:251
+#: pro/includes/admin/class-license-page.php:249
 msgid "Please <a href=\"%s\">enter and activate</a> your license key for Social Snap to enable automatic updates and unlock premium features."
 msgstr ""
 
 #. translators: %1$s is admin url, %2$s is upgrade url.
-#: pro/includes/admin/class-license-page.php:275, pro/includes/admin/class-license.php:444
+#: pro/includes/admin/class-license-page.php:273, pro/includes/admin/class-license.php:444
 msgid "Your license key for Social Snap has expired. Please <a href=\"%1$s\">enter a valid license key</a> or <a href=\"%2$s\" target=\"_blank\">purchase a new subscription</a>."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:297
+#: pro/includes/admin/class-license-page.php:295
 msgid "Your license key for Social Snap has been disabled. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:306
+#: pro/includes/admin/class-license-page.php:304
 msgid "Your license key for Social Snap is invalid. The key no longer exists or the user associated with the key has been deleted. Please try using a different key."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:324, pro/includes/admin/class-license-page.php:343, pro/includes/admin/class-license-page.php:362, pro/includes/admin/class-license.php:110, pro/includes/admin/class-license.php:129, pro/includes/admin/class-license.php:148
+#: pro/includes/admin/class-license-page.php:322, pro/includes/admin/class-license-page.php:341, pro/includes/admin/class-license-page.php:360, pro/includes/admin/class-license.php:110, pro/includes/admin/class-license.php:129, pro/includes/admin/class-license.php:148
 msgid "Please enter a license key."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:418, pro/includes/admin/class-license.php:204
+#: pro/includes/admin/class-license-page.php:416, pro/includes/admin/class-license.php:204
 msgid "License activated successfully!"
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:485, pro/includes/admin/class-license.php:271
+#: pro/includes/admin/class-license-page.php:483, pro/includes/admin/class-license.php:271
 msgid "You have deactivated the key from this site successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:536, pro/includes/admin/class-license.php:322
+#: pro/includes/admin/class-license-page.php:534, pro/includes/admin/class-license.php:322
 msgid "Your license key has been refreshed successfully."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:604, pro/includes/admin/class-license.php:390
+#: pro/includes/admin/class-license-page.php:602, pro/includes/admin/class-license.php:390
 msgid "You entered an invalid license for this product."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:608, pro/includes/admin/class-license.php:394
+#: pro/includes/admin/class-license-page.php:606, pro/includes/admin/class-license.php:394
 msgid "Your license key has expired."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:612, pro/includes/admin/class-license.php:398
+#: pro/includes/admin/class-license-page.php:610, pro/includes/admin/class-license.php:398
 msgid "Your license key is inactive."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:617, pro/includes/admin/class-license.php:403
+#: pro/includes/admin/class-license-page.php:615, pro/includes/admin/class-license.php:403
 msgid "Your license key has beed disabled."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:621, pro/includes/admin/class-license.php:407
+#: pro/includes/admin/class-license-page.php:619, pro/includes/admin/class-license.php:407
 msgid "Your license key is not active for this URL."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:625, pro/includes/admin/class-license.php:411
+#: pro/includes/admin/class-license-page.php:623, pro/includes/admin/class-license.php:411
 msgid "The key you entered belongs to a bundle, please use the product specific license key."
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:629, pro/includes/admin/class-license.php:415
+#: pro/includes/admin/class-license-page.php:627, pro/includes/admin/class-license.php:415
 msgid "Your license key has reached its activation limit"
 msgstr ""
 
-#: pro/includes/admin/class-license-page.php:633, pro/includes/admin/class-license.php:419
+#: pro/includes/admin/class-license-page.php:631, pro/includes/admin/class-license.php:419
 msgid "There was an error with this license key"
 msgstr ""
 
@@ -2835,149 +2835,149 @@ msgctxt "Widget"
 msgid "Display total share/view count"
 msgstr ""
 
-#: includes/admin/settings/fields/field_button.php:25
+#: includes/admin/settings/fields/field_button.php:35
 msgid "Button"
 msgstr ""
 
-#: includes/admin/settings/fields/field_checkbox_group.php:58
+#: includes/admin/settings/fields/field_checkbox_group.php:68
 msgid "Shop"
 msgstr ""
 
-#: includes/admin/settings/fields/field_checkbox_group.php:69, includes/admin/settings/fields/field_checkbox_group.php:81
+#: includes/admin/settings/fields/field_checkbox_group.php:79, includes/admin/settings/fields/field_checkbox_group.php:91
 msgid "Archive"
 msgstr ""
 
-#: includes/admin/settings/fields/field_color.php:60
+#: includes/admin/settings/fields/field_color.php:68
 msgid "Select color"
 msgstr ""
 
-#: includes/admin/settings/fields/field_dropdown.php:85
+#: includes/admin/settings/fields/field_dropdown.php:98
 msgid "Select Option"
 msgstr ""
 
-#: includes/admin/settings/fields/field_editor_upload.php:28
+#: includes/admin/settings/fields/field_editor_upload.php:40
 msgid "Upload Image"
 msgstr ""
 
-#: includes/admin/settings/fields/field_restore.php:45
+#: includes/admin/settings/fields/field_restore.php:50
 msgid "Are you sure you want to reset all settings?"
 msgstr ""
 
-#: includes/admin/settings/fields/field_restore.php:45
+#: includes/admin/settings/fields/field_restore.php:50
 msgid "Reset to Default"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:79, includes/admin/settings/fields/field_social_follow_networks.php:306
+#: includes/admin/settings/fields/field_social_follow_networks.php:90, includes/admin/settings/fields/field_social_follow_networks.php:317
 msgid "Setup"
 msgstr ""
 
 #. translators: %s is network name
-#: includes/admin/settings/fields/field_social_follow_networks.php:98
+#: includes/admin/settings/fields/field_social_follow_networks.php:109
 msgid "Follow on %1$s"
 msgstr ""
 
 #. translators: %1$s is network name.
-#: includes/admin/settings/fields/field_social_follow_networks.php:122
+#: includes/admin/settings/fields/field_social_follow_networks.php:133
 msgid "Connect %1$s Account"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:148
+#: includes/admin/settings/fields/field_social_follow_networks.php:159
 msgid "Connect as:"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:138
+#: includes/admin/settings/fields/field_social_follow_networks.php:149
 msgid "Connected as %1$s."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:190
+#: includes/admin/settings/fields/field_social_follow_networks.php:201
 msgid "Username"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:191
+#: includes/admin/settings/fields/field_social_follow_networks.php:202
 msgid "Enter your profile ID/username (without @ prefix)."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:197
+#: includes/admin/settings/fields/field_social_follow_networks.php:208
 msgid "Username obtained automatically."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:206
+#: includes/admin/settings/fields/field_social_follow_networks.php:217
 msgid "Profile URL"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:207
+#: includes/admin/settings/fields/field_social_follow_networks.php:218
 msgid "Enter your profile URL (including http://)."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:213
+#: includes/admin/settings/fields/field_social_follow_networks.php:224
 msgid "Profile URL obtained automatically."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:219
+#: includes/admin/settings/fields/field_social_follow_networks.php:230
 msgid "Button Label"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:220
+#: includes/admin/settings/fields/field_social_follow_networks.php:231
 msgid "Specify the label that will be displayed on follow buttons."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:229
+#: includes/admin/settings/fields/field_social_follow_networks.php:240
 msgid "Number of Followers"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:230
+#: includes/admin/settings/fields/field_social_follow_networks.php:241
 msgid "Manually enter your number of followers as a backup method for followers count."
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_follow_networks.php:302
+#: includes/admin/settings/fields/field_social_follow_networks.php:313
 msgid "Followers obtained automatically"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:48, includes/admin/settings/fields/field_social_share_networks.php:172
+#: includes/admin/settings/fields/field_social_share_networks.php:55, includes/admin/settings/fields/field_social_share_networks.php:179
 msgid "Add Networks"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:66
+#: includes/admin/settings/fields/field_social_share_networks.php:73
 msgid "Unlock 30+ share networks, share counters for all networks, URL shortening, custom share images and descriptions and more awesome features!"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:128
+#: includes/admin/settings/fields/field_social_share_networks.php:135
 msgid "Enter network label"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:131
+#: includes/admin/settings/fields/field_social_share_networks.php:138
 msgid "Change label"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:133
+#: includes/admin/settings/fields/field_social_share_networks.php:140
 msgid "Device visibility"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:154
+#: includes/admin/settings/fields/field_social_share_networks.php:161
 msgid "Mobile only"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:139
+#: includes/admin/settings/fields/field_social_share_networks.php:146
 msgid "Desktop"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:146
+#: includes/admin/settings/fields/field_social_share_networks.php:153
 msgid "Mobile"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:161
+#: includes/admin/settings/fields/field_social_share_networks.php:168
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/settings/fields/field_social_share_networks.php:175
+#: includes/admin/settings/fields/field_social_share_networks.php:182
 msgid "These networks apply to all locations."
 msgstr ""
 
-#: includes/admin/settings/fields/field_upload.php:64
+#: includes/admin/settings/fields/field_upload.php:72
 msgid "Use this image"
 msgstr ""
 
-#: includes/admin/settings/fields/field_upload.php:65
+#: includes/admin/settings/fields/field_upload.php:73
 msgid "Upload"
 msgstr ""
 

@@ -19,6 +19,14 @@ class SocialSnap_Admin_Page {
 	 * @var string
 	 */
 	protected $page_slug;
+	
+	/**
+	 * Admin page title.
+	 *
+	 * @since 1.0.0
+	 * @var string
+	 */
+	protected $title;
 
 	/**
 	 * Primary class constructor.

@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 1.3.5 =
+- Added: Option to allow share all popup on custom buttons.
+- Fixed: Oversized X (Twitter) logo.
+- Improved: Security
+- Improved: PHP Compatibility
+
 = 1.3.4 =
 - Updated: X (Twitter) logo.
 

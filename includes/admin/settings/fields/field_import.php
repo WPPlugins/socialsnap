@@ -10,6 +10,11 @@
  */
 class SocialSnap_Field_import {
 
+	public $field;
+	public $name;
+	public $id;
+	public $description;
+
 	/**
 	 * Primary class constructor.
 	 *

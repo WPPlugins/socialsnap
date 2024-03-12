@@ -9,6 +9,16 @@
  * @copyright  Copyright (c) 2019, Social Snap LLC
  */
 class SocialSnap_Field_checkbox_group {
+	
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $options;
+	public $dependency;
+	public $source;
 
 	/**
 	 * Primary class constructor.

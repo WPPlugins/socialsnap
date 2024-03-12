@@ -10,6 +10,15 @@
  */
 class SocialSnap_Field_ctt_related {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $options;
+	public $dependency;
+	
 	/**
 	 * Primary class constructor.
 	 *

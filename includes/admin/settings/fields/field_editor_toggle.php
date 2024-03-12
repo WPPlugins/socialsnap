@@ -9,6 +9,14 @@
  * @copyright  Copyright (c) 2019, Social Snap LLC
  */
 class SocialSnap_Field_editor_toggle {
+	
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $dependency;
 
 	/**
 	 * Primary class constructor.

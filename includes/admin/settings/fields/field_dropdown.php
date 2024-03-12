@@ -9,6 +9,19 @@
  * @copyright  Copyright (c) 2019, Social Snap LLC
  */
 class SocialSnap_Field_dropdown {
+	
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $options;
+	public $dependency;
+	public $pro;
+	public $pro_info;
+	public $multiselect;
+	public $source;
 
 	/**
 	 * Primary class constructor.

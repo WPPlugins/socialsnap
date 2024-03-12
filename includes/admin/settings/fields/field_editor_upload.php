@@ -10,6 +10,18 @@
  */
 class SocialSnap_Field_editor_upload {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $extradesc;
+	public $allowed_type;
+	public $button_caption;
+	public $dependency;
+	public $multiple;
+
 	/**
 	 * Primary class constructor.
 	 *

@@ -10,6 +10,17 @@
  */
 class SocialSnap_Field_social_follow_networks {
 
+	public $field;
+	public $name;
+	public $id;
+	public $default;
+	public $value;
+	public $description;
+	public $dependency;
+	public $follow_networks;
+	public $follow_networks_api;
+	public $authorized_networks;
+
 	/**
 	 * Primary class constructor.
 	 *

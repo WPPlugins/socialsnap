@@ -10,6 +10,12 @@
  */
 class SocialSnap_Field_info {
 
+	public $field;
+	public $name;
+	public $id;
+	public $description;
+	public $dependency;
+
 	/**
 	 * Primary class constructor.
 	 *

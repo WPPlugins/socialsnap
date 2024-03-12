@@ -145,7 +145,7 @@ class SocialSnap_Social_Share {
 		}
 
 		// Facebook App authorized for share count.
-		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === sanitize_text_field( $_GET['ss_network_authorized'] ) ) {
+		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === sanitize_text_field( $_GET['ss_network_authorized'] ) && current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
 
 			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) ) {
 				if ( 'never' !== sanitize_text_field( $_GET['expires_in'] ) ) {
@@ -514,7 +514,7 @@ class SocialSnap_Social_Share {
 	 * @since 1.0.0
 	 */
 	public function render_position_sidebar() {
-
+		
 		if ( ! socialsnap_settings( 'ss_ss_sidebar_enabled' ) && ! is_admin() ) {
 			return;
 		}
@@ -568,7 +568,7 @@ class SocialSnap_Social_Share {
 		<?php
 		$output = ob_get_clean();
 
-		$this->add_inline_styles( 'sidebar' );
+		$this->add_inline_styles( 'sidebar' );		
 
 		echo wp_kses( apply_filters( 'socialsnap_social_share_sidebar', $output ), socialsnap_get_allowed_html_tags( 'post' ) );
 	}
@@ -1745,7 +1745,7 @@ class SocialSnap_Social_Share {
 			}
 
 			// Horizontal alignment.
-			$style[':root'][] = "--ss-fsidebar-spacing: ${spacing}px";
+			$style[':root'][] = "--ss-fsidebar-spacing: {$spacing}px";
 
 			if ( strpos( $sidebar_position, 'left' ) !== false ) {
 				$style['#ss-floating-bar'][] = 'left: 0;';
