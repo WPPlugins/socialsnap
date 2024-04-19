@@ -55,23 +55,6 @@ $config = array(
 						),
 						'default' => 'authorize',
 					),
-					'ss_ss_facebook_authorize_app'      => array(
-						'id'         => 'ss_ss_facebook_authorize_app',
-						'name'       => '',
-						'text'       => __( 'Authorize Social Snap', 'socialsnap' ),
-						'type'       => 'button',
-						'href'       => add_query_arg(
-							array(
-								'network'    => 'facebook_shares',
-								'client_url' => rawurlencode( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) ),
-							),
-							'https://socialsnap.com/wp-json/api/v1/authorize'
-						),
-						'dependency' => array(
-							'element' => 'ss_ss_facebook_count_provider',
-							'value'   => 'authorize',
-						),
-					),
 					'ss_ss_facebook_shared_count_api'   => array(
 						'id'          => 'ss_ss_facebook_shared_count_api',
 						'name'        => esc_html__( 'SharedCount.com API Key', 'socialsnap' ),

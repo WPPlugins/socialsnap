@@ -98,7 +98,6 @@ class SocialSnap_Social_Share {
 		if ( is_admin() ) {
 			add_action( 'init', array( $this, 'init' ), 20 );
 			add_action( 'init', array( $this, 'display_positions' ), 20 );
-			add_action( 'init', array( $this, 'redirect' ), 999 );
 		} else {
 			add_action( 'wp', array( $this, 'init' ), 20 );
 			add_action( 'wp', array( $this, 'display_positions' ), 20 );
@@ -113,9 +112,6 @@ class SocialSnap_Social_Share {
 
 		// Refresh share count cache.
 		add_action( 'wp_ajax_socialsnap_ss_cache_refresh', array( $this, 'socialsnap_refresh_share_count_cache' ) );
-
-		// Add settings.
-		add_filter( 'socialsnap_settings_config', array( $this, 'add_settings_config' ) );
 
 		add_filter( 'socialsnap_complete_shared_permalink', array( $this, 'remove_params' ), 5, 2 );
 	}
@@ -142,53 +138,6 @@ class SocialSnap_Social_Share {
 		// Crate marker that shares have expired and to fetch new.
 		if ( ! is_admin() ) {
 			add_action( 'wp_footer', array( $this, 'share_count_cache_expired' ), 99 );
-		}
-
-		// Facebook App authorized for share count.
-		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === sanitize_text_field( $_GET['ss_network_authorized'] ) && current_user_can( apply_filters( 'socialsnap_manage_cap', 'manage_options' ) ) ) {
-
-			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) ) {
-				if ( 'never' !== sanitize_text_field( $_GET['expires_in'] ) ) {
-
-					set_site_transient(
-						'ss_facebook_token',
-						array(
-							'access_token' => sanitize_text_field( $_GET['access_token'] ),
-							'expires_in'   => time() + intval( $_GET['expires_in'] ),
-						),
-						intval( $_GET['expires_in'] ) + MONTH_IN_SECONDS
-					);
-
-				} else {
-
-					set_site_transient(
-						'ss_facebook_token',
-						array(
-							'access_token' => sanitize_text_field( $_GET['access_token'] ),
-							'expires_in'   => 'never',
-						)
-					);
-				}
-			} elseif ( isset( $_GET['disconnect'] ) ) {
-				delete_site_transient( 'ss_facebook_token' );
-			}
-		}
-	}
-
-	/**
-	 * Redirect after authorization.
-	 *
-	 * @since 1.0.0
-	 */
-	public function redirect() {
-
-		// Redirect to the same page without the authorization parameters.
-		if ( isset( $_GET['ss_network_authorized'] ) && 'facebook_shares' === $_GET['ss_network_authorized'] ) { // phpcs:ignore
-
-			if ( isset( $_GET['access_token'], $_GET['expires_in'] ) || isset( $_GET['disconnect'] ) ) {
-				wp_safe_redirect( add_query_arg( array( 'page' => 'socialsnap-settings#ss_social_share_networks_display-ss' ), admin_url( 'admin.php' ) ) );
-				exit;
-			}
 		}
 	}
 
@@ -1629,64 +1578,6 @@ class SocialSnap_Social_Share {
 				update_post_meta( $row->post_id, 'socialsnap_share_count_timestamp', false );
 			}
 		}
-	}
-
-	/**
-	 * Modify settings.
-	 *
-	 * @since 1.0.0
-	 * @param array $settings Array of Social Snap settings.
-	 * @return array          Modified array of Social Snap settings.
-	 */
-	public function add_settings_config( $settings ) {
-
-		$facebook_token = get_site_transient( 'ss_facebook_token' );
-
-		if ( false !== $facebook_token ) {
-
-			$note = array(
-				'ss_ss_facebook_authorize_note' => array(
-					'id'         => 'ss_ss_facebook_authorize_note',
-					'name'       => '<span class="error">' . esc_html__( 'Authorization expired. ', 'socialsnap' ) . '</span>',
-					'desc'       => __( 'Please authorize again.', 'socialsnap' ),
-					'type'       => 'note',
-					'dependency' => array(
-						'element' => 'ss_ss_facebook_count_provider',
-						'value'   => 'authorize',
-					),
-				),
-			);
-
-			$disconnect_url = add_query_arg(
-				array(
-					'ss_network_authorized' => 'facebook_shares',
-					'disconnect'            => true,
-				),
-				admin_url( 'admin.php' )
-			);
-
-			if ( 'never' !== $facebook_token['expires_in'] && time() < intval( $facebook_token['expires_in'] ) ) {
-				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
-				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Expires on', 'socialsnap' ) . ' ' . gmdate( 'F j, Y', $facebook_token['expires_in'] ) . '.<a href="' . esc_url( $disconnect_url ) . '" class="ss-disconnect-authenticated-user">' . __( 'Disconnect?', 'socialsnap' ) . '</a>';
-
-				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
-			} elseif ( 'never' === $facebook_token['expires_in'] ) {
-				$note['ss_ss_facebook_authorize_note']['name'] = '<span class="ss-bitly-authorized"><i class="dashicons dashicons-yes"></i>' . __( 'Authorized. ', 'socialsnap' ) . '</span>';
-				$note['ss_ss_facebook_authorize_note']['desc'] = __( 'Never expires.', 'socialsnap' ) . '<a href="' . esc_url( $disconnect_url ) . '" class="ss-disconnect-authenticated-user">' . __( 'Disconnect?', 'socialsnap' ) . '</a>';
-
-				unset( $settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields']['ss_ss_facebook_authorize_app'] );
-			}
-
-			// Insert into settings.
-			$settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields'] = socialsnap_array_insert(
-				$settings['ss_social_sharing']['fields']['ss_social_share_networks_display']['fields'],
-				$note,
-				'ss_ss_facebook_count_provider',
-				'after'
-			);
-		}
-
-		return $settings;
 	}
 
 	/**
