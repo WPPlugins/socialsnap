@@ -2,10 +2,10 @@
 /**
  * Plugin Name: Social Snap Lite
  * Plugin URI:  https://socialsnap.com
- * Description: Social Share Buttons, Social Sharing Icons, Click to Tweet — Social Media Plugin by Social Snap
+ * Description: Social share buttons for Facebook, X (Twitter), LinkedIn and more. Includes Click to Tweet feature.
  * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.4
+ * Version:     1.4.1
  * Text Domain: socialsnap
  * Domain Path: languages
  *
@@ -87,7 +87,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var string
 		 */
-		public $version = '1.4';
+		public $version = '1.4.1';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.
