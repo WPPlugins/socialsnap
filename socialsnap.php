@@ -5,9 +5,11 @@
  * Description: Social share buttons for Facebook, X (Twitter), LinkedIn and more. Includes Click to Tweet feature.
  * Author:      Social Snap
  * Author URI:  https://socialsnap.com
- * Version:     1.4.1
+ * Version:     1.4.2
+ * License:     GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: socialsnap
- * Domain Path: languages
+ * Domain Path: /languages
  *
  * Social Snap is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -87,7 +89,7 @@ if ( class_exists( 'SocialSnap' ) ) {
 		 * @since 1.0.0
 		 * @var string
 		 */
-		public $version = '1.4.1';
+		public $version = '1.4.2';
 
 		/**
 		 * Paid returns true, free (Lite) returns false.

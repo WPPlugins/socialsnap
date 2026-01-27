@@ -1,9 +1,9 @@
 === Social Snap — Social Share Buttons & Click to Tweet ===
 Contributors: socialsnap
-Tags: social share, social sharing, floating share, click to tweet, social, share, social media, facebook share, twitter share, floating bar, share buttons, facebook, twitter, linkedin follow buttons, social login, auto poster, social poster, boost old posts, facebook login, twitter login, social locker, content locker, meta tags, social meta, open graph, twitter cards, bitly, social analytics, social statistics, share recovery, share counters, counter, pinterest, media sharing, pin it, pinterest save
+Tags: social share, share buttons, click to tweet, floating share, social media
 Requires at least: 4.6
 Tested up to: 6.9
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 5.2.4
 License: GNU General Public License v2.0 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -132,6 +132,15 @@ Want more features? <a href="https://socialsnap.com/?utm_source=wprepo&utm_mediu
 
 See step-by-step instructions on <a href="https://socialsnap.com/help/getting-started/how-to-install-social-snap-lite-free/" rel="friend">how to install Social Snap Lite plugin</a>.
 
+== Source Code & Build Tools ==
+
+This plugin includes minified/compiled JavaScript and CSS files for performance. The original, human-readable source code is included in the plugin package:
+
+= Source File Locations =
+
+* **JavaScript source files:** `assets/js/dev/`
+* **SCSS/CSS source files:** `assets/css/dev/`
+
 == Screenshots ==
 
 1. Floating Sidebar settings in Social Snap Settings
@@ -257,45 +266,14 @@ If Social Snap is not available in your language, yet, you can <a href="https://
 
 == Changelog ==
 
+= 1.4.2 =
+- Fixed: Compatibility with WordPress guidelines.
+
 = 1.4.1 =
 - Fixed: Compatibility with WordPress guidelines.
 
 = 1.4 =
-- Added: Bluesky share and follow network
 - Fixed: Deprecated notices
 - Improved: Security
-
-= 1.3.6 =
-- Improved: Security
-
-= 1.3.5 =
-- Added: Option to allow share all popup on custom buttons.
-- Fixed: Oversized X (Twitter) logo.
-- Improved: Security
-- Improved: PHP Compatibility
-
-= 1.3.4 =
-- Updated: X (Twitter) logo.
-
-= 1.3.3 =
-- Fixed: Custom style not working.
-
-= 1.3.2 =
-- Improved: Security.
-
-= 1.3.1 =
-- Added: Translation option for follow links.
-- Added: Compatibility with Bricks Builder.
-- Fixed: On media buttons break image height.
-- Fixed: Share hub custom colors not working.
-- Fixed: "Powered By" link was enabled by default.
-
-= 1.3 =
-- Fixed: Custom query args not included in share link.
-- Fixed: On media buttons add white space below image.
-- Fixed: Error class not found 'SocialSnap_Admin_Page'.
-- Fixed: Twitter share popup height.
-- Fixed: Parler not sharing URL.
-- Fixed: Conflict with Yoast SEO - custom colors not working.
 
 [See changelog for all versions](http://plugins.svn.wordpress.org/socialsnap/trunk/changelog.txt).
